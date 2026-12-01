@@ -1,0 +1,6 @@
+{
+  "missing": "pairwise",
+  "method": "pairwise",
+  "varlist": "Ahat Jhat pihat",
+  "effects": "p"
+}

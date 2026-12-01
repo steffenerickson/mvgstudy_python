@@ -1,4 +1,6 @@
 {
   "effects": "p i p#i",
-  "varlist": "x1 x2"
+  "varlist": "x1 x2",
+  "method": "TP",
+  "missing": "listwise"
 }

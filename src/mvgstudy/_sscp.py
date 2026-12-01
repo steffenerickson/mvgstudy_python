@@ -78,13 +78,15 @@ def _lookup_rows(self, cell_idx_target: np.ndarray, level_counts, keyed_cells: n
 
 # mata:357-365
 def mvgstudy_main_routine(self):
+    if self.err_rc:
+        return
     self.get_facetlevelproducts()
     self.get_p()
-    if self.cp_solved:
-        return
-    self.get_mscplist()
-    self.get_compsstacked()
-    self.emcpmatrixprocedure()
+    if not (self.cp_solved or self.pw_done):
+        self.get_mscplist()
+        self.get_compsstacked()
+        self.emcpmatrixprocedure()
+    self._count_npsd()
 
 
 # mata:486-512

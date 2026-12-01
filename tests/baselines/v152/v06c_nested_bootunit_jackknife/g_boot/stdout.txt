@@ -28,6 +28,7 @@ i|p#h Component
                   x1 |  .8966168            
                   x2 | -.0637525   1.154304 
 (note: one or more variance component estimates are negative; this is expected for near-zero components in unbalanced designs; see Brennan 2001, Ch. 3)
+(note: 3 component matrix/matrices are not positive semidefinite; this is expected for near-zero components and under pairwise estimation)
 
 Running bootstrap (B=50, boot-i, 95% BCa CIs)...
 Note: i is nested within h p; using within-group cluster bootstrap.
@@ -37,18 +38,18 @@ Bootstrap Summary: p Component (95% BCa CI)
 
                      |  estimate         se      ci_lo      ci_hi 
 ---------------------+-------------------------------------------
-               x1_x1 |    0.6574     0.2446     0.1235     1.0032 
+               x1_x1 |    0.6574     0.2446     0.1235     1.0756 
                x1_x2 |   -0.0703     0.1480    -0.4014     0.1315 
                x2_x1 |   -0.0703     0.1480    -0.4014     0.1315 
-               x2_x2 |   -0.1425     0.2053    -0.8374     0.2033 
+               x2_x2 |   -0.1425     0.2053    -0.8374     0.2621 
 
 Bootstrap Summary: h Component (95% BCa CI)
 
                      |  estimate         se      ci_lo      ci_hi 
 ---------------------+-------------------------------------------
                x1_x1 |    0.0038     0.0878    -0.1015     0.2262 
-               x1_x2 |   -0.0236     0.0576    -0.0934     0.1611 
-               x2_x1 |   -0.0236     0.0576    -0.0934     0.1611 
+               x1_x2 |   -0.0236     0.0576    -0.1542     0.1430 
+               x2_x1 |   -0.0236     0.0576    -0.1542     0.1430 
                x2_x2 |   -0.0612     0.0871    -0.2285     0.1243 
 
 Bootstrap Summary: p#h Component (95% BCa CI)
@@ -56,8 +57,8 @@ Bootstrap Summary: p#h Component (95% BCa CI)
                      |  estimate         se      ci_lo      ci_hi 
 ---------------------+-------------------------------------------
                x1_x1 |   -0.0975     0.2928    -0.2233     0.2522 
-               x1_x2 |    0.1023     0.1752    -0.1935     0.4346 
-               x2_x1 |    0.1023     0.1752    -0.1935     0.4346 
+               x1_x2 |    0.1023     0.1752    -0.1763     0.5077 
+               x2_x1 |    0.1023     0.1752    -0.1763     0.5077 
                x2_x2 |   -0.0011     0.3831    -0.1276     0.3472 
 
 Bootstrap Summary: i|p#h Component (95% BCa CI)

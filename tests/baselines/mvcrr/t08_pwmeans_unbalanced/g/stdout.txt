@@ -1,19 +1,19 @@
 . mvgstudy (Ahat Jhat pihat = p l|p)
 Note: unbalanced design detected (303 of 800 fully-crossed cells empty, 38%);
-      using the CP-terms method (Brennan, 2001, Sec. 11.1.3) with centred CP terms.
+      using analogous TP terms (Henderson Method 1; Brennan, 2001, Sec. 11.1.2).
 
 p Component
 
                      |      Ahat       Jhat      pihat 
 ---------------------+--------------------------------
-                Ahat |  .0020142                       
-                Jhat |  9.76e-06   .0059229            
-               pihat | -.0001834  -.0004371   .0008488 
+                Ahat |  .0019214   .0001038  -.0000562 
+                Jhat |  .0001038   .0061359  -.0004473 
+               pihat | -.0000562  -.0004473   .0011015 
 
 l|p Component
 
                      |      Ahat       Jhat      pihat 
 ---------------------+--------------------------------
-                Ahat |  .0009299                       
-                Jhat |  .0001251   .0023456            
-               pihat |  .0000644      .0001   .0034118 
+                Ahat |  .0010218    .000032  -.0000616 
+                Jhat |   .000032   .0021347   .0001101 
+               pihat | -.0000616   .0001101   .0031615 

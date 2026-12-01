@@ -105,6 +105,7 @@ p#i#r#o Component
                   x1 |   .302533            
                   x2 | -.0419382   .3621869 
 (note: one or more variance component estimates are negative; this is expected for near-zero components in unbalanced designs; see Brennan 2001, Ch. 3)
+(note: 8 component matrix/matrices are not positive semidefinite; this is expected for near-zero components and under pairwise estimation)
 
 Running bootstrap (B=15, boot-i r o, 95% BCa CIs)...
 Warning: BCa jackknife has only 7 leave-out units (i r o); acceleration estimates are unreliable; check that the nesting direction in the termlist is what you intend (a|b means a nested within b).

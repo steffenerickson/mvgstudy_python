@@ -1,0 +1,56 @@
+. mvgstudy (x1 x2 = p i h p#i p#h i#h p#i#h), missing(pairwise)
+(note: 12 observation(s) excluded because all outcome variables are missing)
+Note: missing(pairwise): outcomes are observed on different rows.
+      x1: n = 1030, unbalanced (analogous TP terms)
+      x2: n = 747, unbalanced (analogous TP terms)
+      x1,x2: cross-pattern CP terms (Brennan, 2001, Sec. 11.1.3); n jointly observed = 717
+
+p Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  1.304471            
+                  x2 |  .4721064   .6418484 
+
+i Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |   .956783            
+                  x2 |   .264794   .5895807 
+
+h Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .2564977            
+                  x2 |   .230192   .1697688 
+
+p#i Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .3404647            
+                  x2 |  .0140054   .3262662 
+
+p#h Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .2292821            
+                  x2 |  .1543276   .2339121 
+
+i#h Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .1006181            
+                  x2 |  .0158894   .2670303 
+
+p#i#h Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .6494415            
+                  x2 |  .2499409   .7719755 
+(note: 1 component matrix/matrices are not positive semidefinite; this is expected for near-zero components and under pairwise estimation)

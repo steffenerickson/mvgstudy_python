@@ -41,6 +41,7 @@ import numpy as np
 import pandas as pd
 
 from ._bootstrap import _boot_notes, _jgrp
+from ._cpterms import colmeans
 from ._dstudy import StataRcError, _confirm_integer_number
 
 _TABLE_ROWS = ["crr_zc", "dbeta", "crr", "Jbar", "Abar", "lambda_zc", "lambda", "erho2_zc",
@@ -123,13 +124,15 @@ def _crr_resolve_idx(self, avn: str, jvn: str, pvn: str) -> tuple[int, int, int]
 # mata:3082-3095
 def _pw_means(self, Y: np.ndarray, zcol: np.ndarray) -> np.ndarray:
     """Person-weighted means: the mean over the distinct values of ``zcol`` of the
-    within-group column means of ``Y``."""
+    within-group column means of ``Y``.  Per outcome over its observed rows; groups without
+    the outcome are left out of that outcome's average (0.2.0; identical on complete
+    data)."""
     Y = np.asarray(Y, dtype=float)
     uniq, inv = np.unique(np.asarray(zcol), return_inverse=True)
     acc = np.empty((uniq.shape[0], Y.shape[1]))
     for u in range(uniq.shape[0]):
-        acc[u] = Y[inv == u].mean(axis=0)
-    return acc.mean(axis=0)
+        acc[u] = colmeans(Y[inv == u])
+    return colmeans(acc)
 
 
 # mata:3100-3111
@@ -161,7 +164,7 @@ def _crr_setup(self, obj: str, avn: str, jvn: str, pvn: str, nf_names, nf_ns,
                use_current: bool, sr_mode: bool, sr_nl) -> None:
     """Design-level structures for the CRR core, on the (possibly fix-augmented) design.
 
-    Fills ``crr_isbal``, ``crr_facets``, ``crr_facetn``, ``crr_deps`` and, in ``crr_state``:
+    Fills ``crr_facets``, ``crr_facetn``, ``crr_deps`` and, in ``crr_state``:
     ``idx`` (A, J, pi positions), ``obj``, ``sr``, ``objcol``, ``oi`` (object effect),
     ``m``, ``use``, ``div``, ``pair``, ``names``, ``srnl``.
     """
@@ -169,7 +172,6 @@ def _crr_setup(self, obj: str, avn: str, jvn: str, pvn: str, nf_names, nf_ns,
     st["idx"] = self._crr_resolve_idx(avn, jvn, pvn)
     st["obj"] = obj
     st["sr"] = bool(sr_mode)
-    self.crr_isbal = self.is_bal
 
     # Object facet column of Z_data (for pwmeans).  S26: Mata searches the facet list as
     # reduced by fix, whose positions no longer index Z_data; use the full facet list.
@@ -453,7 +455,7 @@ def compute_crr(self, pw: bool, sig_mode: int, s1: float, s2: float, s3: float) 
     if pw:
         means = self._pw_means(self.Y_data, self.Z_data[:, _objcol(self)])
     else:
-        means = self.Y_data.mean(axis=0)
+        means = colmeans(self.Y_data)
     fixed = self.aug_w is not None and self.aug_w.size > 0
     src = self.orig_covcomps if fixed else self.covcomps
     raw = self._crr_raw_stack(src, self.P.shape[0])
@@ -466,7 +468,7 @@ def compute_crr_sr(self, nu0: float, nu1: float, nutt: float, rho_lp: float, n0,
     """Single-replication mode.  ``n0``/``n1`` are the per-object gold-negative/-positive
     counts, one per row of ``Y_data`` (same order).  Returns the :func:`_crr_push` output
     plus ``sampvar`` (1 x 3 mean sampling variances subtracted in the disattenuation)."""
-    means = self.Y_data.mean(axis=0)
+    means = colmeans(self.Y_data)
     k = self.Y_data.shape[1]
     ai, ji, pvi = self.crr_state["idx"]
     n0 = np.asarray(n0, dtype=float).reshape(-1)
@@ -479,15 +481,21 @@ def compute_crr_sr(self, nu0: float, nu1: float, nutt: float, rho_lp: float, n0,
     if (np.isnan(n0).any() or np.isnan(n1).any() or n0.min() <= 0 or n1.min() <= 0):
         raise StataRcError(198, "n0var/n1var must be positive and nonmissing for "
                                 "every object")
-    piv = self.Y_data[:, pvi]
-    msvA = nu0 * np.mean(1 / n0)
-    msvJ = nu1 * np.mean(1 / n1) + nu0 * np.mean(1 / n0)
-    msvP = np.mean(piv * (1 - piv) / (n0 + n1))
+    # 0.2.0 (SPEC_16 Sec. 9): each term is averaged over the objects that enter that
+    # element (one outcome's objects for a variance, both A and J for their covariance);
+    # the 0.1.0 formulas on complete data
+    Y = self.Y_data
+    oA, oJ, oP = ~np.isnan(Y[:, ai]), ~np.isnan(Y[:, ji]), ~np.isnan(Y[:, pvi])
+    oAJ = oA & oJ
+    piv = Y[oP, pvi]
+    msvA = nu0 * np.mean(1 / n0[oA])
+    msvJ = nu1 * np.mean(1 / n1[oJ]) + nu0 * np.mean(1 / n0[oJ])
+    msvP = np.mean(piv * (1 - piv) / (n0[oP] + n1[oP]))
     sm = np.zeros((k, k))
     sm[ai, ai] = msvA
     sm[ji, ji] = msvJ
     sm[pvi, pvi] = msvP
-    sm[ai, ji] = -nu0 * np.mean(1 / n0)
+    sm[ai, ji] = -nu0 * np.mean(1 / n0[oAJ]) if oAJ.any() else 0.0
     sm[ji, ai] = sm[ai, ji]
     raw = self._crr_raw_stack(self.covcomps, 1)
     out = self._crr_push(raw, means, sm, 2, nu0, nu1, nutt, rho_lp)
@@ -524,7 +532,7 @@ def run_crr_bootstrap(self, pw: bool, sig_mode: int, s1: float, s2: float, s3: f
         means_full = self._pw_means(self.Y_data, self.Z_data[:, _objcol(self)])
     else:
         bmeans, jmeans = self.boot_means, self.jack_means
-        means_full = self.Y_data.mean(axis=0)
+        means_full = colmeans(self.Y_data)
 
     fixed = self.aug_w is not None and self.aug_w.size > 0
     src = self.orig_covcomps if fixed else self.covcomps
@@ -533,10 +541,12 @@ def run_crr_bootstrap(self, pw: bool, sig_mode: int, s1: float, s2: float, s3: f
     th_full = np.array([res[q] for q in _TABLE_CORE], dtype=float)
 
     def _replay(store, mns, nrep):
+        # a replicate is valid when it was stored (0.2.0; Stata 1.6.0 tests boot_means)
+        stored = self.boot_means if store is self.boot_store else self.jack_means
         out = np.full((nrep, nq), np.nan)
         for b in range(nrep):
             mrow = mns[b]
-            if np.isnan(store["emcp1"][b, 0]) or np.isnan(mrow[0]):
+            if np.isnan(stored[b, 0]) or np.isnan(mrow[0]):
                 continue
             raw = np.vstack([store[f"emcp{ei}"][b].reshape(k, k)
                              for ei in range(1, m_orig + 1)])

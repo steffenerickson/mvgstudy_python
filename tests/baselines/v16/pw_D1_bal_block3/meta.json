@@ -1,0 +1,22 @@
+{
+  "fixture_id": "pw_D1_bal_block3",
+  "family": "v16",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.6.0",
+  "mvgstudy_commit": "fd24157",
+  "mvgstudy_describe": "v1.5.0-9-gfd24157",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "D1",
+  "balanced": true,
+  "seed": 90210,
+  "n_outcomes": 3,
+  "data_sha256": "1dac8e85e6a0fd6752f1adea3f0c97d64a21957b05b80b7c88c188e1f2de61d7",
+  "data_rows": 300,
+  "notes": "D1 bal seed 90210 plus x3 = .5 x1 + N(0,1); x1,x2 missing together (20%), x3 independently (25%); set seed 1610",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 x2 x3 = p i p#i), missing(pairwise)", "rc": 0},
+    {"id": "d_rel_cur", "cmd": "mvdstudy, object(p) errortype(relative) current", "rc": 0},
+    {"id": "g_lw", "cmd": "mvgstudy (x1 x2 x3 = p i p#i)", "rc": 0}
+  ]
+}

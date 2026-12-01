@@ -1,0 +1,25 @@
+. mvgstudy (x1 x2 = p i p#i)
+(note: 93 observation(s) excluded because of missing values in the outcome variables)
+Note: unbalanced design detected (93 of 300 fully-crossed cells empty, 31%);
+      using analogous TP terms (Henderson Method 1; Brennan, 2001, Sec. 11.1.2).
+
+p Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .9203333   .3272036 
+                  x2 |  .3272036   .8462169 
+
+i Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .6392945   .1336983 
+                  x2 |  .1336983   .6615557 
+
+p#i Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .6505494   .2540035 
+                  x2 |  .2540035    .692778 

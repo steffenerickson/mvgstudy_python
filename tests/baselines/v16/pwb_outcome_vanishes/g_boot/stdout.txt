@@ -1,0 +1,67 @@
+. mvgstudy (x1 x3 = p i p#i), missing(pairwise) bootstrap reps(30) seed(12)
+Note: missing(pairwise): outcomes are observed on different rows.
+      x1: n = 200, balanced (ANOVA)
+      x3: n = 20, balanced (ANOVA)
+      x1,x3: cross-pattern CP terms (Brennan, 2001, Sec. 11.1.3); n jointly observed = 20
+
+p Component
+
+                     |        x1         x3 
+---------------------+---------------------
+                  x1 |  .3272003            
+                  x3 | -.0173451  -.0708432 
+
+i Component
+
+                     |        x1         x3 
+---------------------+---------------------
+                  x1 | -.0263109            
+                  x3 | -.0325498  -.0060719 
+
+p#i Component
+
+                     |        x1         x3 
+---------------------+---------------------
+                  x1 |  1.010528            
+                  x3 |  -.019815   .7321622 
+(note: one or more variance component estimates are negative; this is expected for near-zero components in unbalanced designs; see Brennan 2001, Ch. 3)
+(note: 2 component matrix/matrices are not positive semidefinite; this is expected for near-zero components and under pairwise estimation)
+
+Running bootstrap (B=30, boot-p, 95% BCa CIs)...
+Note: 2 of 20 jackknife reps needed a fallback estimator (rank-deficient system) or could not be estimated and were skipped.
+Note: 19 of 30 bootstrap reps needed a fallback estimator (rank-deficient system) or could not be estimated and were skipped.
+Warning: more than half of bootstrap reps failed — SEs may be unreliable.
+Bootstrap complete.
+Note: component emcp1 bootstrap summaries use as few as 11 of 11 bootstrap and 18 of 20 jackknife
+      replicates (replicates with missing values are left out).
+
+Bootstrap Summary: p Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+               x1_x1 |    0.3272     0.0832     0.2709     0.4695 
+               x1_x3 |   -0.0173     0.0089    -0.0167    -0.0167 
+               x3_x1 |   -0.0173     0.0089    -0.0167    -0.0167 
+               x3_x3 |   -0.0708     0.0212    -0.0472    -0.0472 
+Note: component emcp2 bootstrap summaries use as few as 11 of 11 bootstrap and 18 of 20 jackknife
+      replicates (replicates with missing values are left out).
+
+Bootstrap Summary: i Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+               x1_x1 |   -0.0263     0.0475    -0.0182    -0.0182 
+               x1_x3 |   -0.0325     0.0422    -0.1065     0.0245 
+               x3_x1 |   -0.0325     0.0422    -0.1065     0.0245 
+               x3_x3 |   -0.0061     0.2753     0.2036     0.2036 
+Note: component emcp3 bootstrap summaries use as few as 11 of 11 bootstrap and 18 of 20 jackknife
+      replicates (replicates with missing values are left out).
+
+Bootstrap Summary: p#i Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+               x1_x1 |    1.0105     0.0964     0.8887     1.0725 
+               x1_x3 |   -0.0198     0.0495    -0.0911     0.0637 
+               x3_x1 |   -0.0198     0.0495    -0.0911     0.0637 
+               x3_x3 |    0.7322     0.2194     0.4881     0.4881 

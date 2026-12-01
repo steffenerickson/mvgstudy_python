@@ -1,4 +1,4 @@
-Multivariate G-study: unbalanced design (cross-product terms, exact solution)
+Multivariate G-study: unbalanced design (analogous TP terms, exact solution)
   outcomes:      x1 x2
   effects:       p i h i#p h#p h#i h#i#p
   facet levels:  h=4, i=6, p=50
@@ -8,57 +8,58 @@ p Component
 ----+--------------------
     |        x1        x2
 ----+--------------------
-x1  |  1.409172  0.465703
-x2  |  0.465703  0.706279
+x1  |  1.411370  0.466865
+x2  |  0.466865  0.708466
 ----+--------------------
 
 i Component
 ----+--------------------
     |        x1        x2
 ----+--------------------
-x1  |  1.038595  0.190361
-x2  |  0.190361  0.573827
+x1  |  1.036465  0.188503
+x2  |  0.188503  0.572883
 ----+--------------------
 
 h Component
 ----+--------------------
     |        x1        x2
 ----+--------------------
-x1  |  0.279371  0.238128
-x2  |  0.238128  0.174928
+x1  |  0.278532  0.237302
+x2  |  0.237302  0.174820
 ----+--------------------
 
 i#p Component
 ----+--------------------
     |        x1        x2
 ----+--------------------
-x1  |  0.340871  0.092647
-x2  |  0.092647  0.419282
+x1  |  0.346544  0.094034
+x2  |  0.094034  0.421900
 ----+--------------------
 
 h#p Component
 ----+--------------------
     |        x1        x2
 ----+--------------------
-x1  |  0.204614  0.070927
-x2  |  0.070927  0.227631
+x1  |  0.202381  0.069755
+x2  |  0.069755  0.225826
 ----+--------------------
 
 h#i Component
 ----+--------------------
     |        x1        x2
 ----+--------------------
-x1  |  0.053795  0.032245
-x2  |  0.032245  0.315003
+x1  |  0.058084  0.036081
+x2  |  0.036081  0.314760
 ----+--------------------
 
 h#i#p Component
 ----+--------------------
     |        x1        x2
 ----+--------------------
-x1  |  0.585913  0.213030
-x2  |  0.213030  0.669585
+x1  |  0.578615  0.210164
+x2  |  0.210164  0.667728
 ----+--------------------
 
 (note: 3 observation(s) excluded because of missing values in the outcome variables)
-(note: unbalanced design detected (3 of 1200 fully-crossed cells empty, 0%); using the CP-terms method (Brennan, 2001, Sec. 11.1.3) with centred CP terms.)
+(note: unbalanced design detected (3 of 1200 fully-crossed cells empty, 0%); using analogous TP terms (Henderson Method 1; Brennan, 2001, Sec. 11.1.2).)
+(note: 1 component matrix/matrices are not positive semidefinite; this is expected for near-zero components and under pairwise estimation.)

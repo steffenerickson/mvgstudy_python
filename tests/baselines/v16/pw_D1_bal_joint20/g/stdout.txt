@@ -1,0 +1,26 @@
+. mvgstudy (x1 x2 = p i p#i), missing(pairwise)
+(note: 68 observation(s) excluded because all outcome variables are missing)
+Note: all outcomes are observed on the same rows; pairwise equals listwise.
+Note: unbalanced design detected (68 of 300 fully-crossed cells empty, 23%);
+      using analogous TP terms (Henderson Method 1; Brennan, 2001, Sec. 11.1.2).
+
+p Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  1.060828            
+                  x2 |  .3161112   .6484302 
+
+i Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .7569589            
+                  x2 |  .1387199   .6029126 
+
+p#i Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .5919771            
+                  x2 |  .2355683   .8644739 

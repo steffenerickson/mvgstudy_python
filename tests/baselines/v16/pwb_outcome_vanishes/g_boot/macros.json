@@ -1,0 +1,6 @@
+{
+  "missing": "pairwise",
+  "method": "pairwise",
+  "varlist": "x1 x3",
+  "effects": "p i p#i"
+}

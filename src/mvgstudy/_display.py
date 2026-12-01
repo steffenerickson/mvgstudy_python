@@ -93,20 +93,28 @@ def format_gstudy(g) -> str:
     """Component matrices, notes and (if present) bootstrap summaries of a G-study."""
     k = len(g.outcomes)
     kind = "Multivariate" if k > 1 else "Univariate"
-    if g.balanced:
-        method = "balanced design (SSCP method of moments)"
-    elif g.cp_solved:
-        method = "unbalanced design (cross-product terms, exact solution)"
-    else:
-        method = "unbalanced design (harmonic-mean approximation; rank-deficient system)"
+    method = {
+        "anova": "balanced design (SSCP method of moments)",
+        "TP": "unbalanced design (analogous TP terms, exact solution)",
+        "harmonic": "unbalanced design (harmonic-mean approximation; rank-deficient system)",
+        "pairwise": "missing outcomes used pairwise (method of each element: pair_method)",
+    }.get(getattr(g, "method", ""), "balanced design (SSCP method of moments)"
+          if g.balanced else "unbalanced design")
     lines = [f"{kind} G-study: {method}"]
     lines.append(f"  outcomes:      {' '.join(g.outcomes)}")
     lines.append(f"  effects:       {' '.join(g.effects)}")
     lines.append("  facet levels:  " + ", ".join(f"{f}={n}" for f, n in g.facet_levels.items()))
     used = f"  observations:  {g.n_obs}"
     if g.n_dropped:
-        used += f" ({g.n_dropped} excluded: missing outcome)"
+        why = ("every outcome missing" if getattr(g, "missing", "listwise") == "pairwise"
+               else "missing outcome")
+        used += f" ({g.n_dropped} excluded: {why})"
     lines.append(used)
+    if getattr(g, "method", "") == "pairwise":
+        lines.append("  pair_method:   0 SSCP, 1 TP terms, 2 cross-pattern CP terms, "
+                     "3 joint-row fallback, 4 harmonic")
+        lines += ["  " + ln for ln in _frame_table("pair_method", g.pair_method, 0)]
+        lines += ["  " + ln for ln in _frame_table("n_pair (rows used)", g.n_pair, 0)]
 
     for eff in g.effects:
         lines.append("")

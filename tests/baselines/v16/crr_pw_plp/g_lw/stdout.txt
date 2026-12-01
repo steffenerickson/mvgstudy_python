@@ -1,0 +1,20 @@
+. mvgstudy (Ahat Jhat pihat = p l|p)
+(note: 472 observation(s) excluded because of missing values in the outcome variables)
+Note: unbalanced design detected (472 of 1600 fully-crossed cells empty, 30%);
+      using analogous TP terms (Henderson Method 1; Brennan, 2001, Sec. 11.1.2).
+
+p Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat |  .0017306  -.0000179   2.93e-06 
+                Jhat | -.0000179   .0040471   .0001227 
+               pihat |  2.93e-06   .0001227   .0025934 
+
+l|p Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat |  .0009372   1.13e-06   .0000917 
+                Jhat |  1.13e-06   .0020147    .000123 
+               pihat |  .0000917    .000123   .0029787 

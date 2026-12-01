@@ -55,3 +55,4 @@ p#l#r Component
                 Ahat |  .0005697                       
                 Jhat | -2.64e-06   .0009633            
                pihat |  -.000024  -.0000453   .0009783 
+(note: 1 component matrix/matrices are not positive semidefinite; this is expected for near-zero components and under pairwise estimation)

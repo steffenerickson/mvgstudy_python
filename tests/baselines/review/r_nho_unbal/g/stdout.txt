@@ -1,67 +1,68 @@
 . mvgstudy (x1 x2 = p h o p#h p#o h#o p#h#o i|h#o p#i|h#o)
 Note: unbalanced design detected (36 of 144 fully-crossed cells empty, 25%);
-      using the CP-terms method (Brennan, 2001, Sec. 11.1.3) with centred CP terms.
+      using analogous TP terms (Henderson Method 1; Brennan, 2001, Sec. 11.1.2).
 
 p Component
 
                      |        x1         x2 
 ---------------------+---------------------
-                  x1 |  1.262301            
-                  x2 |  .1117397  -.2032528 
+                  x1 |  1.278561            
+                  x2 |   .146493  -.2651651 
 
 h Component
 
                      |        x1         x2 
 ---------------------+---------------------
-                  x1 |  .0543488            
-                  x2 |  .2963848   1.281138 
+                  x1 |  .0122183            
+                  x2 |  .2516753   1.209546 
 
 o Component
 
                      |        x1         x2 
 ---------------------+---------------------
-                  x1 |  .0548841            
-                  x2 |  .1094242   1.750235 
+                  x1 | -.0085202            
+                  x2 |  .0199566   1.564076 
 
 p#h Component
 
                      |        x1         x2 
 ---------------------+---------------------
-                  x1 |   .413637            
-                  x2 |  .2814126   .5273114 
+                  x1 |  .3493777            
+                  x2 |  .2155656   .6559956 
 
 p#o Component
 
                      |        x1         x2 
 ---------------------+---------------------
-                  x1 |  .7790119            
-                  x2 | -.0123558  -.3848382 
+                  x1 |  .7283559            
+                  x2 | -.1206256  -.1919573 
 
 h#o Component
 
                      |        x1         x2 
 ---------------------+---------------------
-                  x1 | -.9284984            
-                  x2 | -.7842312  -.9231932 
+                  x1 | -.7866915            
+                  x2 | -.6371942  -.6944215 
 
 p#h#o Component
 
                      |        x1         x2 
 ---------------------+---------------------
-                  x1 |  -.168625            
-                  x2 | -.1756332   .9449362 
+                  x1 |  .0548286            
+                  x2 |  .0445739   .5116765 
 
 i|h#o Component
 
                      |        x1         x2 
 ---------------------+---------------------
-                  x1 |  2.028004            
-                  x2 |  1.414722   3.208322 
+                  x1 |   1.97138            
+                  x2 |  1.373144   3.177546 
 
 p#i|h#o Component
 
                      |        x1         x2 
 ---------------------+---------------------
-                  x1 |  .8681158            
-                  x2 | -.1549535   .4819505 
+                  x1 |  .7433175            
+                  x2 | -.2357971   .6555574 
 (note: one or more variance component estimates are negative; this is expected for near-zero components in unbalanced designs; see Brennan 2001, Ch. 3)
+(note: 5 component matrix/matrices are not positive semidefinite; this is expected for near-zero components and under pairwise estimation)

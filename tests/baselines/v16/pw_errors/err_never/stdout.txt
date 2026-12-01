@@ -1,0 +1,2 @@
+. mvgstudy (x1 x2 = p i p#i), missing(pairwise)
+mvgstudy: outcomes x1 and x2 are never observed on the same row and their cross-pattern system is rank-deficient; pairwise covariances cannot be estimated (use missing(listwise) or drop one outcome)

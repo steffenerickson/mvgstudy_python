@@ -6,5 +6,5 @@
   "source": "gstudy/D1_bal_s90210_bi",
   "seed": 1101, "reps": 100, "ndraws": 50,
   "dcalls": "object(p) errortype(relative) current bootstrap;object(p) errortype(absolute) facetnum(4) bootstrap",
-  "mvgstudy_commit": "11c146b", "stata_version": "19.0"
+  "mvgstudy_commit": "fd24157", "stata_version": "19.0"
 }

@@ -1,25 +1,26 @@
 . mvgstudy (x1 x2 = p i p#i)
 Note: unbalanced design detected (4 of 10 fully-crossed cells empty, 40%);
-      using the CP-terms method (Brennan, 2001, Sec. 11.1.3) with centred CP terms.
+      using analogous TP terms (Henderson Method 1; Brennan, 2001, Sec. 11.1.2).
 
 p Component
 
                      |        x1         x2 
 ---------------------+---------------------
-                  x1 | -2.741002            
-                  x2 | -.6610077  -.1651912 
+                  x1 |  1.271397            
+                  x2 | -.3974247   -.170478 
 
 i Component
 
                      |        x1         x2 
 ---------------------+---------------------
-                  x1 | -1.211896            
-                  x2 | -.1044966  -.0602377 
+                  x1 | -.7660736            
+                  x2 | -.0752096  -.0608251 
 
 p#i Component
 
                      |        x1         x2 
 ---------------------+---------------------
-                  x1 |  5.562247            
-                  x2 |  .7707674   .2936196 
+                  x1 |  1.549849            
+                  x2 |  .5071845   .2989064 
 (note: one or more variance component estimates are negative; this is expected for near-zero components in unbalanced designs; see Brennan 2001, Ch. 3)
+(note: 2 component matrix/matrices are not positive semidefinite; this is expected for near-zero components and under pairwise estimation)

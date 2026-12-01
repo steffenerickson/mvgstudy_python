@@ -1,0 +1,22 @@
+{
+  "fixture_id": "crr_pw_sr",
+  "family": "v16",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.6.0",
+  "mvgstudy_commit": "fd24157",
+  "mvgstudy_describe": "v1.5.0-9-gfd24157",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": null,
+  "balanced": null,
+  "seed": null,
+  "n_outcomes": 3,
+  "data_sha256": "191f2725284064f68436ff20204dd8e33e554a025f610e92ba9388109bf9afd0",
+  "data_rows": 150,
+  "notes": "mvcrrexampledata persons 1-150 collapsed to person means; n0, n1 drawn (set seed 1623); Ahat missing rows 1-8, Jhat 5-14, pihat 70-75",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (Ahat Jhat pihat = p), missing(pairwise)", "rc": 0},
+    {"id": "c_sr", "cmd": "mvcrr, object(p) nl(4) nu0(.01) nu1(.02) nutt(150) n0var(n0) n1var(n1)", "rc": 0},
+    {"id": "c_sr_rho", "cmd": "mvcrr, object(p) nl(6) nu0(.01) nu1(.02) nutt(150) n0var(n0) n1var(n1) rho_lp(.5)", "rc": 0}
+  ]
+}

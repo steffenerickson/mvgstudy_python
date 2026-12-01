@@ -1,59 +1,60 @@
 . mvgstudy (Ahat Jhat pihat = p l r p#l p#r l#r p#l#r)
 Note: unbalanced design detected (564 of 3600 fully-crossed cells empty, 16%);
-      using the CP-terms method (Brennan, 2001, Sec. 11.1.3) with centred CP terms.
+      using analogous TP terms (Henderson Method 1; Brennan, 2001, Sec. 11.1.2).
 
 p Component
 
                      |      Ahat       Jhat      pihat 
 ---------------------+--------------------------------
-                Ahat |  .0017619                       
-                Jhat |    .00001   .0039092            
-               pihat | -.0001604     .00036   .0030026 
+                Ahat |  .0017856    .000012  -.0001482 
+                Jhat |   .000012   .0039024   .0003642 
+               pihat | -.0001482   .0003642    .002999 
 
 l Component
 
                      |      Ahat       Jhat      pihat 
 ---------------------+--------------------------------
-                Ahat |  .0006469                       
-                Jhat |  .0004569   .0010047            
-               pihat |  .0000149  -.0000643    .000205 
+                Ahat |  .0006376   .0004526   .0000198 
+                Jhat |  .0004526   .0010066  -.0000628 
+               pihat |  .0000198  -.0000628   .0002044 
 
 r Component
 
                      |      Ahat       Jhat      pihat 
 ---------------------+--------------------------------
-                Ahat |  .0002056                       
-                Jhat |  .0000133   .0006218            
-               pihat | -.0000948   .0000861   .0000378 
+                Ahat |  .0002032   .0000165  -.0000931 
+                Jhat |  .0000165    .000626   .0000861 
+               pihat | -.0000931   .0000861   .0000381 
 
 p#l Component
 
                      |      Ahat       Jhat      pihat 
 ---------------------+--------------------------------
-                Ahat |  .0008793                       
-                Jhat |   .000212   .0015879            
-               pihat |  .0001549    .000022   .0019779 
+                Ahat |  .0010008   .0001183   .0000992 
+                Jhat |  .0001183    .001857  -.0000104 
+               pihat |  .0000992  -.0000104   .0018681 
 
 p#r Component
 
                      |      Ahat       Jhat      pihat 
 ---------------------+--------------------------------
-                Ahat |  .0004556                       
-                Jhat | -.0000678   .0006588            
-               pihat |  .0000169     .00007   .0005901 
+                Ahat |  .0004328  -.0000362  -.0000123 
+                Jhat | -.0000362    .000723   .0000157 
+               pihat | -.0000123   .0000157   .0005267 
 
 l#r Component
 
                      |      Ahat       Jhat      pihat 
 ---------------------+--------------------------------
-                Ahat |  .0000837                       
-                Jhat |  .0000223   .0000545            
-               pihat | -.0000213  -6.66e-06   .0000869 
+                Ahat |  .0000932    .000012  -.0000267 
+                Jhat |   .000012   .0000484  -7.17e-06 
+               pihat | -.0000267  -7.17e-06   .0000842 
 
 p#l#r Component
 
                      |      Ahat       Jhat      pihat 
 ---------------------+--------------------------------
-                Ahat |   .000662                       
-                Jhat |  -.000071   .0013586            
-               pihat |  -.000089  -.0001386   .0007761 
+                Ahat |  .0005402   4.51e-07  -.0000165 
+                Jhat |  4.51e-07   .0010337   -.000057 
+               pihat | -.0000165   -.000057   .0009557 
+(note: 1 component matrix/matrices are not positive semidefinite; this is expected for near-zero components and under pairwise estimation)

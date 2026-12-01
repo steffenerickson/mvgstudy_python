@@ -1,0 +1,28 @@
+. mvgstudy (x1 x4 = p i p#i), missing(p)
+Note: missing(pairwise): outcomes are observed on different rows.
+      x1: n = 20, balanced (ANOVA)
+      x4: n = 40, balanced (ANOVA)
+      x1,x4: cross-pattern CP terms (Brennan, 2001, Sec. 11.1.3); n jointly observed = 20
+
+p Component
+
+                     |        x1         x4 
+---------------------+---------------------
+                  x1 |  .1429361            
+                  x4 |  .1232685  -.0231058 
+
+i Component
+
+                     |        x1         x4 
+---------------------+---------------------
+                  x1 | -.0234203            
+                  x4 | -.0867424   .0385596 
+
+p#i Component
+
+                     |        x1         x4 
+---------------------+---------------------
+                  x1 |  1.153414            
+                  x4 | -.3499736   .7702835 
+(note: one or more variance component estimates are negative; this is expected for near-zero components in unbalanced designs; see Brennan 2001, Ch. 3)
+(note: 2 component matrix/matrices are not positive semidefinite; this is expected for near-zero components and under pairwise estimation)

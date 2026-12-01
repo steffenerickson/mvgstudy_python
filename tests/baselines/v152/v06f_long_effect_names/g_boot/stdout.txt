@@ -21,6 +21,7 @@ person#occasion_of_measurement Component
                   x1 |  .9045008            
                   x2 |  .0854904   .6664092 
 (note: one or more variance component estimates are negative; this is expected for near-zero components in unbalanced designs; see Brennan 2001, Ch. 3)
+(note: 1 component matrix/matrices are not positive semidefinite; this is expected for near-zero components and under pairwise estimation)
 
 Running bootstrap (B=20, boot-person, 95% BCa CIs)...
 Bootstrap complete.

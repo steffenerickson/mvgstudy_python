@@ -1,33 +1,34 @@
 . mvgstudy (x1 x2 = p i p#i), bootstrap reps(40) seed(28) bootunit(p)
 Note: unbalanced design detected (4 of 10 fully-crossed cells empty, 40%);
-      using the CP-terms method (Brennan, 2001, Sec. 11.1.3) with centred CP terms.
+      using analogous TP terms (Henderson Method 1; Brennan, 2001, Sec. 11.1.2).
 
 p Component
 
                      |        x1         x2 
 ---------------------+---------------------
-                  x1 | -2.741002            
-                  x2 | -.6610077  -.1651912 
+                  x1 |  1.271397            
+                  x2 | -.3974247   -.170478 
 
 i Component
 
                      |        x1         x2 
 ---------------------+---------------------
-                  x1 | -1.211896            
-                  x2 | -.1044966  -.0602377 
+                  x1 | -.7660736            
+                  x2 | -.0752096  -.0608251 
 
 p#i Component
 
                      |        x1         x2 
 ---------------------+---------------------
-                  x1 |  5.562247            
-                  x2 |  .7707674   .2936196 
+                  x1 |  1.549849            
+                  x2 |  .5071845   .2989064 
 (note: one or more variance component estimates are negative; this is expected for near-zero components in unbalanced designs; see Brennan 2001, Ch. 3)
+(note: 2 component matrix/matrices are not positive semidefinite; this is expected for near-zero components and under pairwise estimation)
 
 Running bootstrap (B=40, boot-p, 95% BCa CIs)...
 Warning: BCa jackknife has only 5 leave-out units (p); acceleration estimates are unreliable; check that the nesting direction in the termlist is what you intend (a|b means a nested within b).
-Note: 1 of 5 jackknife reps had a rank-deficient CP coefficient matrix and were skipped.
-Note: 13 of 40 bootstrap reps had a rank-deficient CP coefficient matrix and were skipped.
+Note: 1 of 5 jackknife reps needed a fallback estimator (rank-deficient system) or could not be estimated and were skipped.
+Note: 13 of 40 bootstrap reps needed a fallback estimator (rank-deficient system) or could not be estimated and were skipped.
 Bootstrap complete.
 Note: component emcp1 bootstrap summaries use as few as 27 of 27 bootstrap and 4 of 5 jackknife
       replicates (replicates with missing values are left out).
@@ -36,10 +37,10 @@ Bootstrap Summary: p Component (95% BCa CI)
 
                      |  estimate         se      ci_lo      ci_hi 
 ---------------------+-------------------------------------------
-               x1_x1 |   -2.7410     2.8080    -3.8948     3.1331 
-               x1_x2 |   -0.6610     0.2991    -0.9092    -0.3978 
-               x2_x1 |   -0.6610     0.2991    -0.9092    -0.3978 
-               x2_x2 |   -0.1652     0.0627    -0.2618    -0.0798 
+               x1_x1 |    1.2714     0.9527     0.2412     1.7201 
+               x1_x2 |   -0.3974     0.1577    -0.5217    -0.1188 
+               x2_x1 |   -0.3974     0.1577    -0.5217    -0.1188 
+               x2_x2 |   -0.1705     0.0383    -0.2056    -0.0807 
 Note: component emcp2 bootstrap summaries use as few as 27 of 27 bootstrap and 4 of 5 jackknife
       replicates (replicates with missing values are left out).
 
@@ -47,10 +48,10 @@ Bootstrap Summary: i Component (95% BCa CI)
 
                      |  estimate         se      ci_lo      ci_hi 
 ---------------------+-------------------------------------------
-               x1_x1 |   -1.2119     1.6727    -1.5381     0.2266 
-               x1_x2 |   -0.1045     0.2841    -0.3336     0.5662 
-               x2_x1 |   -0.1045     0.2841    -0.3336     0.5662 
-               x2_x2 |   -0.0602     0.0615    -0.0792    -0.0152 
+               x1_x1 |   -0.7661     1.5287    -0.9491    -0.0528 
+               x1_x2 |   -0.0752     0.2624    -0.2785     0.6166 
+               x2_x1 |   -0.0752     0.2624    -0.2785     0.6166 
+               x2_x2 |   -0.0608     0.0622    -0.0738    -0.0228 
 Note: component emcp3 bootstrap summaries use as few as 27 of 27 bootstrap and 4 of 5 jackknife
       replicates (replicates with missing values are left out).
 
@@ -58,7 +59,7 @@ Bootstrap Summary: p#i Component (95% BCa CI)
 
                      |  estimate         se      ci_lo      ci_hi 
 ---------------------+-------------------------------------------
-               x1_x1 |    5.5622     3.4028    -0.7586     7.3900 
-               x1_x2 |    0.7708     0.4221     0.4074     1.1601 
-               x2_x1 |    0.7708     0.4221     0.4074     1.1601 
-               x2_x2 |    0.2936     0.0685     0.1312     0.3954 
+               x1_x1 |    1.5498     1.5287     0.7305     1.7329 
+               x1_x2 |    0.5072     0.2624    -0.2203     0.7105 
+               x2_x1 |    0.5072     0.2624    -0.2203     0.7105 
+               x2_x2 |    0.2989     0.0622     0.2609     0.3118 

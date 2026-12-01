@@ -49,9 +49,12 @@ Tables are keyed by effect name (`"i#p"`, `"i|p"`).
 For each replicate, the levels of each `bootunit` facet are sampled with replacement. All rows
 that belong to a sampled level are selected, and the level labels are re-indexed
 sequentially. For balanced designs this preserves the cell structure, so the fast SSCP method
-is used for every replicate. For unbalanced designs the CP-terms method is used, and
-replicates whose coefficient matrix is rank-deficient are skipped; their number is reported
-in `g.notes`.
+is used for every replicate. For unbalanced designs the TP-terms method is used. Each
+replicate is estimated with the G-study's `missing` rule. A replicate that needs a fallback
+estimator the original estimate did not (a rank-deficient system), or that cannot be
+estimated at all (for example, under `missing="pairwise"`, when an outcome is absent from
+it), is skipped; their number is reported in `g.notes`. An element that is not estimable in
+the original data is reported as missing in the bootstrap tables.
 
 ### The resampling unit
 

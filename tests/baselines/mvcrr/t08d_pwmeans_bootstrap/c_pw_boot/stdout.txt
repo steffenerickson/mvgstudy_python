@@ -2,17 +2,17 @@
 
 Projected Construct-Relevant Reliability (DCF at every effect containing p)
 ------------------------------------------------------------------------
-  CRR_zc  (ranking statistic; zero-covariance)   =    0.1447
-  delta_beta (alignment check; beta - J-bar)     =    0.1988
-  CRR     (covariance-inclusive)                 =    0.2362
+  CRR_zc  (ranking statistic; zero-covariance)   =    0.1318
+  delta_beta (alignment check; beta - J-bar)     =    0.2382
+  CRR     (covariance-inclusive)                 =    0.2370
   J-bar   (mean class separation)                =    0.5651
   A-bar   (mean false-positive intercept)        =    0.1593
 ------------------------------------------------------------------------
-  lambda_zc                                      =    0.1815
-  Erho2_DCF:p (zero-covariance)                  =    0.7975
-  lambda  = corr(tau, pi)^2 (cov.-inclusive)     =    0.2887
-  Erho2_DCF:p (covariance-inclusive)             =    0.8184
-  beta (slope of universe score on prevalence)   =    0.7639
+  lambda_zc                                      =    0.1603
+  Erho2_DCF:p (zero-covariance)                  =    0.8224
+  lambda  = corr(tau, pi)^2 (cov.-inclusive)     =    0.2807
+  Erho2_DCF:p (covariance-inclusive)             =    0.8443
+  beta (slope of universe score on prevalence)   =    0.8033
   mu_pi (mean prevalence)                        =    0.0824
   sigma2_eps (realization variance)              =  0.000000
         source: 0 (default; utterance-sampling noise absorbed in the facet components)
@@ -26,23 +26,23 @@ Variance components as used, zero-covariance path (post-truncation)
 
              |         Ahat          Jhat         pihat 
 -------------+-----------------------------------------
-           p |     0.001968      0.004213      0.001390 
-         l_p |     0.001375      0.001778      0.003366 
+           p |     0.002190      0.004096      0.001329 
+         l_p |     0.001156      0.001893      0.003426 
 
 
 Covariance components as used, orthogonal path (post-truncation, PSD-repaired)
 
              |        var_A         var_J        var_pi        cov_AJ       cov_Api       cov_Jpi 
 -------------+-----------------------------------------------------------------------------------
-           p |     0.001968      0.004213      0.001390      0.000313      0.000307     -0.000374 
-         l_p |     0.001375      0.001778      0.003366      0.000042     -0.000017      0.000245 
+           p |     0.002190      0.004096      0.001329      0.000303      0.000339     -0.000272 
+         l_p |     0.001156      0.001893      0.003426      0.000052     -0.000049      0.000145 
 
 
 Error contributions by effect (V(e)/d(e))
 
              |      divisor        err_zc      err_orth 
 -------------+-----------------------------------------
-         l_p |     4.000000      0.000621      0.000624 
+         l_p |     4.000000      0.000572      0.000563 
 
 Running CRR bootstrap (95% BCa CIs, B=100)...
 CRR bootstrap complete.
@@ -52,12 +52,12 @@ Bootstrap Summary: CRR panel (95% BCa CI)
 
              |  estimate         se      ci_lo      ci_hi 
 -------------+-------------------------------------------
-      crr_zc |    0.1447     0.0390     0.0725     0.2323 
-       dbeta |    0.1988     0.2268    -0.3084     0.5591 
-         crr |    0.2362     0.1113     0.0290     0.4272 
+      crr_zc |    0.1318     0.0381     0.0640     0.2182 
+       dbeta |    0.2382     0.2342    -0.3060     0.7399 
+         crr |    0.2370     0.1071     0.0421     0.4368 
         Jbar |    0.5651     0.0092     0.5484     0.5852 
         Abar |    0.1593     0.0064     0.1459     0.1721 
-   lambda_zc |    0.1815     0.0506     0.0929     0.2907 
-      lambda |    0.2887     0.1301     0.0428     0.4980 
-    erho2_zc |    0.7975     0.0345     0.7352     0.8720 
-   erho2_cov |    0.8184     0.0416     0.6861     0.8706 
+   lambda_zc |    0.1603     0.0485     0.0720     0.2442 
+      lambda |    0.2807     0.1228     0.0550     0.5006 
+    erho2_zc |    0.8224     0.0333     0.7597     0.8887 
+   erho2_cov |    0.8443     0.0361     0.7582     0.8922 

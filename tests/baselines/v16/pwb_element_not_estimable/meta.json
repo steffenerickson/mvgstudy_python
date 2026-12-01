@@ -1,0 +1,21 @@
+{
+  "fixture_id": "pwb_element_not_estimable",
+  "family": "v16",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.6.0",
+  "mvgstudy_commit": "fd24157",
+  "mvgstudy_describe": "v1.5.0-9-gfd24157",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": null,
+  "balanced": null,
+  "seed": null,
+  "n_outcomes": 2,
+  "data_sha256": "8c42100f3e1fc502f9ca383d58c8491776c848c9f3e71d67be943aa7a83503a7",
+  "data_rows": 240,
+  "notes": "30 persons x 8 items; x1 observed for person 1 only (not estimable on its rows); bootunit(i)",
+  "calls": [
+    {"id": "g_boot", "cmd": "mvgstudy (x1 x2 = p i p#i), missing(pairwise) bootstrap reps(40) seed(1) bootunit(i)", "rc": 0, "seed": 1, "reps": 40},
+    {"id": "d_b_cur", "cmd": "mvdstudy, object(p) errortype(relative) current bootstrap", "rc": 0}
+  ]
+}

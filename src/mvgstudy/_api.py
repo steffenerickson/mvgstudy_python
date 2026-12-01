@@ -8,7 +8,7 @@ import pandas as pd
 
 from ._design import prepare_input
 from ._engine import Engine
-from ._errors import OptionError
+from ._errors import DesignError, OptionError
 from ._parse import parse_design
 from .results import GStudyResult, _warn_notes, normalize_notes
 
@@ -65,8 +65,9 @@ def load_example(name: str = "mvgstudyexampledata") -> pd.DataFrame:
         return pd.read_csv(fh)
 
 
-def gstudy(data: pd.DataFrame, equation: str, *, bootstrap: bool = False, reps: int = 1000,
-           ci_level: float = 95, seed: int | None = None,
+def gstudy(data: pd.DataFrame, equation: str, *, missing: str = "listwise",
+           bootstrap: bool = False, reps: int = 1000, ci_level: float = 95,
+           seed: int | None = None,
            bootunit: str | list[str] | None = None) -> GStudyResult:
     """Multivariate G-study: estimate variance and covariance components.
 
@@ -100,6 +101,13 @@ def gstudy(data: pd.DataFrame, equation: str, *, bootstrap: bool = False, reps: 
         Facets are the distinct names that occur in the effects. Result tables are keyed by
         effect, with the facets of a crossed effect in alphabetical order (``"i#p"`` for
         ``"p#i"``); nested effects keep the written form.
+    missing : {"listwise", "pairwise"}, default "listwise"
+        How rows with missing outcome values are used. ``"listwise"`` drops every row on
+        which any outcome is missing, so all outcomes share one estimation sample.
+        ``"pairwise"`` drops only rows on which every outcome is missing; each variance is
+        then estimated from the rows where its outcome is observed and each covariance
+        from the rows of its two outcomes (see Notes). With one outcome, or when all
+        outcomes are observed on the same rows, the two rules give the same result.
     bootstrap : bool, default False
         Compute bootstrap standard errors and BCa confidence intervals for all
         components by cluster-level resampling. The replicates are kept on the result
@@ -124,7 +132,8 @@ def gstudy(data: pd.DataFrame, equation: str, *, bootstrap: bool = False, reps: 
     GStudyResult
         Immutable result with, among others, ``covcomps`` (one outcomes x outcomes
         covariance-component matrix per effect), ``df``, ``P``, ``balanced``,
-        ``cp_solved``, ``n_obs``, ``n_dropped``, ``notes`` and, with ``bootstrap=True``,
+        ``cp_solved``, ``method``, ``pair_method``, ``n_pair``, ``npsd``, ``n_obs``,
+        ``n_dropped``, ``notes`` and, with ``bootstrap=True``,
         ``boot_tables``. ``print(g)`` shows all component matrices. Call
         :meth:`GStudyResult.dstudy` and :meth:`GStudyResult.crr` for the follow-up
         analyses; neither changes the G-study.
@@ -153,26 +162,43 @@ def gstudy(data: pd.DataFrame, equation: str, *, bootstrap: bool = False, reps: 
     (Brennan, 2001, Ch. 9). The expected mean cross-products are linear in the
     components; the coefficient matrix is returned as ``P``.
 
-    **Unbalanced designs.** When cell sizes are unequal, the exact cross-product (CP)
-    terms method of Brennan (2001, Sec. 11.1.3) is used automatically; no harmonic-mean
-    approximation is made. A coefficient matrix ``K`` is built from the cell counts, and
-    the linear system relating the expected CP matrices of cell means to the components
-    is solved directly. Each CP term is centred at the unweighted mean of its own cell
-    means (and ``K`` is re-derived for the centred terms), so the estimates are exactly
-    invariant to adding a constant to an outcome. The estimator is unbiased; its
-    sampling variance is higher than in a balanced design. If ``K`` is rank-deficient
-    (extreme imbalance or sparse cells), the harmonic-mean approximation is used instead,
-    a ``RuntimeWarning`` is issued, ``cp_solved`` is False, and an effect whose degrees
-    of freedom are not positive is reported as missing.
+    **Unbalanced designs.** When cell sizes are unequal, the analogous TP-terms method
+    (Henderson's Method 1; Brennan, 2001, Sec. 11.1.2) is used automatically; no
+    harmonic-mean approximation is made. For each effect the TP term is the
+    count-weighted sum of squares and cross-products of its cell means about the grand
+    mean; a coefficient matrix ``K`` built from the cell counts links the expected TP terms
+    to the components, and the linear system is solved directly. The estimator is unbiased
+    and exactly invariant to adding a constant to an outcome; its sampling variance is
+    higher than in a balanced design. Version 0.1.0 (Stata 1.5.2) used CP terms (Brennan,
+    2001, Sec. 11.1.3); both are unbiased, and in simulations TP terms were never
+    meaningfully less precise and reduced the standard deviation of interaction and
+    residual components by up to 65%, so unbalanced estimates differ from 0.1.0. If ``K``
+    is rank-deficient (extreme imbalance or sparse cells), the harmonic-mean approximation
+    is used instead, a ``RuntimeWarning`` is issued, ``cp_solved`` is False, and an effect
+    whose degrees of freedom are not positive is reported as missing.
 
     Negative component estimates can occur (more often in unbalanced designs); they are
     reported as estimated and a note says so. They are truncated only inside bootstrap
     replicates of D-study quantities.
 
-    **Missing outcomes.** A row with a missing value in any outcome is excluded before
-    anything else is computed, so facet levels, balance and degrees of freedom refer to
-    the rows that remain. The number of excluded rows is ``n_dropped`` and is shown in
-    the printed result. A facet level that has no rows left is not counted.
+    **Missing outcomes.** With ``missing="listwise"`` a row with a missing value in any
+    outcome is excluded before anything else is computed, so facet levels, balance and
+    degrees of freedom refer to the rows that remain. The number of excluded rows is
+    ``n_dropped`` and is shown in the printed result. A facet level that has no rows left
+    is not counted.
+
+    With ``missing="pairwise"`` only rows on which every outcome is missing are excluded.
+    Outcomes observed on exactly the same rows are estimated together as above (balance
+    is decided for each such group). The covariance of two outcomes observed on different
+    rows uses centred cross-pattern CP terms (Brennan, 2001, Sec. 11.1.3): for each effect,
+    over the cells observed for both outcomes, the products of the two outcomes' cell
+    means about their means. If that system is rank-deficient, the listwise estimator on
+    the rows where both outcomes are observed is used; if there are none, an error (rc
+    2000) is raised. ``pair_method`` records the method of every element and ``n_pair``
+    the rows behind it. Component matrices assembled this way need not be positive
+    semidefinite (``npsd`` counts those that are not). ``df``, ``P`` and ``facet_levels``
+    describe all rows with at least one outcome; ``df_outcome`` gives each outcome's
+    degrees of freedom.
 
     **Nested facets.** The levels of a nested facet may be coded 1 to n within each
     parent or may be unique across the whole data set; the results do not depend on
@@ -182,8 +208,10 @@ def gstudy(data: pd.DataFrame, equation: str, *, bootstrap: bool = False, reps: 
     **Bootstrap.** Cluster-level resampling: for each replicate the levels of the
     ``bootunit`` facet(s) are drawn with replacement, all rows of the drawn levels are
     taken, and the level labels are re-indexed. Balanced designs stay balanced, so the
-    fast SSCP path is used for every replicate; for unbalanced designs the CP-terms path
-    is used and replicates with a rank-deficient ``K`` are skipped (counted in a note).
+    fast SSCP path is used for every replicate; for unbalanced designs the TP-terms path
+    is used. Replicates use the same ``missing`` rule; a replicate is skipped (counted in
+    a note) when it needs a fallback estimator that the original estimate did not, or
+    cannot be estimated at all (for example when an outcome is absent from it).
     Intervals are BCa (Efron & Tibshirani, 1993, Ch. 14). The bias correction ``z0`` is
     the normal quantile of the share of replicates below the point estimate, counting
     ties as half; the acceleration comes from a leave-one-cluster-out jackknife over the
@@ -279,14 +307,29 @@ def gstudy(data: pd.DataFrame, equation: str, *, bootstrap: bool = False, reps: 
     >>> gm = mvg.gstudy(d, "x1 x2 = p#i#h")
     >>> gm.n_obs, gm.n_dropped, gm.balanced
     (1198, 2, False)
+
+    or, with ``missing="pairwise"``, kept for the other outcome:
+
+    >>> gp = mvg.gstudy(d, "x1 x2 = p#i#h", missing="pairwise")
+    >>> gp.n_obs, gp.method
+    (1200, 'pairwise')
+    >>> print(gp.pair_method)
+         x1   x2
+    x1  1.0  2.0
+    x2  2.0  0.0
     """
+    if missing not in ("listwise", "pairwise"):
+        raise OptionError(f"missing must be 'listwise' or 'pairwise', got {missing!r}")
     design = parse_design(equation)
-    prep = prepare_input(data, design)
+    prep = prepare_input(data, design, missing=missing)
     eng = Engine()
     eng.quiet_ = 0
+    eng.missing_rule = missing
     eng.init_inputs_direct(prep.Y, prep.Z, design.effects, design.facets, prep.outcomes,
                            prep.facetlevels)
     eng.mvgstudy_main_routine()
+    if eng.err_rc:
+        raise DesignError(eng.err_msg, rc=int(eng.err_rc))
     _warn_notes(eng.notes)
     boot = None
     if bootstrap:
@@ -332,7 +375,8 @@ def dstudy(g: GStudyResult, *, object: str, errortype: str = "relative", facetnu
         ``facetnum`` and ``current`` is required.
     current : bool, default False
         Current mode: project at the facet sizes observed in the G-study, one row per
-        outcome. For a nested facet with unequal numbers of levels per parent, the
+        outcome (after ``missing="pairwise"``: the levels of all rows with at least one
+        outcome observed). For a nested facet with unequal numbers of levels per parent, the
         largest number per parent is used (with 4, 5 and 7 items in three tasks, the
         projection is for 7 items per task; use sweep mode with the mean to project at
         the mean).
@@ -572,7 +616,10 @@ def crr(g: GStudyResult, *, object: str, nfacet=None, current: bool = False, fix
     n0var, n1var : str or array-like, optional
         Single-replication mode only (required there): per-object counts of gold-negative
         and gold-positive utterances, as column names of the data the G-study was fitted
-        to, or arrays of one value per row of those data.
+        to, or arrays of one value per row of the G-study's estimation sample (``g.n_obs``
+        values, in data order, after rows excluded for missing outcomes). Under
+        ``missing="pairwise"`` each sampling term is averaged over the objects that enter
+        it (those with the outcome observed; both A and J for their covariance).
     rho_lp : float, default 1
         Single-replication mode only: the lesson-within-object prevalence variance as a
         share of the object-level prevalence variance.
@@ -582,7 +629,8 @@ def crr(g: GStudyResult, *, object: str, nfacet=None, current: bool = False, fix
         Compute Abar, Jbar and mu_pi as person-weighted means (the mean over objects of
         within-object means) instead of the observation-weighted grand mean. The two
         coincide for balanced data. With ``bootstrap=True`` the object must be the first
-        facet of the first effect.
+        facet of the first effect. After ``gstudy(..., missing="pairwise")`` every mean
+        (either kind) uses the rows on which that outcome is observed.
     bootstrap : bool, default False
         BCa confidence intervals for the whole panel, by propagating the stored G-study
         replicates (covariance-component matrices and per-replicate outcome means) through

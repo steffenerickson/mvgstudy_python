@@ -105,3 +105,4 @@ p#i#r#o Component
                   x1 |   .302533            
                   x2 | -.0419382   .3621869 
 (note: one or more variance component estimates are negative; this is expected for near-zero components in unbalanced designs; see Brennan 2001, Ch. 3)
+(note: 8 component matrix/matrices are not positive semidefinite; this is expected for near-zero components and under pairwise estimation)

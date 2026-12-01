@@ -2,8 +2,8 @@ import mvgstudy
 
 
 def test_import_and_version():
-    assert mvgstudy.__version__ == "0.1.0"
-    assert mvgstudy.ported_from_stata == "1.5.2"
+    assert mvgstudy.__version__ == "0.2.0"
+    assert mvgstudy.ported_from_stata == "1.6.0"
 
 
 def test_engine_constructs():

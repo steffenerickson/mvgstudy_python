@@ -225,6 +225,10 @@ number of rows they contribute. The option propagates through `bootstrap`; when 
 object must be the first facet of the first effect. The definition in use is stored as
 `c.pwmeans` and shown in the printed output.
 
+After `gstudy(..., missing="pairwise")`, every mean uses the rows on which that outcome is
+observed (with `pwmeans`, the within-object means of that outcome, averaged over the objects
+with at least one observation of it). On complete data this is the same as above.
+
 ## Truncation and small samples
 
 Negative variance-component estimates are truncated at zero (with a note). On the
@@ -304,9 +308,12 @@ lesson-level components are estimated.
 
 Required in this mode: `nl`, `nu0`, `nu1`, `nutt`, and `n0var`, `n1var`: the per-object
 counts of gold-negative and gold-positive utterances, as column names of the data frame the
-G-study was fitted to (or arrays with one value per row). `bootstrap` and `fix` are not
-available, and `pwmeans` is ignored (with a note) because there is one row per object. The
-coefficient is also stored as `c.erho2_dcfp`.
+G-study was fitted to (or arrays with one value per row of the G-study's estimation sample,
+`g.n_obs` values). `bootstrap` and `fix` are not available, and `pwmeans` is ignored (with a
+note) because there is one row per object. The coefficient is also stored as `c.erho2_dcfp`.
+After `missing="pairwise"`, each disattenuation term is averaged over the objects that enter
+that element: those with A observed for Var(A), with J for Var(J), with prevalence for
+Var(pi), and with both A and J for Cov(A, J).
 
 ```python
 one = df.groupby("p", as_index=False)[["Ahat", "Jhat", "pihat"]].mean()

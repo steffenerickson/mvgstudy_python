@@ -1,0 +1,2 @@
+. mvgstudy (x1 x3 = p i p#i), missing(pairwise)
+mvgstudy: outcome x3 has no observations in the estimation sample

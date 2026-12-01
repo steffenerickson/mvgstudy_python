@@ -1,6 +1,6 @@
 # For Stata users: command and stored-result mapping
 
-This page maps the Stata commands `mvgstudy`, `mvdstudy` and `mvcrr` (version 1.5.2) to the
+This page maps the Stata commands `mvgstudy`, `mvdstudy` and `mvcrr` (version 1.6.0) to the
 Python API. It is the only page of this documentation that refers to the Stata implementation;
 the other pages describe the methods on their own.
 
@@ -17,6 +17,7 @@ called; `print(result)` shows Stata-style tables.
 | `use mvgstudyexampledata.dta` | `df = mvg.load_example("mvgstudyexampledata")` |
 | `mvgstudy (x1 x2 = p i p#i)` | `g = mvg.gstudy(df, "x1 x2 = p i p#i")` (spaces around `=` are optional, as in Stata 1.5.2) |
 | `mvgstudy (...) if cond` | `mvg.gstudy(df.query("cond"), ...)` |
+| `..., missing(listwise)` / `missing(pairwise)` | `missing="listwise"` (default) / `missing="pairwise"` (no abbreviations) |
 | `..., bootstrap reps(1000) seed(42) ci_level(95)` | `bootstrap=True, reps=1000, seed=42, ci_level=95` |
 | `..., bootunit(p)` / `bootunit(p r)` | `bootunit="p"` / `bootunit=["p", "r"]` |
 | `mvdstudy, object(p) errortype(relative) current` | `g.dstudy(object="p", errortype="relative", current=True)` |
@@ -32,7 +33,8 @@ called; `print(result)` shows Stata-style tables.
 | `mvcrr, ... pwmeans bootstrap ci_level()` | `pwmeans=True, bootstrap=True, ci_level=` |
 | `mvcrr, ... fix(r 2)` | `fix={"r": 2}` |
 | `mata drop c` | not needed |
-| `biascorrect`, `nl()` as a synonym of `nfacet()`, `r(*_orth)` and `r(*_bc)` aliases | not available (deprecated in Stata) |
+| `nl()` as a synonym of `nfacet()` | not available (deprecated in Stata) |
+| `biascorrect`, `r(*_orth)` and `r(*_bc)` aliases | not available (removed in Stata 1.6.0) |
 
 ## Differences in behaviour
 
@@ -60,8 +62,9 @@ called; `print(result)` shows Stata-style tables.
   `r(emcp2)`, ... in the order of `r(effects)`, and bootstrap tables are named with `#` and
   `|` replaced by `_`. In Python the name keeps the `#` and `|` (`"i#p"`, `"i|p"`), and
   `g.effects.index(effect) + 1` gives the Stata number.
-- **Missing outcomes.** Listwise exclusion is always applied, before levels and balance are
-  determined, and the count is in `g.n_dropped`.
+- **Missing outcomes.** `missing="listwise"` (default) or `"pairwise"`, as Stata's
+  `missing()`, applied before levels and balance are determined; the count of excluded rows is
+  in `g.n_dropped`.
 
 ## `mvgstudy` stored results: `GStudyResult`
 
@@ -71,6 +74,10 @@ called; `print(result)` shows Stata-style tables.
 | `r(P)` | `g.P` (DataFrame, effects x effects) |
 | `r(df)` | `g.df` (Series indexed by effect) |
 | `r(cp_solved)` | `g.cp_solved` (bool) |
+| `r(N)`, `r(npsd)` | `g.n_obs`, `g.npsd` |
+| `r(missing)`, `r(method)` | `g.missing`, `g.method` |
+| `r(n_pair)`, `r(pair_method)` | `g.n_pair`, `g.pair_method` (DataFrames, outcomes x outcomes) |
+| `r(df_outcome)` | `g.df_outcome` (DataFrame, effects x outcomes; `None` under listwise) |
 | `r(varlist)` | `g.outcomes` |
 | `r(effects)` | `g.effects` (same order) |
 | `r(emcp_table_`*eff*`)` | `g.boot_tables[effect]` or `g.bootstrap_table(effect)` (rows `v_w`; columns `estimate se ci_lo ci_hi`) |

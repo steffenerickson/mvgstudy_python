@@ -40,3 +40,4 @@ p#i|h Component
                 Jhat | -.0000568   .0008851            
                pihat |  .0000494     .00005    .000989 
 (note: one or more variance component estimates are negative; this is expected for near-zero components in unbalanced designs; see Brennan 2001, Ch. 3)
+(note: 2 component matrix/matrices are not positive semidefinite; this is expected for near-zero components and under pairwise estimation)

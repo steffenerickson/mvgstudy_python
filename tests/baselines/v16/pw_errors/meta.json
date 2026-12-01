@@ -1,0 +1,26 @@
+{
+  "fixture_id": "pw_errors",
+  "family": "v16",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.6.0",
+  "mvgstudy_commit": "fd24157",
+  "mvgstudy_describe": "v1.5.0-9-gfd24157",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": null,
+  "balanced": null,
+  "seed": null,
+  "n_outcomes": 2,
+  "data_sha256": "37f4b2d3f7875a561d6da92537157b03721acd27971777216965d9fb895d5473",
+  "data_rows": 40,
+  "notes": "10 persons x 4 items; x1 on items 1-2, x2 on items 3-4 (never on one row), x3 all missing, x4 complete",
+  "calls": [
+    {"id": "err_rule", "cmd": "mvgstudy (x1 x4 = p i p#i), missing(foo)", "rc": 198},
+    {"id": "err_allmis", "cmd": "mvgstudy (x1 x3 = p i p#i), missing(pairwise)", "rc": 2000},
+    {"id": "err_never", "cmd": "mvgstudy (x1 x2 = p i p#i), missing(pairwise)", "rc": 2000},
+    {"id": "err_lw", "cmd": "mvgstudy (x1 x2 = p i p#i)", "rc": 2000},
+    {"id": "g_abbr_p", "cmd": "mvgstudy (x1 x4 = p i p#i), missing(p)", "rc": 0},
+    {"id": "g_abbr_l", "cmd": "mvgstudy (x1 x4 = p i p#i), missing(list)", "rc": 0},
+    {"id": "g_uni", "cmd": "mvgstudy (x1 = p i p#i), missing(pairwise)", "rc": 0}
+  ]
+}

@@ -1,4 +1,6 @@
 {
+  "missing": "listwise",
+  "method": "anova",
   "varlist": "y1 y2",
   "effects": "P T|P R|T|P"
 }

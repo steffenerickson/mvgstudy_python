@@ -1,0 +1,21 @@
+{
+  "fixture_id": "pw_code4",
+  "family": "v16",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.6.0",
+  "mvgstudy_commit": "fd24157",
+  "mvgstudy_describe": "v1.5.0-9-gfd24157",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": null,
+  "balanced": null,
+  "seed": null,
+  "n_outcomes": 2,
+  "data_sha256": "10dd179e8afb3866e28348d7618f7c483349209785d47bf204178b9856c4472b",
+  "data_rows": 12,
+  "notes": "12 persons, one item each (p x i, 4 items); x2 missing in row 1: harmonic fallback (code 4)",
+  "calls": [
+    {"id": "g_lw", "cmd": "mvgstudy (x1 x2 = p i p#i)", "rc": 0},
+    {"id": "g", "cmd": "mvgstudy (x1 x2 = p i p#i), missing(pairwise)", "rc": 0}
+  ]
+}

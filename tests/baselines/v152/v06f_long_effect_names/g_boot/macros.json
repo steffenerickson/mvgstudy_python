@@ -1,4 +1,6 @@
 {
+  "missing": "listwise",
+  "method": "anova",
   "varlist": "x1 x2",
   "effects": "person occasion_of_measurement person#occasion_of_measurement"
 }

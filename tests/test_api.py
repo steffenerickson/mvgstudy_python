@@ -103,7 +103,7 @@ def test_notes_are_normalised(df):
     d.loc[[3, 10], "x1"] = np.nan
     gg = mvg.gstudy(d, EQ)
     assert all(not n.lower().startswith("note:") and "  " not in n for n in gg.notes)
-    assert any(n.startswith("unbalanced design detected") and "CP-terms" in n
+    assert any(n.startswith("unbalanced design detected") and "TP terms" in n
                for n in gg.notes)
 
 
@@ -123,19 +123,20 @@ def test_empty_bootstrap_replicate_is_a_clean_error():
 
 
 def test_skipped_jackknife_reps_are_reported():
-    """S40 (Stata 1.5.2 e928ee2): unbalanced p x (i:h:r) with bootunit(h): the jackknife over
-    the two h levels per r leaves rank-deficient replicates; they are reported in a note (and
-    the replicate run no longer fails, S39)."""
-    from pathlib import Path
-
+    """S40: skipped jackknife reps are reported in a note.  Since 0.2.0 (TP terms) the
+    review_n3 jackknife reps are no longer rank-deficient (Stata 1.6.0 moved its S40 test the
+    same way), so the note is checked on the S28 data: 5 persons, 6 rows of p x i; leaving
+    out person 1 leaves a rank-deficient TP system (1 of 5 jackknife reps skipped).  The
+    jackknife is deterministic, so the seed does not matter."""
     import pandas as pd
-    d = pd.read_csv(Path(__file__).parent / "data" / "review_n3_unbal.csv")
+    d = pd.DataFrame({"p": [1, 1, 2, 3, 4, 5], "i": [1, 2, 1, 2, 1, 2],
+                      "x1": [0.5, -0.2, 1.1, 0.3, 1.9, 1.2],
+                      "x2": [0.1, 0.7, -0.4, 0.2, 0.9, -1.0]})
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        gg = mvg.gstudy(d, "x1 x2 = p r h|r i|h|r p#r p#h|r p#i|h|r", bootstrap=True,
-                        reps=20, seed=52, bootunit="h")
-    assert any("jackknife reps had a rank-deficient CP coefficient matrix" in n
-               for n in gg.notes)
+        gg = mvg.gstudy(d, "x1 x2 = p i p#i", bootstrap=True, reps=40, seed=28, bootunit="p")
+    assert any("1 of 5 jackknife reps needed a fallback estimator (rank-deficient system) or "
+               "could not be estimated and were skipped" in n for n in gg.notes), gg.notes
 
 
 def test_facetnum_non_integer_rc126(g):

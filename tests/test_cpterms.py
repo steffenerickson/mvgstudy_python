@@ -1,8 +1,10 @@
-"""Unit and property tests for the unbalanced CP-terms engine (``mvgstudy._cpterms``).
+"""Unit and property tests for the unbalanced engine (``mvgstudy._cpterms``).
 
-No expected numbers are typed in: the centred-CP coefficients K* (S1, 1.5.2; see
-STATA_FIXES_F3.md) are checked against an independent group-count computation, and the CP
-solution against the SSCP/EMS path, the Stata fixtures, or itself under invariances.
+0.2.0 (Stata 1.6.0): analogous TP terms for listwise data.  No expected numbers are typed
+in: the TP coefficients K_T are checked against an independent group-count computation and
+a literal loop, and the TP solution against the SSCP/EMS path, the Stata fixtures, or itself
+under invariances.  The cross-pattern CP terms (``cpx``) are checked against the centred-CP
+coefficients K* of 0.1.0 when both outcomes share one row set.
 """
 
 from __future__ import annotations
@@ -40,13 +42,13 @@ def _engine(Y, Z, effects, facets, varlist=None):
 
 
 def _run_cp(e):
-    """The CP-terms steps of ``init_inputs_direct`` run unconditionally (forces the
+    """The TP-terms steps of ``init_inputs_direct`` run unconditionally (forces the
     unbalanced path, also on balanced data)."""
     e.filter_missing_values()
     e.get_df_unbalanced()
     e.cp_solved = 0
-    e.get_cp_all()
-    e.get_cp_coefficients()
+    e.get_tp_all()
+    e.get_tp_coefficients()
     e.solve_cp_system()
     return e
 
@@ -65,7 +67,21 @@ def _p_x_i(cells, seed=0):
 
 
 def _ref_k(Z, facets, beta, alpha):
-    """Independent K*[beta, alpha] from pandas group counts:
+    """Independent K_T[beta, alpha] from pandas group counts:
+    sum_(b,a) n_ba^2 / n_b - sum_a n_a^2 / n over the observed cells (b, a) of
+    flat(beta) U flat(alpha)."""
+    df = pd.DataFrame(Z, columns=facets)
+    fb = sorted(set(beta.replace("|", "#").split("#")))
+    fa = sorted(set(alpha.replace("|", "#").split("#")))
+    fba = sorted(set(fb) | set(fa))
+    cells = df.groupby(fba).size().rename("nba").reset_index()
+    cells = cells.join(df.groupby(fb).size().rename("nb"), on=fb)
+    na = df.groupby(fa).size().to_numpy(float)
+    return float((cells["nba"] ** 2 / cells["nb"]).sum() - (na**2).sum() / len(df))
+
+
+def _ref_kstar(Z, facets, beta, alpha):
+    """Independent centred-CP K*[beta, alpha] (0.1.0) from pandas group counts:
     sum_(b,a) (n_ba/n_b)^2 - (1/n_beta) sum_a (sum_b n_ba/n_b)^2 over the observed cells
     (b, a) of flat(beta) U flat(alpha)."""
     df = pd.DataFrame(Z, columns=facets)
@@ -80,7 +96,7 @@ def _ref_k(Z, facets, beta, alpha):
     return float((cells["r"] ** 2).sum() - (S**2).sum() / n_beta)
 
 
-def _loop_kcoef_beta_alpha(e, beta, alpha):
+def _loop_kcoef_tp(e, beta, alpha):
     """Literal (unvectorized) loop over the observed (beta, alpha) cells of the cell cache."""
     flat_a, flat_b = e._flat_facets(alpha), e._flat_facets(beta)
     gamma = e._setdiff(flat_a, flat_b)
@@ -91,16 +107,14 @@ def _loop_kcoef_beta_alpha(e, beta, alpha):
     bcols = e._find_facet_cols_in_key(flat_b, bg_key)
     acols = e._find_facet_cols_in_key(flat_a, bg_key)
     nb: dict[tuple, float] = {}
+    na: dict[tuple, float] = {}
     for r in range(E.shape[0]):
         kb = tuple(E[r, c] for c in bcols)
         nb[kb] = nb.get(kb, 0.0) + sz[r]
-    first, S = 0.0, {}
-    for r in range(E.shape[0]):
-        ratio = sz[r] / nb[tuple(E[r, c] for c in bcols)]
-        first += ratio**2
         ka = tuple(E[r, c] for c in acols)
-        S[ka] = S.get(ka, 0.0) + ratio
-    return first - sum(v**2 for v in S.values()) / len(nb)
+        na[ka] = na.get(ka, 0.0) + sz[r]
+    first = sum(sz[r] ** 2 / nb[tuple(E[r, c] for c in bcols)] for r in range(E.shape[0]))
+    return first - sum(v**2 for v in na.values()) / float(np.sum(sz))
 
 
 _UNBAL = [f for f in load_fixtures("gstudy")
@@ -157,7 +171,7 @@ def test_kcoef_two_facet(cells):
     _run_cp(e)
     Z = e.Z_data
     eff = e.effects
-    assert e.K_mat.shape == (len(eff), len(eff))  # no mu row/column (S1)
+    assert e.K_mat.shape == (len(eff), len(eff))  # no mu row/column
     for i, b in enumerate(eff):
         for j, a in enumerate(eff):
             assert e.K_mat[i, j] == pytest.approx(_ref_k(Z, e.facets, b, a), rel=1e-12,
@@ -165,31 +179,32 @@ def test_kcoef_two_facet(cells):
 
 
 def test_kcoef_balanced_closed_form():
-    """Balanced p x i (n_p x n_i): E CP*(p) = (n_p - 1)(Sigma_p + Sigma_pi / n_i)."""
+    """Balanced p x i (n_p x n_i): E T(p) = n_i (n_p - 1) Sigma_p + (n_p - 1) Sigma_pi, i.e.
+    the ANOVA sums of squares (T(beta) = SS(beta) + lower terms)."""
     cells = [(i, p) for i in range(1, 4) for p in range(1, 6)]
     e = _p_x_i(cells)
     _run_cp(e)
     n_i, n_p = 3, 5
     k_p, k_i, k_pi = (e.effects.index(x) for x in ("p", "i", "p#i"))
     K = e.K_mat
-    assert K[k_p, k_p] == pytest.approx(n_p - 1)
-    assert K[k_p, k_i] == pytest.approx(0, abs=1e-14)
-    assert K[k_p, k_pi] == pytest.approx((n_p - 1) / n_i)
-    assert K[k_i, k_i] == pytest.approx(n_i - 1)
-    assert K[k_i, k_pi] == pytest.approx((n_i - 1) / n_p)
+    assert K[k_p, k_p] == pytest.approx(n_i * (n_p - 1))
+    assert K[k_p, k_i] == pytest.approx(0, abs=1e-12)
+    assert K[k_p, k_pi] == pytest.approx(n_p - 1)
+    assert K[k_i, k_i] == pytest.approx(n_p * (n_i - 1))
+    assert K[k_i, k_pi] == pytest.approx(n_i - 1)
     assert K[k_pi, k_pi] == pytest.approx(n_p * n_i - 1)
-    assert K[k_pi, k_p] == pytest.approx((n_p - 1) * n_i)
+    assert K[k_pi, k_p] == pytest.approx(n_i * (n_p - 1))
 
 
 @pytest.mark.parametrize("fx", _UNBAL[::7], ids=[f.id for f in _UNBAL[::7]])
 def test_kcoef_vectorized_equals_loop(fx):
-    """The vectorized K[beta, alpha] reproduces the Mata loop bit for bit, and matches the
+    """The vectorized K_T[beta, alpha] reproduces the literal loop and matches the
     independent group-count reference."""
     e = _engine_from_fixture(fx)
     for b, a in itertools.product(e.effects, e.effects):
-        got = e._kcoef_beta_alpha(b, a)
+        got = e._kcoef_tp(b, a)
         scale = max(1.0, abs(got))
-        assert got == pytest.approx(_loop_kcoef_beta_alpha(e, b, a), abs=1e-11 * scale), (b, a)
+        assert got == pytest.approx(_loop_kcoef_tp(e, b, a), abs=1e-11 * scale), (b, a)
         assert got == pytest.approx(_ref_k(e.Z_data, e.facets, b, a), abs=1e-11 * scale)
 
 
@@ -206,11 +221,11 @@ def test_df_unbalanced_formula_on_balanced_data(fx):
 
 
 # --------------------------------------------------------------------------------------
-# solve: CP path vs SSCP path, invariances
+# solve: TP path vs SSCP path, invariances
 # --------------------------------------------------------------------------------------
 @pytest.mark.parametrize("fx", _BAL, ids=[f.id for f in _BAL])
 def test_balanced_cp_path_equals_sscp_path(fx):
-    """Balanced data pushed through the CP-terms path give the ANOVA (SSCP/EMS) estimates."""
+    """Balanced data pushed through the TP-terms path give the ANOVA (SSCP/EMS) estimates."""
     ref = run_gstudy_engine(fx)
     e = _run_cp(_engine_from_fixture(fx))
     assert e.cp_solved == 1
@@ -311,7 +326,7 @@ def test_gap5a_duplicate_cells_rejected(fx):
 
 
 def test_translation_invariance_unbalanced():
-    """S1: centred CP terms make the estimates invariant to y -> y + c."""
+    """TP terms (like the centred CP terms of 0.1.0) are invariant to y -> y + c."""
     fx = _UNBAL[0]
     base = _run_cp(_engine_from_fixture(fx))
     e0 = _engine_from_fixture(fx)
@@ -320,3 +335,30 @@ def test_translation_invariance_unbalanced():
         e1 = _run_cp(_engine(e0.Y_data + c, e0.Z_data, e0.effects, e0.facets))
         for k, v in base.covcomps.items():
             assert_close(e1.covcomps[k], v, rtol=1e-8, atol=1e-10 * scale, what=f"{k} c={c}")
+
+
+# --------------------------------------------------------------------------------------
+# cross-pattern CP terms (cpx) and the pairwise driver (0.2.0)
+# --------------------------------------------------------------------------------------
+@pytest.mark.parametrize("cells", _CELL_SETS[:2])
+def test_cpx_same_rows_equals_centred_cp(cells):
+    """With identical row sets, cpx gives the 0.1.0 centred-CP K* (independent reference)."""
+    e = _p_x_i(cells)
+    K, q = _cpterms.cpx(e.Z_data, e.Y_data[:, 0], e.Y_data[:, 1], e.effects, e.facets)
+    for i, b in enumerate(e.effects):
+        for j, a in enumerate(e.effects):
+            assert K[i, j] == pytest.approx(_ref_kstar(e.Z_data, e.facets, b, a), rel=1e-12,
+                                            abs=1e-13)
+
+
+def test_cpx_none_without_common_cell():
+    e = _p_x_i([(1, 1), (1, 2), (2, 1), (2, 2)])
+    yv = np.array([1.0, np.nan, 2.0, np.nan])
+    yw = np.array([np.nan, 1.0, np.nan, 3.0])
+    assert _cpterms.cpx(e.Z_data, yv, yw, e.effects, e.facets) is None  # no common p#i cell
+
+
+def test_colmeans_ignore_missing_per_column():
+    Y = np.array([[1.0, np.nan], [3.0, 4.0], [np.nan, 8.0]])
+    assert_close(_cpterms.colmeans(Y), [2.0, 6.0])
+    assert np.isnan(_cpterms.colmeans(np.array([[np.nan], [np.nan]]))).all()

@@ -1,6 +1,34 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.2.0 — 2026-12-01
+
+Ports Stata `mvgstudy` 1.6.0 (`ported_from_stata = "1.6.0"`).
+
+- **Unbalanced designs: analogous TP terms replace the CP terms.** The estimator for
+  unbalanced data is Henderson's Method 1 (Brennan, 2001, Sec. 11.1.2). Like the centred CP
+  terms of 0.1.0 it is unbiased, invariant to adding a constant and equal to the SSCP path on
+  balanced data; in simulations it was never meaningfully less precise and reduced the SD of
+  interaction and residual components by up to 65%. **Results on unbalanced data change**;
+  balanced results are unchanged.
+- **New `missing=` argument of `gstudy`** (`"listwise"`, the default and previous behaviour,
+  or `"pairwise"`). Under `"pairwise"` only rows with every outcome missing are dropped;
+  outcomes observed on identical rows are estimated together, and covariances between
+  outcomes observed on different rows use centred cross-pattern CP terms, with a fallback
+  to the listwise estimator on the jointly observed rows; outcomes never observed together
+  raise `DesignError` (rc 2000).
+- New `GStudyResult` fields: `missing`, `method`, `n_pair`, `pair_method`, `npsd`,
+  `df_outcome`. A note reports component matrices that are not positive semidefinite (also
+  under listwise).
+- Bootstrap: replicates use the same `missing` rule; a replicate is skipped when it needs a
+  fallback the original estimate did not, or cannot be estimated; elements not estimable in
+  the original data are missing in the bootstrap tables.
+- `crr`: under pairwise, Abar, Jbar and mu_pi (and the `pwmeans` versions) use each
+  outcome's observed rows; in single-replication mode each disattenuation term is averaged
+  over the objects that enter that element.
+- Engine test hook `force_cp_solve` renamed `force_unbal_solve`.
+
+
+## 0.1.0 — 2026-12-01
 
 First release. Ports Stata `mvgstudy` 1.5.2 (`ported_from_stata = "1.5.2"`), including the
 corrections made in Stata 1.5.2 during the port (STATA_FIXES.md S1-S41), among them:

@@ -1,0 +1,54 @@
+. mvgstudy (x1 x2 = p i h p#i p#h i#h p#i#h)
+(note: 395 observation(s) excluded because of missing values in the outcome variables)
+Note: unbalanced design detected (395 of 1200 fully-crossed cells empty, 33%);
+      using analogous TP terms (Henderson Method 1; Brennan, 2001, Sec. 11.1.2).
+
+p Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  1.156618            
+                  x2 |  .4044355   .7282004 
+
+i Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  1.078111   .1635591 
+                  x2 |  .1635591   .5565265 
+
+h Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .2559258    .227859 
+                  x2 |   .227859   .1546034 
+
+p#i Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .4431924   .0829306 
+                  x2 |  .0829306   .3246987 
+
+p#h Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .3367251            
+                  x2 |  .0791494   .2491686 
+
+i#h Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .0983356   .0104835 
+                  x2 |  .0104835   .3055478 
+
+p#i#h Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .5222244   .3180109 
+                  x2 |  .3180109   .8416537 
+(note: 1 component matrix/matrices are not positive semidefinite; this is expected for near-zero components and under pairwise estimation)

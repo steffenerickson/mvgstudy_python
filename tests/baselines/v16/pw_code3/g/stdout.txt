@@ -1,0 +1,28 @@
+. mvgstudy (x1 x2 = p i p#i), missing(pairwise)
+Note: missing(pairwise): outcomes are observed on different rows.
+      x1: n = 40, balanced (ANOVA)
+      x2: n = 40, balanced (ANOVA)
+      x1,x2: fallback: listwise estimator on the jointly observed rows; n jointly observed = 20
+Note: x1,x2: not estimable on its rows (df <= 0 there); set to missing for: p i p#i
+
+p Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 | -.0001802            
+                  x2 |         .   .2068117 
+
+i Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 | -.0380265            
+                  x2 |         .  -.0314749 
+
+p#i Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .7609746            
+                  x2 |         .   .6302173 
+(note: one or more variance component estimates are negative; this is expected for near-zero components in unbalanced designs; see Brennan 2001, Ch. 3)

@@ -123,16 +123,20 @@ from the method of moments applied to the sums of squares and cross-products (SS
 multivariate analysis of variance (Brennan, 2001, Ch. 9). The coefficients that relate the
 expected mean cross-products to the components are returned as `g.P`.
 
-**Unbalanced designs.** When cell sizes differ, the exact cross-product (CP) terms method of
-Brennan (2001, Sec. 11.1.3) is used automatically; no action is needed. A coefficient
-matrix K is built from the cell counts, and the linear system that relates the expected CP
-matrices of cell means to the components is solved directly. No harmonic-mean approximation
-is made. The estimator is unbiased and consistent, with higher sampling variance than in a
-balanced design.
+**Unbalanced designs.** When cell sizes differ, the analogous TP-terms method (Henderson's
+Method 1; Brennan, 2001, Sec. 11.1.2) is used automatically; no action is needed. For each
+effect the TP term is the count-weighted sum of squares and cross-products of its cell means
+about the grand mean. A coefficient matrix K is built from the cell counts, and the linear
+system that relates the expected TP terms to the components is solved directly. No
+harmonic-mean approximation is made. The estimator is unbiased and consistent, with higher
+sampling variance than in a balanced design. The estimates are invariant to adding a
+constant to an outcome, and they equal the balanced-design estimates when the design happens
+to be balanced.
 
-Each CP term is centred at the unweighted mean of its own cell means, and K is derived for the
-centred terms. As a consequence the estimates are invariant to adding a constant to an
-outcome, and they equal the balanced-design estimates when the design happens to be balanced.
+Version 0.1.0 used cross-product (CP) terms (Brennan, 2001, Sec. 11.1.3) here. Both are
+unbiased; in simulations the TP terms were never meaningfully less precise and reduced the
+standard deviation of interaction and residual components by up to 65%, so estimates for
+unbalanced data differ from those of 0.1.0. Balanced results are unchanged.
 
 ```python
 import numpy as np
@@ -150,8 +154,8 @@ print(np.allclose(gu.covcomps["p"], gs.covcomps["p"]))
 ```text
 False True
        x1     x2
-x1  1.394  0.471
-x2  0.471  0.665
+x1  1.436  0.490
+x2  0.490  0.685
 True
 ```
 
@@ -166,10 +170,10 @@ Ch. 3).
 
 ## Missing outcome values
 
-A row with a missing value in any outcome is excluded before anything else is computed, so
-facet levels, balance and degrees of freedom refer to the rows that remain. Nothing is
-dropped silently: `g.n_dropped` counts the excluded rows, the printed result says so, and a
-facet level left without rows is not counted.
+By default (`missing="listwise"`) a row with a missing value in any outcome is excluded
+before anything else is computed, so facet levels, balance and degrees of freedom refer to
+the rows that remain. Nothing is dropped silently: `g.n_dropped` counts the excluded rows,
+the printed result says so, and a facet level left without rows is not counted.
 
 ```python
 holes = df.copy()
@@ -182,8 +186,45 @@ print(gm.n_obs, gm.n_dropped, gm.balanced)
 1198 2 False
 ```
 
-Dropping rows from a balanced grid makes the design unbalanced, so the CP-terms method is
+Dropping rows from a balanced grid makes the design unbalanced, so the TP-terms method is
 used.
+
+With `missing="pairwise"` only rows on which every outcome is missing are excluded. Each
+variance is estimated from the rows where its outcome is observed, and each covariance from
+the rows of its two outcomes. Outcomes observed on exactly the same rows are estimated
+together as above (balance is decided for each such group). The covariance of two outcomes
+observed on different rows uses cross-pattern CP terms (Brennan, 2001, Sec. 11.1.3): for
+each effect, over the cells observed for both outcomes, the products of the two outcomes'
+cell means about their means. If that system is rank-deficient, the listwise estimator on the
+rows where both outcomes are observed is used; if the two outcomes are never observed on the
+same row, an error is raised. When outcomes are missing independently, pairwise estimation
+uses much more of the data than listwise deletion.
+
+```python
+gp = mvg.gstudy(holes, "x1 x2 = p#i#h", missing="pairwise")
+print(gp.n_obs, gp.method)
+print(gp.pair_method)
+print(gp.n_pair)
+```
+
+```text
+1200 pairwise
+     x1   x2
+x1  1.0  2.0
+x2  2.0  0.0
+        x1      x2
+x1  1198.0  1198.0
+x2  1198.0  1200.0
+```
+
+`g.pair_method` records the method of every element: 0 SSCP (balanced), 1 TP terms,
+2 cross-pattern CP terms, 3 the listwise estimator on the jointly observed rows (fallback),
+4 the harmonic-mean approximation. `g.n_pair` gives the rows behind each element. Component
+matrices assembled element by element need not be positive semidefinite; `g.npsd` counts
+those that are not, and a note says so. `g.df`, `g.P` and `g.facet_levels` describe all
+rows with at least one outcome; `g.df_outcome` gives each outcome's degrees of freedom. On
+complete data, or when all outcomes are observed on the same rows, the two rules give the
+same result.
 
 ## The result
 
@@ -198,6 +239,10 @@ used.
 | `outcomes`, `effects`, `facets` | names; `facets` is sorted alphabetically |
 | `facet_levels` | number of levels of each facet in the data used |
 | `balanced`, `cp_solved` | design and method flags |
+| `missing`, `method` | missing-data rule; `"anova"`, `"TP"`, `"harmonic"` or `"pairwise"` |
+| `pair_method`, `n_pair` | method code and number of rows of each element, outcomes x outcomes |
+| `npsd` | number of component matrices that are not positive semidefinite |
+| `df_outcome` | with `missing="pairwise"`: degrees of freedom on each outcome's rows |
 | `n_obs`, `n_dropped` | rows used, rows excluded for a missing outcome |
 | `notes` | notes produced during estimation |
 | `boot_tables[effect]` | with `bootstrap=True`: BCa summary of each effect, see {doc}`bootstrap` |

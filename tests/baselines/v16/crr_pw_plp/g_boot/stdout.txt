@@ -1,0 +1,56 @@
+. mvgstudy (Ahat Jhat pihat = p l|p), missing(pairwise) bootstrap reps(40) seed(1622)
+(note: 1 observation(s) excluded because all outcome variables are missing)
+Note: missing(pairwise): outcomes are observed on different rows.
+      Ahat: n = 1369, unbalanced (analogous TP terms)
+      Jhat: n = 1528, unbalanced (analogous TP terms)
+      pihat: n = 1387, unbalanced (analogous TP terms)
+      Ahat,Jhat: cross-pattern CP terms (Brennan, 2001, Sec. 11.1.3); n jointly observed = 1305
+      Ahat,pihat: cross-pattern CP terms (Brennan, 2001, Sec. 11.1.3); n jointly observed = 1185
+      Jhat,pihat: cross-pattern CP terms (Brennan, 2001, Sec. 11.1.3); n jointly observed = 1323
+
+p Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat |  .0017838                       
+                Jhat | -.0000584    .003843            
+               pihat |  .0000439   .0001552   .0025059 
+
+l|p Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat |  .0009498                       
+                Jhat |  1.04e-06   .0019631            
+               pihat |  .0000558   .0000645   .0030408 
+
+Running bootstrap (B=40, boot-p, 95% BCa CIs)...
+Bootstrap complete.
+
+Bootstrap Summary: p Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+           Ahat_Ahat |    0.0018     0.0002     0.0015     0.0021 
+           Ahat_Jhat |   -0.0001     0.0002    -0.0006     0.0003 
+          Ahat_pihat |    0.0000     0.0002    -0.0002     0.0005 
+           Jhat_Ahat |   -0.0001     0.0002    -0.0006     0.0003 
+           Jhat_Jhat |    0.0038     0.0004     0.0031     0.0045 
+          Jhat_pihat |    0.0002     0.0003    -0.0002     0.0007 
+          pihat_Ahat |    0.0000     0.0002    -0.0002     0.0005 
+          pihat_Jhat |    0.0002     0.0003    -0.0002     0.0007 
+         pihat_pihat |    0.0025     0.0003     0.0021     0.0031 
+
+Bootstrap Summary: l|p Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+           Ahat_Ahat |    0.0009     0.0000     0.0009     0.0010 
+           Ahat_Jhat |    0.0000     0.0001    -0.0001     0.0001 
+          Ahat_pihat |    0.0001     0.0001    -0.0001     0.0002 
+           Jhat_Ahat |    0.0000     0.0001    -0.0001     0.0001 
+           Jhat_Jhat |    0.0020     0.0001     0.0018     0.0022 
+          Jhat_pihat |    0.0001     0.0001    -0.0002     0.0002 
+          pihat_Ahat |    0.0001     0.0001    -0.0001     0.0002 
+          pihat_Jhat |    0.0001     0.0001    -0.0002     0.0002 
+         pihat_pihat |    0.0030     0.0001     0.0028     0.0032 

@@ -1,7 +1,7 @@
 . mvgstudy (x1 x2 = p i p#i)
 Note: unbalanced design detected (30 of 36 fully-crossed cells empty, 83%);
-      using the CP-terms method (Brennan, 2001, Sec. 11.1.3) with centred CP terms.
-Warning: CP-terms coefficient matrix is rank-deficient; falling back to harmonic-mean approximation.
+      using analogous TP terms (Henderson Method 1; Brennan, 2001, Sec. 11.1.2).
+Warning: TP-terms coefficient matrix is rank-deficient; falling back to harmonic-mean approximation.
 Note: effect(s) p#i have df <= 0 and are not estimable;
       components set to missing: p i p#i
 

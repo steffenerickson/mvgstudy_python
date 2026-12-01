@@ -1,27 +1,27 @@
 . mvgstudy (x1 x2 = p i p#i), bootstrap reps(40) seed(101)
 Note: unbalanced design detected (1 of 30 fully-crossed cells empty, 3%);
-      using the CP-terms method (Brennan, 2001, Sec. 11.1.3) with centred CP terms.
+      using analogous TP terms (Henderson Method 1; Brennan, 2001, Sec. 11.1.2).
 
 p Component
 
                      |        x1         x2 
 ---------------------+---------------------
-                  x1 |  1.913448            
-                  x2 |  .0617892   .2328733 
+                  x1 |  2.006412            
+                  x2 |  .0618266   .2406646 
 
 i Component
 
                      |        x1         x2 
 ---------------------+---------------------
-                  x1 |  .8162979            
-                  x2 | -.4106636   .2125763 
+                  x1 |   .865505            
+                  x2 | -.4020549    .187645 
 
 p#i Component
 
                      |        x1         x2 
 ---------------------+---------------------
-                  x1 |  1.104042            
-                  x2 |  .4904182   .7737348 
+                  x1 |  .9831772            
+                  x2 |  .4832615    .787651 
 
 Running bootstrap (B=40, boot-p, 95% BCa CIs)...
 Warning: BCa jackknife has only 6 leave-out units (p); acceleration estimates are unreliable; check that the nesting direction in the termlist is what you intend (a|b means a nested within b).
@@ -31,25 +31,25 @@ Bootstrap Summary: p Component (95% BCa CI)
 
                      |  estimate         se      ci_lo      ci_hi 
 ---------------------+-------------------------------------------
-               x1_x1 |    1.9134     1.1383    -0.0459     3.9216 
-               x1_x2 |    0.0618     0.1412    -0.1804     0.6502 
-               x2_x1 |    0.0618     0.1412    -0.1804     0.6502 
-               x2_x2 |    0.2329     0.2332    -0.1935     0.6839 
+               x1_x1 |    2.0064     1.1568    -0.0864     3.9216 
+               x1_x2 |    0.0618     0.1420    -0.1804     0.6502 
+               x2_x1 |    0.0618     0.1420    -0.1804     0.6502 
+               x2_x2 |    0.2407     0.2389    -0.1979     0.6839 
 
 Bootstrap Summary: i Component (95% BCa CI)
 
                      |  estimate         se      ci_lo      ci_hi 
 ---------------------+-------------------------------------------
-               x1_x1 |    0.8163     0.3262     0.3913     1.4709 
-               x1_x2 |   -0.4107     0.1743    -0.6742    -0.2479 
-               x2_x1 |   -0.4107     0.1743    -0.6742    -0.2479 
-               x2_x2 |    0.2126     0.2398     0.1228     0.3698 
+               x1_x1 |    0.8655     0.3130     0.4175     1.4709 
+               x1_x2 |   -0.4021     0.1585    -0.6163    -0.2479 
+               x2_x1 |   -0.4021     0.1585    -0.6163    -0.2479 
+               x2_x2 |    0.1876     0.2341     0.1265     0.4239 
 
 Bootstrap Summary: p#i Component (95% BCa CI)
 
                      |  estimate         se      ci_lo      ci_hi 
 ---------------------+-------------------------------------------
-               x1_x1 |    1.1040     0.3607     0.6476     1.8017 
-               x1_x2 |    0.4904     0.1721     0.2492     0.7807 
-               x2_x1 |    0.4904     0.1721     0.2492     0.7807 
-               x2_x2 |    0.7737     0.2443     0.5729     1.0612 
+               x1_x1 |    0.9832     0.2731     0.6961     1.3463 
+               x1_x2 |    0.4833     0.1584     0.2826     0.7202 
+               x2_x1 |    0.4833     0.1584     0.2826     0.7202 
+               x2_x2 |    0.7877     0.2639     0.5494     1.0833 

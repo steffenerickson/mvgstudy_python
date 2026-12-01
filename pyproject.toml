@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mvgstudy"
-version = "0.1.0"
+version = "0.2.0"
 description = "Multivariate generalizability theory: G-studies, D-studies and construct-relevant reliability"
 readme = "README.md"
 license = "MIT"

@@ -1,0 +1,41 @@
+. mvgstudy (x1 x2 = p h i|p p#h h#i|p), missing(pairwise)
+(note: 51 observation(s) excluded because all outcome variables are missing)
+Note: missing(pairwise): outcomes are observed on different rows.
+      x1: n = 942, unbalanced (analogous TP terms)
+      x2: n = 948, unbalanced (analogous TP terms)
+      x1,x2: cross-pattern CP terms (Brennan, 2001, Sec. 11.1.3); n jointly observed = 741
+
+p Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .7803488            
+                  x2 |  .4316959   .6812118 
+
+h Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .7470228            
+                  x2 |  1.043439   1.757332 
+
+i|p Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .6296153            
+                  x2 |  .1866392   .8048232 
+
+p#h Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .3439537            
+                  x2 |  .0516061   .3891927 
+
+h#i|p Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .7473507            
+                  x2 |  .3690835   .9290277 

@@ -1,0 +1,16 @@
+. mvgstudy (Ahat Jhat pihat = p), missing(pairwise)
+Note: missing(pairwise): outcomes are observed on different rows.
+      Ahat: n = 142, balanced (ANOVA)
+      Jhat: n = 140, balanced (ANOVA)
+      pihat: n = 144, balanced (ANOVA)
+      Ahat,Jhat: cross-pattern CP terms (Brennan, 2001, Sec. 11.1.3); n jointly observed = 136
+      Ahat,pihat: cross-pattern CP terms (Brennan, 2001, Sec. 11.1.3); n jointly observed = 136
+      Jhat,pihat: cross-pattern CP terms (Brennan, 2001, Sec. 11.1.3); n jointly observed = 134
+
+p Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat |  .0019074                       
+                Jhat |  .0000475   .0035606            
+               pihat | -.0001633   .0002336   .0027912 

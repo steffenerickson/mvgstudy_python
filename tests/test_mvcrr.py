@@ -31,6 +31,7 @@ import numpy as np
 import pandas as pd
 import pytest
 from _harness import gstudy_sample, run_gstudy_engine
+from mvgstudy._errors import OptionError
 from conftest import ATOL, RTOL, RTOL_SOLVE, load_fixtures
 
 from mvgstudy._bootstrap import _Resampler, run_gstudy_bootstrap
@@ -128,6 +129,10 @@ def parse_mvcrr_cmd(cmd: str) -> dict:
     for flag in ("current", "pwmeans", "bootstrap"):
         if _flag(cmd, flag):
             kw[flag] = True
+    # 1.6.0: biascorrect was removed (Stata: unknown option, rc 198; Python crr() has no
+    # such argument)
+    if _flag(cmd, "biascorrect"):
+        raise OptionError(198, "option biascorrect not allowed (removed in 1.6.0)")
     return kw
 
 

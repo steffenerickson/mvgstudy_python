@@ -52,15 +52,36 @@ class GStudyResult:
     df : pandas.Series
         Degrees of freedom of each effect.
     balanced : bool
-        True if every cell of the fully crossed/nested design has exactly one observation.
+        True if every cell of the fully crossed/nested design has exactly one observation
+        (with ``missing="pairwise"``: True only if every element uses the balanced SSCP
+        path, that is ``pair_method`` is 0 throughout; a cross-pattern or joint-row element
+        makes it False).
     cp_solved : bool
-        True if the components of an unbalanced design come from the exact
-        cross-product (CP) terms solution; False for balanced designs and when the CP
-        system was rank-deficient and the harmonic-mean approximation was used instead.
+        True if the design is unbalanced (for some element) and every element was solved
+        exactly (TP terms or, under pairwise, cross-pattern CP terms); False for balanced
+        designs and when the harmonic-mean approximation was used.  Superseded by
+        :attr:`method` and :attr:`pair_method`.
     n_obs : int
         Rows used in estimation.
     n_dropped : int
-        Rows removed because an outcome was missing.
+        Rows removed because an outcome was missing (``"pairwise"``: every outcome).
+    missing : str
+        Missing-data rule: ``"listwise"`` or ``"pairwise"``.
+    method : str
+        ``"anova"`` (balanced), ``"TP"``, ``"harmonic"`` (fallback) or ``"pairwise"`` (see
+        :attr:`pair_method`).
+    n_pair : pandas.DataFrame
+        Outcomes x outcomes: rows on which both outcomes are observed (diagonal: each
+        outcome's rows).
+    pair_method : pandas.DataFrame
+        Outcomes x outcomes: method of each element; 0 SSCP (balanced), 1 TP terms,
+        2 cross-pattern CP terms, 3 listwise estimator on the jointly observed rows
+        (fallback), 4 harmonic-mean approximation.
+    npsd : int
+        Number of component matrices that are not positive semidefinite.
+    df_outcome : pandas.DataFrame or None
+        With ``missing="pairwise"``: degrees of freedom of each effect on each outcome's
+        rows (effects x outcomes); ``None`` under listwise.
     notes : tuple of str
         Notes produced during estimation (unbalanced design, dropped rows, negative
         components, fallbacks).
@@ -98,6 +119,12 @@ class GStudyResult:
     n_obs: int
     n_dropped: int
     notes: tuple[str, ...]
+    missing: str = "listwise"
+    method: str = ""
+    n_pair: pd.DataFrame | None = None
+    pair_method: pd.DataFrame | None = None
+    npsd: int = 0
+    df_outcome: pd.DataFrame | None = None
     boot_tables: dict[str, pd.DataFrame] | None = None
     reps: int | None = None
     ci_level: float | None = None
@@ -123,6 +150,13 @@ class GStudyResult:
                 "One or more variance component estimates are negative; this can happen for "
                 "components near zero (Brennan, 2001, Ch. 3)."
             )
+        if int(eng.npsd) > 0:
+            notes.append(
+                f"{int(eng.npsd)} component matrix/matrices are not positive semidefinite; "
+                "this is expected for near-zero components and under pairwise estimation."
+            )
+        pm = np.asarray(eng.pair_method, dtype=float)
+        pw = eng.missing_rule == "pairwise"
         res = cls(
             outcomes=outs,
             effects=list(eng.effects),
@@ -131,11 +165,19 @@ class GStudyResult:
             covcomps=covcomps,
             P=pd.DataFrame(np.array(eng.P, dtype=float), index=eng.effects, columns=eng.effects),
             df=pd.Series(np.asarray(eng.df, dtype=float).ravel(), index=eng.effects, name="df"),
-            balanced=bool(eng.is_bal),
+            balanced=bool((pm == 0).all()) if pw else bool(eng.is_bal),
             cp_solved=bool(eng.cp_solved),
             n_obs=int(eng.Y_data.shape[0]),
             n_dropped=int(prep.n_rows_dropped),
             notes=normalize_notes(notes),
+            missing=eng.missing_rule,
+            method=eng.method_,
+            n_pair=pd.DataFrame(np.asarray(eng.n_pair, dtype=float), index=outs, columns=outs),
+            pair_method=pd.DataFrame(pm, index=outs, columns=outs),
+            npsd=int(eng.npsd),
+            df_outcome=(None if eng.df_outcome is None else
+                        pd.DataFrame(np.asarray(eng.df_outcome, dtype=float),
+                                     index=list(eng.effects), columns=outs)),
             _engine=eng,
             _levels=dict(prep.levels),
             _data=None if data is None else data.iloc[prep.rows].reset_index(drop=True),
@@ -154,8 +196,9 @@ class GStudyResult:
             if fin.all() and not np.allclose(a, a.T, rtol=1e-9, atol=tol):
                 raise ContractError(f"component {eff} is not symmetric")
         # S2: on the SSCP / fallback path an effect with df <= 0 is not estimable and its
-        # component must be missing (the CP-terms solution does not use df, as in Stata)
-        bad = [] if self.cp_solved else [
+        # component must be missing (the TP-terms and pairwise solutions do not use df, as in
+        # Stata)
+        bad = [] if (self.cp_solved or self.missing == "pairwise") else [
             e for e, d in self.df.items()
             if d <= 0 and np.isfinite(self.covcomps[e].to_numpy()).any()]
         if bad:

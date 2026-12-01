@@ -1,0 +1,25 @@
+{
+  "fixture_id": "pw_D1_bal_ind30",
+  "family": "v16",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.6.0",
+  "mvgstudy_commit": "fd24157",
+  "mvgstudy_describe": "v1.5.0-9-gfd24157",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "D1",
+  "balanced": true,
+  "seed": 90210,
+  "n_outcomes": 2,
+  "data_sha256": "f0bf4e5f902d456257217bb9d55f211183666cbbd65b7417283d6d3b199bc3d2",
+  "data_rows": 300,
+  "notes": "D1 bal seed 90210; outcome missingness ind30 drawn with set seed 1601 (Stata 19 runiform); missing outcomes are empty in data.csv",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 x2 = p i p#i), missing(pairwise)", "rc": 0},
+    {"id": "d_rel_cur", "cmd": "mvdstudy, object(p) errortype(relative) current", "rc": 0},
+    {"id": "d_abs_fn", "cmd": "mvdstudy, object(p) errortype(absolute) facetnum(5)", "rc": 0},
+    {"id": "d_comp", "cmd": "mvdstudy, object(p) errortype(relative) current compositeweights(mvgx_w)", "rc": 0, "inputs": {"mvgx_w": [[0.5], [0.5]]}},
+    {"id": "g_lw", "cmd": "mvgstudy (x1 x2 = p i p#i)", "rc": 0},
+    {"id": "d_lw_cur", "cmd": "mvdstudy, object(p) errortype(relative) current", "rc": 0}
+  ]
+}

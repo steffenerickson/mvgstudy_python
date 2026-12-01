@@ -55,10 +55,20 @@ class Engine:
         self.sscplist = {}
         self.mscplist = {}
         self.covcomps = {}
-        # CP-terms (unbalanced) path (mata:194-196)
+        # unbalanced (TP-terms) path (mata:194-196)
         self.K_mat: np.ndarray | None = None
         self.cpcache: dict[str, Any] = {}
         self.cp_solved = 0
+        # v1.6.0: missing-data rule and per-element method record (SPEC_16 Sec. 3-5)
+        self.missing_rule = "listwise"
+        self.method_ = ""
+        self.pair_method: np.ndarray | None = None
+        self.n_pair: np.ndarray | None = None
+        self.df_outcome: np.ndarray | None = None
+        self.npsd = 0
+        self.err_rc = 0
+        self.err_msg = ""
+        self.pw_done = 0
         # raw data (mata:199-200); Z_data holds 1-based sequential facet codes
         self.Y_data = np.zeros((0, 0))
         self.Z_data = np.zeros((0, 0))
@@ -105,7 +115,6 @@ class Engine:
         self.crr_facets: list[str] = []
         self.crr_facetn = np.zeros(0)
         self.crr_deps = np.nan
-        self.crr_isbal = 0
         self.aug_w: np.ndarray | None = None
         self.crr_state: dict[str, Any] = {}
         # messages that Stata prints with printf; the API layer turns them into
@@ -137,18 +146,20 @@ class Engine:
     _canonical_key = _design._canonical_key
     _build_idx_map = _design._build_idx_map
 
-    # ---- (3) unbalanced CP-terms engine (mata:270-281) ----
+    # ---- (3) unbalanced engine: TP terms, pairwise (mata16) ----
     filter_missing_values = _design.filter_missing_values
     get_df_unbalanced = _cpterms.get_df_unbalanced
-    get_cp_all = _cpterms.get_cp_all
-    get_cp_coefficients = _cpterms.get_cp_coefficients
+    get_tp_all = _cpterms.get_tp_all
+    get_tp_coefficients = _cpterms.get_tp_coefficients
     solve_cp_system = _cpterms.solve_cp_system
-    force_cp_solve = _cpterms.force_cp_solve
+    force_unbal_solve = _cpterms.force_unbal_solve
+    estimate_pairwise = _cpterms.estimate_pairwise
+    _count_npsd = _cpterms.count_npsd
     _flat_key = _cpterms._flat_key
     _flat_facets = _cpterms._flat_facets
     _setdiff = _cpterms._setdiff
     _find_facet_cols_in_key = _cpterms._find_facet_cols_in_key
-    _kcoef_beta_alpha = _cpterms._kcoef_beta_alpha
+    _kcoef_tp = _cpterms._kcoef_tp
     _get_means_only = _cpterms._get_means_only
 
     # ---- D-study (mata:145-149, 283-285, 328-337) ----

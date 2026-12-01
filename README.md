@@ -37,7 +37,7 @@ print(round(c.crr, 3))
 
 | Function | Purpose |
 |---|---|
-| `mvg.gstudy(data, equation, ...)` | variance and covariance components for any crossed/nested design; balanced designs by the SSCP method of moments, unbalanced designs by the exact cross-product terms method (Brennan, 2001); rows with missing outcomes are excluded and counted; optional bootstrap with BCa intervals |
+| `mvg.gstudy(data, equation, ...)` | variance and covariance components for any crossed/nested design; balanced designs by the SSCP method of moments, unbalanced designs by the analogous TP-terms method (Henderson's Method 1; Brennan, 2001); rows with missing outcomes are excluded listwise (counted) or used pairwise (`missing="pairwise"`); optional bootstrap with BCa intervals |
 | `g.dstudy(object=..., ...)` | projected generalizability (relative) or dependability (absolute) coefficients at observed or proposed facet sizes; fixed facets; composite scores; propagated bootstrap intervals |
 | `g.crr(object=..., ...)` | projected construct-relevant reliability panel (CRR_zc, delta_beta, CRR, Jbar, Abar) for classifier measurement designs (Erickson & Wong, 2026) |
 | `mvg.load_example(name)` | the three simulated example datasets |
@@ -59,7 +59,7 @@ sphinx-build -b html docs docs/_build/html
 `help(mvg.gstudy)`, `help(mvg.dstudy)` and `help(mvg.crr)` show the same text.
 
 This package ports the Stata package
-[steffenerickson/mvgstudy](https://github.com/steffenerickson/mvgstudy) (version 1.5.2) and gives
+[steffenerickson/mvgstudy](https://github.com/steffenerickson/mvgstudy) (version 1.6.0) and gives
 the same results. If you know the Stata commands, see `docs/stata_mapping.md` for the mapping of
 commands, options and stored results to the Python API.
 

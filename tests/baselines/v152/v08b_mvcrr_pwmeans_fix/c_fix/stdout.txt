@@ -2,17 +2,17 @@
 
 Projected Construct-Relevant Reliability (DCF at every effect containing p)
 ------------------------------------------------------------------------
-  CRR_zc  (ranking statistic; zero-covariance)   =    0.2860
-  delta_beta (alignment check; beta - J-bar)     =   -0.0244
-  CRR     (covariance-inclusive)                 =    0.2672
+  CRR_zc  (ranking statistic; zero-covariance)   =    0.2821
+  delta_beta (alignment check; beta - J-bar)     =   -0.0252
+  CRR     (covariance-inclusive)                 =    0.2634
   J-bar   (mean class separation)                =    0.5321
   A-bar   (mean false-positive intercept)        =    0.1471
 ------------------------------------------------------------------------
-  lambda_zc                                      =    0.3268
-  Erho2_DCF:p (zero-covariance)                  =    0.8752
-  lambda  = corr(tau, pi)^2 (cov.-inclusive)     =    0.3054
-  Erho2_DCF:p (covariance-inclusive)             =    0.8748
-  beta (slope of universe score on prevalence)   =    0.5077
+  lambda_zc                                      =    0.3190
+  Erho2_DCF:p (zero-covariance)                  =    0.8843
+  lambda  = corr(tau, pi)^2 (cov.-inclusive)     =    0.2977
+  Erho2_DCF:p (covariance-inclusive)             =    0.8846
+  beta (slope of universe score on prevalence)   =    0.5069
   mu_pi (mean prevalence)                        =    0.0997
   sigma2_eps (realization variance)              =  0.000000
         source: 0 (default; utterance-sampling noise absorbed in the facet components)
@@ -27,20 +27,20 @@ Variance components as used, zero-covariance path (post-truncation)
 
              |         Ahat          Jhat         pihat 
 -------------+-----------------------------------------
-           p |     0.001982      0.004306      0.003497 
-         p_r |     0.000621      0.000999      0.000784 
+           p |     0.002036      0.004367      0.003466 
+         p_r |     0.000568      0.000981      0.000766 
 
 
 Covariance components as used, orthogonal path (post-truncation, PSD-repaired)
 
              |        var_A         var_J        var_pi        cov_AJ       cov_Api       cov_Jpi 
 -------------+-----------------------------------------------------------------------------------
-           p |     0.001982      0.004306      0.003497      0.000063     -0.000122      0.000366 
-         p_r |     0.000621      0.000999      0.000784     -0.000086     -0.000005      0.000035 
+           p |     0.002036      0.004367      0.003466      0.000042     -0.000123      0.000362 
+         p_r |     0.000568      0.000981      0.000766     -0.000036     -0.000016      0.000002 
 
 
 Error contributions by effect (V(e)/d(e))
 
              |      divisor        err_zc      err_orth 
 -------------+-----------------------------------------
-         p_r |     2.000000      0.000432      0.000422 
+         p_r |     2.000000      0.000402      0.000390 

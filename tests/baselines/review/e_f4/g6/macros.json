@@ -1,4 +1,6 @@
 {
+  "missing": "listwise",
+  "method": "TP",
   "varlist": "x1 x2",
   "effects": "o i r p i#o o#r i#r o#p i#p p#r i#o#r i#o#p o#p#r i#p#r i#o#p#r"
 }

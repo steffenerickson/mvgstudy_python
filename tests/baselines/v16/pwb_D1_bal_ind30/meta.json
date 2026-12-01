@@ -1,0 +1,22 @@
+{
+  "fixture_id": "pwb_D1_bal_ind30",
+  "family": "v16",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.6.0",
+  "mvgstudy_commit": "fd24157",
+  "mvgstudy_describe": "v1.5.0-9-gfd24157",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "D1",
+  "balanced": true,
+  "seed": 90210,
+  "n_outcomes": 2,
+  "data_sha256": "1c6b7e2ce338da0207da62abd66c75ee402478323f2082d2879e1bfda5b6c7ef",
+  "data_rows": 300,
+  "notes": "D1 bal seed 90210, ind30 with set seed 1611; pairwise bootstrap",
+  "calls": [
+    {"id": "g_boot", "cmd": "mvgstudy (x1 x2 = p i p#i), missing(pairwise) bootstrap reps(50) seed(1611)", "rc": 0, "seed": 1611, "reps": 50},
+    {"id": "d_b_cur", "cmd": "mvdstudy, object(p) errortype(relative) current bootstrap", "rc": 0},
+    {"id": "g_boot_i", "cmd": "mvgstudy (x1 x2 = p i p#i), missing(pairwise) bootstrap reps(30) seed(1612) bootunit(i)", "rc": 0, "seed": 1612, "reps": 30}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "fixture_id": "pwb_D5_unbal_ind20",
+  "family": "v16",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.6.0",
+  "mvgstudy_commit": "fd24157",
+  "mvgstudy_describe": "v1.5.0-9-gfd24157",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "D5",
+  "balanced": false,
+  "seed": 90210,
+  "n_outcomes": 2,
+  "data_sha256": "5bf6f36a49fe37005a78ca2a9a606aab399efffc61eeef8373c5af91b9b1672d",
+  "data_rows": 1109,
+  "notes": "D5 unbal seed 90210, ind20 with set seed 1613; pairwise bootstrap (default bootunit p)",
+  "calls": [
+    {"id": "g_boot", "cmd": "mvgstudy (x1 x2 = p h i|p p#h h#i|p), missing(pairwise) bootstrap reps(30) seed(1613)", "rc": 0, "seed": 1613, "reps": 30},
+    {"id": "d_b_abs", "cmd": "mvdstudy, object(p) errortype(absolute) facetnum(2 3) bootstrap", "rc": 0}
+  ]
+}

@@ -1,0 +1,57 @@
+. mvgstudy (x1 x2 = p i p#i), missing(pairwise) bootstrap reps(50) seed(1611)
+(note: 25 observation(s) excluded because all outcome variables are missing)
+Note: missing(pairwise): outcomes are observed on different rows.
+      x1: n = 219, unbalanced (analogous TP terms)
+      x2: n = 203, unbalanced (analogous TP terms)
+      x1,x2: cross-pattern CP terms (Brennan, 2001, Sec. 11.1.3); n jointly observed = 147
+
+p Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .8297909            
+                  x2 |  .3792726   .8277879 
+
+i Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |   .691555            
+                  x2 |  .1433077    .546444 
+
+p#i Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .7118929            
+                  x2 |  .1449327   .8639608 
+
+Running bootstrap (B=50, boot-p, 95% BCa CIs)...
+Bootstrap complete.
+
+Bootstrap Summary: p Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+               x1_x1 |    0.8298     0.2082     0.4932     1.3919 
+               x1_x2 |    0.3793     0.1037     0.2324     0.5906 
+               x2_x1 |    0.3793     0.1037     0.2324     0.5906 
+               x2_x2 |    0.8278     0.1458     0.4771     1.1328 
+
+Bootstrap Summary: i Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+               x1_x1 |    0.6916     0.1428     0.3828     0.9650 
+               x1_x2 |    0.1433     0.1089    -0.0936     0.2840 
+               x2_x1 |    0.1433     0.1089    -0.0936     0.2840 
+               x2_x2 |    0.5464     0.1253     0.3690     0.7749 
+
+Bootstrap Summary: p#i Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+               x1_x1 |    0.7119     0.1169     0.5127     0.9268 
+               x1_x2 |    0.1449     0.1049    -0.1940     0.3209 
+               x2_x1 |    0.1449     0.1049    -0.1940     0.3209 
+               x2_x2 |    0.8640     0.1301     0.5550     1.0854 

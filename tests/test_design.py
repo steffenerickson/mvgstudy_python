@@ -58,8 +58,8 @@ def make_engine(monkeypatch, prep: PreparedInput, design) -> Engine:
     """Run ``init_inputs_direct`` on ``prep`` with the cross-module steps stubbed out."""
     monkeypatch.setattr(Engine, "_cache_cellmeans", _cache_cellmeans)
     for name in (
-        "get_df_balanced", "get_sscp_all", "get_df_unbalanced", "get_cp_all",
-        "get_cp_coefficients",
+        "get_df_balanced", "get_sscp_all", "get_df_unbalanced", "get_tp_all",
+        "get_tp_coefficients",
     ):
         monkeypatch.setattr(Engine, name, lambda self: None)
     monkeypatch.setattr(Engine, "solve_cp_system", lambda self: setattr(self, "cp_solved", 1))
@@ -362,7 +362,7 @@ def test_unbalanced_note_text(monkeypatch):
     # 1058 of 1200 cells present: 100*(1200-1058)/1200 = 11.83 -> 12
     assert e.notes[0] == (
         "Note: unbalanced design detected (142 of 1200 fully-crossed cells empty, 12%); "
-        "using the CP-terms method (Brennan, 2001, Sec. 11.1.3) with centred CP terms."
+        "using analogous TP terms (Henderson Method 1; Brennan, 2001, Sec. 11.1.2)."
     )
 
 
@@ -371,8 +371,8 @@ def test_unbalanced_note_suppressed_when_quiet(monkeypatch):
     d = parse_design(EXPECTED["D1_unbal"]["equation"])
     prep = prepare_input(df, d)
     monkeypatch.setattr(Engine, "_cache_cellmeans", _cache_cellmeans)
-    for name in ("get_df_balanced", "get_sscp_all", "get_df_unbalanced", "get_cp_all",
-                 "get_cp_coefficients"):
+    for name in ("get_df_balanced", "get_sscp_all", "get_df_unbalanced", "get_tp_all",
+                 "get_tp_coefficients"):
         monkeypatch.setattr(Engine, name, lambda self: None)
     monkeypatch.setattr(Engine, "solve_cp_system", lambda self: setattr(self, "cp_solved", 1))
     e = Engine()

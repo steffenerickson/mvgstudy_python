@@ -1,52 +1,53 @@
 . mvgstudy (x1 x2 = p i h p#i p#h i#h p#i#h)
 Note: unbalanced design detected (128 of 1200 fully-crossed cells empty, 11%);
-      using the CP-terms method (Brennan, 2001, Sec. 11.1.3) with centred CP terms.
+      using analogous TP terms (Henderson Method 1; Brennan, 2001, Sec. 11.1.2).
 
 p Component
 
                      |        x1         x2 
 ---------------------+---------------------
-                  x1 |  1.309362            
-                  x2 |   .406591   .6330461 
+                  x1 |  1.288613            
+                  x2 |  .4046845     .63381 
 
 i Component
 
                      |        x1         x2 
 ---------------------+---------------------
-                  x1 |  .9642479            
-                  x2 |  .2069236   .5557354 
+                  x1 |   .954366            
+                  x2 |   .202187   .5517512 
 
 h Component
 
                      |        x1         x2 
 ---------------------+---------------------
-                  x1 |  .2447412            
-                  x2 |  .2150326   .1788515 
+                  x1 |  .2481113            
+                  x2 |  .2171548    .180288 
 
 p#i Component
 
                      |        x1         x2 
 ---------------------+---------------------
-                  x1 |  .2983728            
-                  x2 |  .0618373   .4350103 
+                  x1 |  .3201468            
+                  x2 |  .0899648   .4260286 
 
 p#h Component
 
                      |        x1         x2 
 ---------------------+---------------------
-                  x1 |   .231205            
-                  x2 |  .1447267    .352782 
+                  x1 |  .2328668            
+                  x2 |   .116203   .2667997 
 
 i#h Component
 
                      |        x1         x2 
 ---------------------+---------------------
-                  x1 |  .0903797            
-                  x2 |  .0500329   .2806335 
+                  x1 |  .0847542            
+                  x2 |  .0525535   .2850819 
 
 p#i#h Component
 
                      |        x1         x2 
 ---------------------+---------------------
-                  x1 |  .6608864            
-                  x2 |  .2223665   .5964884 
+                  x1 |  .6689707            
+                  x2 |   .224524   .6882996 
+(note: 1 component matrix/matrices are not positive semidefinite; this is expected for near-zero components and under pairwise estimation)

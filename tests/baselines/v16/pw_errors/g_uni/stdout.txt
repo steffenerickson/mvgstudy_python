@@ -1,0 +1,22 @@
+. mvgstudy (x1 = p i p#i), missing(pairwise)
+(note: 20 observation(s) excluded because all outcome variables are missing)
+
+p Component
+
+                     |        x1 
+---------------------+----------
+                  x1 |  .1429361 
+
+i Component
+
+                     |        x1 
+---------------------+----------
+                  x1 | -.0234203 
+
+p#i Component
+
+                     |        x1 
+---------------------+----------
+                  x1 |  1.153414 
+(note: one or more variance component estimates are negative; this is expected for near-zero components in unbalanced designs; see Brennan 2001, Ch. 3)
+(note: 1 component matrix/matrices are not positive semidefinite; this is expected for near-zero components and under pairwise estimation)

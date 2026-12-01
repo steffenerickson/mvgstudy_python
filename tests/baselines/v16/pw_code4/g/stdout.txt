@@ -1,0 +1,30 @@
+. mvgstudy (x1 x2 = p i p#i), missing(pairwise)
+Note: missing(pairwise): outcomes are observed on different rows.
+      x1: n = 12, harmonic-mean approximation (fallback)
+      x2: n = 11, harmonic-mean approximation (fallback)
+      x1,x2: fallback: harmonic-mean approximation on the jointly observed rows; n jointly observed = 11
+Warning: some elements use the harmonic-mean approximation (rank-deficient systems).
+Note: x1: not estimable on its rows (df <= 0 there); set to missing for: p i p#i
+Note: x1,x2: not estimable on its rows (df <= 0 there); set to missing for: p i p#i
+Note: x2: not estimable on its rows (df <= 0 there); set to missing for: p i p#i
+
+p Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |         .            
+                  x2 |         .          . 
+
+i Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |         .            
+                  x2 |         .          . 
+
+p#i Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |         .            
+                  x2 |         .          . 

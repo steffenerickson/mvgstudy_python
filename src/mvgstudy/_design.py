@@ -28,6 +28,7 @@ import pandas as pd
 from ._parse import ParsedDesign, facet_in_effect, nesting_parents
 from ._errors import DesignError
 from ._linalg import group_ids, lexorder
+from ._linalg import mm as _mm
 
 
 # --------------------------------------------------------------------------------------
@@ -58,12 +59,15 @@ def get_facetlevelproducts(self):
 
 # mata152:713-795
 def init_inputs_direct(self, Y, Z, effects_in, facets_in, varlist_in, facetlevels_in):
-    """Load data into the engine and run the SSCP (balanced) or CP-terms (unbalanced) path.
+    """Load data into the engine and run the SSCP (balanced), TP-terms (unbalanced) or
+    pairwise path (``self.missing_rule == "pairwise"`` and outcomes observed on different
+    rows; :func:`mvgstudy._cpterms.estimate_pairwise`).
 
-    Rows with a missing outcome are dropped first (a guard: :func:`prepare_input` has
-    already excluded them).  ``Z`` may hold arbitrary numeric facet values; each column is
-    re-coded to sequential 1-based ranks so the packed-integer cell keys work even when
-    values have gaps, and nested facets are then renumbered within their parents
+    Rows with a missing outcome (pairwise: every outcome missing) are dropped first (a guard:
+    :func:`prepare_input` has already excluded them).  ``Z`` may hold arbitrary numeric facet
+    values; each column is re-coded to sequential 1-based ranks so the packed-integer cell
+    keys work even when values have gaps, and nested facets are then renumbered within their
+    parents
     (:func:`_renumber_nested`).  The facet-level counts are taken from the rows passed:
     ``facetlevels_in`` is superseded (Stata 1.5.2, S24), so bootstrap and jackknife
     replicates are counted from their own rows; it only fixes the orientation in Mata and
@@ -94,11 +98,34 @@ def init_inputs_direct(self, Y, Z, effects_in, facets_in, varlist_in, facetlevel
     self.szcache = {}
 
     self.cp_solved = 0
+    self.pw_done = 0
+    self.err_rc = 0
+    self.err_msg = ""
+    O = ~np.isnan(self.Y_data)
+    self.n_pair = _mm(O.T.astype(float), O.astype(float))
+    self.df_outcome = None
+    k = self.Y_data.shape[1]
+    if self.missing_rule == "pairwise" and not O.all():
+        # v1.6.0: outcomes observed on different rows (SPEC_16 Sec. 3.2)
+        self.is_bal = self.is_balanced()
+        if self.is_bal:
+            self.get_df_balanced()
+        else:
+            self.get_df_unbalanced()
+            self.get_eff_facetlevels()
+        self.estimate_pairwise()
+        init_inputs(self, {}, effects_in, facets_in, varlist_in, fl, self.df)
+        return
+    if self.missing_rule == "pairwise" and k > 1 and not self.quiet_:
+        self.notes.append("Note: all outcomes are observed on the same rows; pairwise equals "
+                          "listwise.")
     self.is_bal = self.is_balanced()
 
     if self.is_bal:
         self.get_df_balanced()
         self.get_sscp_all()
+        self.method_ = "anova"
+        self.pair_method = np.zeros((k, k))
     else:
         warn_exp = 1.0
         for jj in range(fl.shape[0]):
@@ -108,18 +135,22 @@ def init_inputs_direct(self, Y, Z, effects_in, facets_in, varlist_in, facetlevel
         if not self.quiet_:
             self.notes.append(
                 f"Note: unbalanced design detected ({warn_exp - warn_obs:g} of {warn_exp:g} "
-                f"fully-crossed cells empty, {warn_pct:g}%); using the CP-terms method "
-                "(Brennan, 2001, Sec. 11.1.3) with centred CP terms."
+                f"fully-crossed cells empty, {warn_pct:g}%); using analogous TP terms "
+                "(Henderson Method 1; Brennan, 2001, Sec. 11.1.2)."
             )
         self.get_df_unbalanced()
         self.cp_solved = 0
-        self.get_cp_all()
-        self.get_cp_coefficients()
+        self.get_tp_all()
+        self.get_tp_coefficients()
         self.solve_cp_system()
         self.get_eff_facetlevels()
         if not self.cp_solved:
             # Rank-deficient fallback: revert to harmonic-mean approximation
             self.get_sscp_all()
+        self.method_ = "TP" if self.cp_solved else "harmonic"
+        self.pair_method = np.full((k, k), 1.0 if self.cp_solved else 4.0)
+    if self.missing_rule == "pairwise":
+        self.df_outcome = np.tile(np.asarray(self.df, dtype=float).reshape(-1, 1), (1, k))
 
     init_inputs(self, getattr(self, "sscplist", {}), effects_in, facets_in, varlist_in,
                 fl, self.df)
@@ -256,8 +287,12 @@ def get_eff_facetlevels(self):
 
 # mata:1525-1542
 def filter_missing_values(self):
-    """Listwise deletion of rows with any missing outcome; clears the cell caches."""
-    keep = ~np.isnan(self.Y_data).any(axis=1)
+    """Listwise: drop rows with any missing outcome; pairwise (1.6.0): drop rows on which
+    every outcome is missing.  Clears the cell caches."""
+    if self.missing_rule == "pairwise":
+        keep = ~np.isnan(self.Y_data).all(axis=1)
+    else:
+        keep = ~np.isnan(self.Y_data).any(axis=1)
     n_dropped = self.Y_data.shape[0] - int(keep.sum())
     if n_dropped == 0:
         return
@@ -311,6 +346,9 @@ class PreparedInput:
         ``"reused"`` (child codes restart within parents); both give the same estimates.
     notes : list of str
         Human-readable account of anything dropped.
+    missing : str
+        ``"listwise"`` or ``"pairwise"`` (the rule the sample was built with; the caller sets
+        ``Engine.missing_rule`` from it).
     """
 
     Y: np.ndarray
@@ -328,6 +366,7 @@ class PreparedInput:
     vanished_levels: dict[str, list[Any]] = field(default_factory=dict)
     nesting: dict[str, str] = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
+    missing: str = "listwise"
 
 
 def _expand_outcomes(tokens: list[str], columns: list[str], facets: list[str]) -> list[str]:
@@ -412,14 +451,16 @@ def _check_columns(df: pd.DataFrame, outcomes: list[str], facets: list[str]) -> 
         )
 
 
-def prepare_input(df: pd.DataFrame, design: ParsedDesign) -> PreparedInput:
+def prepare_input(df: pd.DataFrame, design: ParsedDesign,
+                  missing: str = "listwise") -> PreparedInput:
     """Validate ``df`` against ``design`` and build the engine inputs.
 
     Order of the steps, as in the Stata command (mvgstudy.ado v1.5.2):
 
     1. outcome and facet columns exist (rc 111); outcomes are numeric (rc 109) and finite;
     2. rows with a missing outcome are excluded (the estimation sample; a note gives the
-       count); no rows left -> rc 2000;
+       count); with ``missing="pairwise"`` only rows on which every outcome is missing, and
+       an outcome with no observation left is an error (rc 2000); no rows left -> rc 2000;
     3. each facet, in sorted order: numeric (rc 109; string facets must be coded first, for
        example with ``pandas.factorize``), no missing value in the estimation sample (rc 416);
     4. the facets identify one row per cell in the estimation sample (rc 459);
@@ -453,12 +494,23 @@ def prepare_input(df: pd.DataFrame, design: ParsedDesign) -> PreparedInput:
         ycols.append(v)
     Y_all = np.column_stack(ycols) if ycols else np.zeros((len(df), 0))
 
-    # ---- estimation sample: rows with a missing outcome are excluded first (S4)
-    keep = ~np.isnan(Y_all).any(axis=1)
+    # ---- estimation sample: rows with a missing outcome are excluded first (S4);
+    #      pairwise (1.6.0): only rows on which every outcome is missing
+    if missing not in ("listwise", "pairwise"):
+        raise ValueError(f"missing must be 'listwise' or 'pairwise', got {missing!r}")
+    if missing == "pairwise":
+        keep = ~np.isnan(Y_all).all(axis=1)
+    else:
+        keep = ~np.isnan(Y_all).any(axis=1)
     n_in = len(df)
     n_drop = int(n_in - keep.sum())
     if keep.sum() == 0:
         raise DesignError("no observations: every row has a missing outcome", rc=2000)
+    if missing == "pairwise":
+        for j, o in enumerate(outcomes):
+            if np.isnan(Y_all[keep, j]).all():
+                raise DesignError(f"outcome {o} has no observations in the estimation sample",
+                                  rc=2000)
     rows = np.flatnonzero(keep)
     kept = df.iloc[rows]
 
@@ -517,7 +569,8 @@ def prepare_input(df: pd.DataFrame, design: ParsedDesign) -> PreparedInput:
     if n_drop:
         notes.append(
             f"note: {n_drop} observation(s) excluded because of missing values in the "
-            "outcome variables"
+            "outcome variables" if missing == "listwise" else
+            f"note: {n_drop} observation(s) excluded because all outcome variables are missing"
         )
         for f, g in vanished.items():
             notes.append(f"facet '{f}': level(s) {g} not present in the estimation sample")
@@ -537,6 +590,7 @@ def prepare_input(df: pd.DataFrame, design: ParsedDesign) -> PreparedInput:
         dropped_index=list(df.index[~keep]),
         vanished_levels=vanished,
         notes=notes,
+        missing=missing,
     )
     prep.nesting = _nesting_report(prep, list(design.effects))
     return prep

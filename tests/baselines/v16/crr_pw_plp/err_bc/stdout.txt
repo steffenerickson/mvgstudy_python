@@ -1,0 +1,2 @@
+. mvcrr, object(p) nfacet(l 4) biascorrect
+option biascorrect not allowed

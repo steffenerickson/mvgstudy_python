@@ -1,0 +1,20 @@
+{
+  "fixture_id": "pw_code3",
+  "family": "v16",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.6.0",
+  "mvgstudy_commit": "fd24157",
+  "mvgstudy_describe": "v1.5.0-9-gfd24157",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": null,
+  "balanced": null,
+  "seed": null,
+  "n_outcomes": 2,
+  "data_sha256": "cecf45e2c12bd3e584d665d72d499c15401a527f36bb4f17b4b7661f36a0e8fd",
+  "data_rows": 60,
+  "notes": "20 persons x 3 items; x1 on items 1-2, x2 on items 2-3: cross-pattern K rank-deficient, joint-row fallback (pair_method 3)",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 x2 = p i p#i), missing(pairwise)", "rc": 0}
+  ]
+}

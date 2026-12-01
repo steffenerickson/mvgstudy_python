@@ -1,0 +1,2 @@
+. mvgstudy (x1 x4 = p i p#i), missing(foo)
+mvgstudy: missing() must be listwise or pairwise

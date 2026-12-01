@@ -1,0 +1,21 @@
+{
+  "fixture_id": "pw_not_estimable",
+  "family": "v16",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.6.0",
+  "mvgstudy_commit": "fd24157",
+  "mvgstudy_describe": "v1.5.0-9-gfd24157",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": null,
+  "balanced": null,
+  "seed": null,
+  "n_outcomes": 2,
+  "data_sha256": "360c5abeb9f68197e8a8e193b6675d1e6d5f0f1ccc7135ba3da7a3ff1eb6595c",
+  "data_rows": 120,
+  "notes": "20 persons x 6 items; x1 on items 1-3, x2 on items 3-6 (one common item): x1,x2 element missing with a note",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 x2 = p i p#i), missing(pairwise)", "rc": 0},
+    {"id": "g_boot", "cmd": "mvgstudy (x1 x2 = p i p#i), missing(pairwise) bootstrap reps(30) seed(3)", "rc": 0, "seed": 3, "reps": 30}
+  ]
+}

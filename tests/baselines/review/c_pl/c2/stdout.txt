@@ -2,17 +2,17 @@
 
 Projected Construct-Relevant Reliability (DCF at every effect containing p)
 ------------------------------------------------------------------------
-  CRR_zc  (ranking statistic; zero-covariance)   =    0.3033
-  delta_beta (alignment check; beta - J-bar)     =    0.3358
-  CRR     (covariance-inclusive)                 =    0.5365
+  CRR_zc  (ranking statistic; zero-covariance)   =    0.3975
+  delta_beta (alignment check; beta - J-bar)     =    0.2068
+  CRR     (covariance-inclusive)                 =    0.5839
   J-bar   (mean class separation)                =    0.6719
   A-bar   (mean false-positive intercept)        =    0.0578
 ------------------------------------------------------------------------
-  lambda_zc                                      =    0.3909
-  Erho2_DCF:p (zero-covariance)                  =    0.7758
-  lambda  = corr(tau, pi)^2 (cov.-inclusive)     =    0.6517
-  Erho2_DCF:p (covariance-inclusive)             =    0.8231
-  beta (slope of universe score on prevalence)   =    1.0077
+  lambda_zc                                      =    0.4744
+  Erho2_DCF:p (zero-covariance)                  =    0.8377
+  lambda  = corr(tau, pi)^2 (cov.-inclusive)     =    0.6389
+  Erho2_DCF:p (covariance-inclusive)             =    0.9139
+  beta (slope of universe score on prevalence)   =    0.8787
   mu_pi (mean prevalence)                        =    0.3220
   sigma2_eps (realization variance)              =  0.000000
         source: 0 (default; utterance-sampling noise absorbed in the facet components)
@@ -27,24 +27,24 @@ Variance components as used, zero-covariance path (post-truncation)
 
              |         Ahat          Jhat         pihat 
 -------------+-----------------------------------------
-           p |     0.000971      0.003599      0.001921 
-         p_r |     0.000000      0.000000      0.002801 
+           p |     0.000904      0.003478      0.002546 
+         p_r |     0.000036      0.000235      0.001912 
 
 
 Covariance components as used, orthogonal path (post-truncation, PSD-repaired)
 
              |        var_A         var_J        var_pi        cov_AJ       cov_Api       cov_Jpi 
 -------------+-----------------------------------------------------------------------------------
-           p |     0.000971      0.003599      0.001921     -0.000151     -0.000078      0.002247 
-         p_r |     0.000000      0.000000      0.002801      0.000000      0.000000      0.000000 
+           p |     0.000904      0.003478      0.002546     -0.000088     -0.000092      0.001922 
+         p_r |     0.000055      0.000239      0.001913     -0.000071     -0.000187     -0.000195 
 
 
 Error contributions by effect (V(e)/d(e))
 
              |      divisor        err_zc      err_orth 
 -------------+-----------------------------------------
-         p_r |     2.000000      0.000641      0.000643 
-(note: 2 negative variance component(s) truncated at zero)
+         p_r |     2.000000      0.000469      0.000290 
+(note: 1 component matrix/matrices repaired to positive semidefinite by eigenvalue clipping on the orthogonal path)
 Warning: only 15 objects (fewer than 50). Rank on CRR_zc; read CRR as a
          point estimate whose sampling SD is of the same order as CRR_zc's
          (about .15 at 12 objects in the validating simulation); use
@@ -59,12 +59,12 @@ Bootstrap Summary: CRR panel (95% BCa CI)
 
              |  estimate         se      ci_lo      ci_hi 
 -------------+-------------------------------------------
-      crr_zc |    0.3033     0.2545     0.0000     0.7740 
-       dbeta |    0.3358     0.2065     0.0000     0.6397 
-         crr |    0.5365     0.3408     0.0000     0.9506 
+      crr_zc |    0.3975     0.2312     0.0000     0.7822 
+       dbeta |    0.2068     0.2527    -0.2675     0.6637 
+         crr |    0.5839     0.3108     0.0000     0.9688 
         Jbar |    0.6719     0.0296     0.6303     0.7312 
         Abar |    0.0578     0.0108     0.0331     0.0814 
-   lambda_zc |    0.3909     0.2792     0.0000     0.8343 
-      lambda |    0.6517     0.3586     0.0000     0.9943 
-    erho2_zc |    0.7758     0.1741     0.3711     0.9314 
-   erho2_cov |    0.8231     0.1715     0.3587     0.9916 
+   lambda_zc |    0.4744     0.2466     0.0000     0.8292 
+      lambda |    0.6389     0.3125     0.0000     0.9919 
+    erho2_zc |    0.8377     0.1231     0.5079     0.9615 
+   erho2_cov |    0.9139     0.1378     0.6128     0.9896 

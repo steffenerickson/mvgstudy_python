@@ -1,0 +1,2 @@
+. mvgstudy (x1 x2 = p i p#i)
+mvgstudy: no observations

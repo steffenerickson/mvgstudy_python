@@ -7,8 +7,8 @@ from ._api import crr, dstudy, gstudy, load_example
 from ._errors import DesignError, EquationError, MvgstudyError, OptionError
 from .results import ContractError, CRRResult, DStudyResult, GStudyResult
 
-__version__ = "0.1.0"
-ported_from_stata = "1.5.2"
+__version__ = "0.2.0"
+ported_from_stata = "1.6.0"
 
 __all__ = [
     "CRRResult", "ContractError", "DStudyResult", "DesignError", "EquationError",

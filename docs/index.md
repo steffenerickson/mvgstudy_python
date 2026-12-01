@@ -7,7 +7,8 @@ measurements.
 
 - **G-study** ({func}`mvgstudy.gstudy`): variance and covariance components for any
   combination of crossed and nested facets, univariate or multivariate outcomes, balanced
-  or unbalanced designs, with missing outcomes excluded and counted (Brennan, 2001).
+  or unbalanced designs, with missing outcomes excluded listwise (counted) or used pairwise
+  (Brennan, 2001).
 - **D-study** ({func}`mvgstudy.dstudy`): projected generalizability (relative error) and
   dependability (absolute error) coefficients at the observed or any proposed facet sizes,
   with fixed facets and composite scores.

@@ -1,0 +1,20 @@
+{
+  "fixture_id": "pwb_outcome_vanishes",
+  "family": "v16",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.6.0",
+  "mvgstudy_commit": "fd24157",
+  "mvgstudy_describe": "v1.5.0-9-gfd24157",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": null,
+  "balanced": null,
+  "seed": null,
+  "n_outcomes": 2,
+  "data_sha256": "986e0ef50ea29e2e0038486a6fa057181b9e083bcb4beab4421492e98eb47f8a",
+  "data_rows": 200,
+  "notes": "20 persons x 10 items; x3 observed for persons 1-2 only: bootstrap replicates without x3 are skipped",
+  "calls": [
+    {"id": "g_boot", "cmd": "mvgstudy (x1 x3 = p i p#i), missing(pairwise) bootstrap reps(30) seed(12)", "rc": 0, "seed": 12, "reps": 30}
+  ]
+}

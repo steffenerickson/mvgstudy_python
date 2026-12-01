@@ -23,9 +23,11 @@ Resampling scheme (exactly Mata's; ``# mata:`` anchors are 1-based line numbers)
   each combination of the parent facets (sorted, parents in alphabetical order), the child
   levels present in that group are resampled with replacement and relabelled ``1..n_group``.
 * Facet-level counts of every replicate are taken from its own rows (1.5.2, S24; done by
-  ``init_inputs_direct``).  For an unbalanced original design a replicate that is itself
-  unbalanced and whose cross-product (CP) system is rank-deficient is skipped (its row stays
-  NaN); a replicate that happens to be balanced is kept (1.5.2, S29).
+  ``init_inputs_direct``).  Replicates use the G-study's ``missing_rule`` (0.2.0) and keep
+  partly missing rows.  A replicate is skipped (its row stays NaN) when it needs a fallback
+  estimator (``pair_method`` code 3 or 4) that the original estimate did not, or cannot be
+  estimated (``err_rc``); a replicate that happens to be balanced is kept (1.5.2, S29).
+  Elements that are missing in the original estimate stay missing in every replicate.
 * Jackknife (for the BCa acceleration; 1.5.2): top-level bootunit -> delete one level of
   each bootunit facet in turn (``sum n_f`` rows, grouped by facet in ``jack_grp_``; the
   acceleration centres within groups, S34); nested bootunit -> delete one parent combination
@@ -63,6 +65,7 @@ import numpy as np
 import pandas as pd
 from scipy.special import ndtr, ndtri
 
+from ._cpterms import colmeans
 from ._dstudy import StataRcError
 
 _BOOT_COLS = ["estimate", "se", "ci_lo", "ci_hi"]
@@ -108,12 +111,17 @@ def _obj_col(self) -> int:
 
 def _pw_means_local(Y: np.ndarray, zcol: np.ndarray) -> np.ndarray:
     """Mean over the distinct values of ``zcol`` of the per-value outcome means
-    (Mata ``_pw_means``, mata:3082-3095)."""
+    (Mata ``_pw_means``).  Per outcome over its observed rows; values of ``zcol`` without the
+    outcome are left out of that outcome's average (0.2.0; identical on complete data)."""
     uniq, inv = np.unique(zcol, return_inverse=True)
+    obs = ~np.isnan(Y)
     sums = np.zeros((uniq.shape[0], Y.shape[1]))
-    np.add.at(sums, inv, Y)
-    cnt = np.bincount(inv, minlength=uniq.shape[0]).astype(float)
-    return (sums / cnt[:, None]).mean(axis=0)
+    np.add.at(sums, inv, np.where(obs, Y, 0.0))
+    cnt = np.zeros((uniq.shape[0], Y.shape[1]))
+    np.add.at(cnt, inv, obs.astype(float))
+    with np.errstate(invalid="ignore", divide="ignore"):
+        acc = sums / cnt
+    return colmeans(acc)
 
 
 # --------------------------------------------------------------------------------------
@@ -362,12 +370,23 @@ class _Resampler:
         return Y[rows], Zb
 
 
-def _store_rep(tmp, store, means, pwmeans, r, m, kk, pw_col):
-    means[r] = tmp.Y_data.mean(axis=0)
+def _store_rep(tmp, store, means, pwmeans, r, m, kk, pw_col, orig):
+    means[r] = colmeans(tmp.Y_data)
     pwmeans[r] = _pw_means_local(tmp.Y_data, tmp.Z_data[:, pw_col])
     for ei in range(1, m + 1):
-        # row-major flatten: pair (v, vp), vp fastest (mata:1999-2008)
-        store[f"emcp{ei}"][r] = np.asarray(tmp.covcomps[f"emcp{ei}"], dtype=float).reshape(kk)
+        # row-major flatten: pair (v, vp), vp fastest (mata:1999-2008); an element missing
+        # in the original estimate stays missing (0.2.0)
+        val = np.asarray(tmp.covcomps[f"emcp{ei}"], dtype=float).reshape(kk)
+        store[f"emcp{ei}"][r] = np.where(np.isnan(orig[f"emcp{ei}"]), np.nan, val)
+
+
+def _rep_fails(tmp, pm_orig) -> bool:
+    """Skip rule (0.2.0): the replicate errored, or needs a fallback (code 3/4) that the
+    original estimate did not."""
+    if tmp.err_rc:
+        return True
+    pm = np.asarray(tmp.pair_method, dtype=float)
+    return bool(np.any((pm >= 3) & (pm > pm_orig)))
 
 
 # mata:1810-2069
@@ -384,7 +403,9 @@ def run_bootstrap(self, B, ci_alpha, bootunit_facs, *, rng=None, indices=None):
     B = int(B)
     k_out = self.Y_data.shape[1]
     m = len(self.effects)
-    uses_cp = not self.is_bal
+    pm_orig = np.asarray(self.pair_method, dtype=float)
+    orig = {f"emcp{ei}": np.asarray(self.covcomps[f"emcp{ei}"], dtype=float).reshape(-1)
+            for ei in range(1, m + 1)}
     n_boot_failed = 0
     n_jack_failed = 0
 
@@ -445,6 +466,7 @@ def run_bootstrap(self, B, ci_alpha, bootunit_facs, *, rng=None, indices=None):
     self.jack_pwmeans = np.full((n_jack_reps, k_out), np.nan)
 
     tmp = Engine()
+    tmp.missing_rule = self.missing_rule
     # facetlevels is passed for the API only: replicate level counts come from their own
     # rows (S24, init_inputs_direct)
     fl = np.asarray(self.facetlevels, dtype=float).copy()
@@ -455,12 +477,13 @@ def run_bootstrap(self, B, ci_alpha, bootunit_facs, *, rng=None, indices=None):
         tmp.notes = []
         tmp.init_inputs_direct(Y_boot, Z_boot, self.effects, self.facets, self.varlist, fl)
         tmp.mvgstudy_main_routine()
-        # unbalanced designs: skip an unbalanced rep whose K matrix is rank-deficient; a
+        # skip a rep that needs a fallback the original did not, or cannot be estimated; a
         # rep that happens to be balanced is kept (S29)
-        if uses_cp and not tmp.is_bal and not tmp.cp_solved:
+        if _rep_fails(tmp, pm_orig):
             n_boot_failed += 1
             continue
-        _store_rep(tmp, self.boot_store, self.boot_means, self.boot_pwmeans, b, m, kk, pw_col)
+        _store_rep(tmp, self.boot_store, self.boot_means, self.boot_pwmeans, b, m, kk, pw_col,
+                   orig)
 
     if n_jack_reps < 10:
         msg = (f"Warning: BCa jackknife has only {n_jack_reps:g} leave-out units "
@@ -481,16 +504,17 @@ def run_bootstrap(self, B, ci_alpha, bootunit_facs, *, rng=None, indices=None):
         tmp.init_inputs_direct(self.Y_data[sel], Z[sel], self.effects, self.facets,
                                self.varlist, fl)
         tmp.mvgstudy_main_routine()
-        if uses_cp and not tmp.is_bal and not tmp.cp_solved:
+        if _rep_fails(tmp, pm_orig):
             n_jack_failed += 1
         else:
             _store_rep(tmp, self.jack_store, self.jack_means, self.jack_pwmeans, j, m, kk,
-                       pw_col)
+                       pw_col, orig)
 
     # v1.5.2 (S40): report skipped jackknife reps
     if n_jack_failed > 0:
-        self.notes.append(f"Note: {n_jack_failed:g} of {n_jack_reps:g} jackknife reps had a "
-                          "rank-deficient CP coefficient matrix and were skipped.")
+        self.notes.append(f"Note: {n_jack_failed:g} of {n_jack_reps:g} jackknife reps needed a "
+                          "fallback estimator (rank-deficient system) or could not be estimated "
+                          "and were skipped.")
         if n_jack_reps - n_jack_failed < 2:
             msg = ("Warning: fewer than 2 usable jackknife reps — the BCa acceleration is "
                    "set to 0.")
@@ -498,8 +522,9 @@ def run_bootstrap(self, B, ci_alpha, bootunit_facs, *, rng=None, indices=None):
             warnings.warn(msg, RuntimeWarning, stacklevel=3)
 
     if n_boot_failed > 0:
-        self.notes.append(f"Note: {n_boot_failed:g} of {B:g} bootstrap reps had a "
-                          "rank-deficient CP coefficient matrix and were skipped.")
+        self.notes.append(f"Note: {n_boot_failed:g} of {B:g} bootstrap reps needed a "
+                          "fallback estimator (rank-deficient system) or could not be estimated "
+                          "and were skipped.")
         if n_boot_failed > B / 2:
             msg = "Warning: more than half of bootstrap reps failed — SEs may be unreliable."
             self.notes.append(msg)
@@ -517,7 +542,7 @@ def push_boot_r_matrix(self, eff_name: str, ci_alpha: float) -> pd.DataFrame:
     # bootstrap replicates not skipped by run_bootstrap (already reported there);
     # v1.5.2 (S40): the jackknife denominator is every jackknife rep, as in the
     # D-study and CRR notes, so skipped reps are counted
-    nb_ok = int(np.sum(~np.isnan(self.boot_store["emcp1"][:, 0])))
+    nb_ok = int(np.sum(~np.isnan(self.boot_means[:, 0])))  # stored replicates (0.2.0)
     nj_ok = int(self.jack_store["emcp1"].shape[0])
     self.bca_nfb_ = 0
     summ, minb, minj = _boot_summary(self, self.boot_store[eff_name],
@@ -554,7 +579,10 @@ def run_dstudy_bootstrap(self, ci_alpha_ds: float) -> None:
     aw = self.aug_w if (self.aug_w is not None and self.aug_w.shape[0] > 0) else None
 
     def _replay(store, raw, nrep):
-        check = store["emcp1"]
+        # 0.2.0 (Stata 1.6.0): a replicate is valid when it was stored (its means row is
+        # set); an element missing in the original is missing in every replicate, so
+        # emcp1[0] can no longer serve as the flag
+        check = self.boot_means if store is self.boot_store else self.jack_means
         for r in range(nrep):
             if np.isnan(check[r, 0]):
                 continue

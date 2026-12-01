@@ -71,7 +71,8 @@ Only facets that enter the error variance get a column.
 ### Current mode
 
 `current=True` uses the observed sample sizes as the single design point; there is one row
-per outcome.
+per outcome. After `gstudy(..., missing="pairwise")` these are the levels of all rows with at
+least one outcome observed.
 
 For a nested facet with unequal numbers of levels per parent, `current` uses the *largest*
 number of levels per parent. With tasks containing 4, 5 and 7 items, it reports E rho^2 as

@@ -6,5 +6,5 @@
   "source": "gap/gap2_rank_deficient_bootstrap",
   "seed": 2026, "reps": 100, "ndraws": 6,
   "dcalls": "",
-  "mvgstudy_commit": "11c146b", "stata_version": "19.0"
+  "mvgstudy_commit": "fd24157", "stata_version": "19.0"
 }

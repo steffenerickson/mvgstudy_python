@@ -48,3 +48,4 @@ p#i#h Component
 ---------------------+---------------------
                   x1 |  .5798464            
                   x2 |  .2087852   .6709067 
+(note: 1 component matrix/matrices are not positive semidefinite; this is expected for near-zero components and under pairwise estimation)

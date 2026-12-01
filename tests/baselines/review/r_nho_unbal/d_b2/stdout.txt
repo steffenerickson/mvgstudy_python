@@ -6,30 +6,30 @@ x2
 
         h      Error       True       Rel. 
 ------------------------------------------
-        2   .9078485  -.3315322  -.5752607 
+        2   .9023135  -.3291509  -.5742714 
 
 x1
 
         h      Error       True       Rel. 
 ------------------------------------------
-        2    .051139   1.521971   .9674918 
+        2   .0588208   1.521346   .9627755 
 
 Running D-study bootstrap (95% BCa CIs, B=20)...
-Note: 54 negative variance component(s) across bootstrap/jackknife replicates truncated at zero before forming D-study ratios.
+Note: 53 negative variance component(s) across bootstrap/jackknife replicates truncated at zero before forming D-study ratios.
 D-study bootstrap complete.
 
 Bootstrap D-study: x2 (95% BCa CI)
 
  estimate         se      ci_lo      ci_hi 
 ------------------------------------------
-   0.9078     0.4236     0.3537     1.8701 
-  -0.3315     0.0000     0.0000     0.0000 
-  -0.5753     0.0000     0.0000     0.0000 
+   0.9023     0.4229     0.3453     1.8561 
+  -0.3292     0.0000     0.0000     0.0000 
+  -0.5743     0.0000     0.0000     0.0000 
 
 Bootstrap D-study: x1 (95% BCa CI)
 
  estimate         se      ci_lo      ci_hi 
 ------------------------------------------
-   0.0511     0.0696     0.1363     0.1363 
-   1.5220     0.2765     1.2686     2.1547 
-   0.9675     0.0473     0.9286     0.9377 
+   0.0588     0.0693     0.1380     0.1380 
+   1.5213     0.2759     1.2693     2.1533 
+   0.9628     0.0468     0.9266     0.9369 

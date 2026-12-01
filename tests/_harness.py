@@ -11,6 +11,7 @@ import pandas as pd
 from conftest import RTOL, RTOL_SOLVE, ATOL, Fixture, assert_close
 from mvgstudy._design import prepare_input
 from mvgstudy._engine import Engine
+from mvgstudy._errors import DesignError, OptionError
 from mvgstudy._parse import parse_design
 
 _GCMD = re.compile(r"^mvgstudy\s*\((?P<eq>[^)]*)\)\s*(?P<rest>.*)$")
@@ -42,16 +43,38 @@ def gstudy_sample(cmd: str, df: pd.DataFrame) -> pd.DataFrame:
     return df.loc[keep].reset_index(drop=True)
 
 
-def run_gstudy_engine(fx: Fixture, call_id: str = "g") -> Engine:
-    call = fx.call(call_id)
-    design = parse_design(gstudy_equation(call.cmd))
-    prep = prepare_input(gstudy_sample(call.cmd, fx.data()), design)
+def gstudy_missing(cmd: str) -> str:
+    """The missing() rule of an mvgstudy call (Stata abbreviations accepted)."""
+    m = re.search(r"\bmiss(?:i|in|ing)?\(\s*([a-z]+)\s*\)", cmd)
+    if not m:
+        return "listwise"
+    v = m.group(1)
+    if "listwise".startswith(v):
+        return "listwise"
+    if "pairwise".startswith(v):
+        return "pairwise"
+    raise OptionError(198, f"missing() must be listwise or pairwise: {cmd}")
+
+
+def fit_engine(df: pd.DataFrame, equation: str, missing: str = "listwise") -> Engine:
+    """Fit a G-study engine as gstudy() does (raises like the API on err_rc)."""
+    design = parse_design(equation)
+    prep = prepare_input(df, design, missing=missing)
     eng = Engine()
     eng.quiet_ = 0
+    eng.missing_rule = missing
     eng.init_inputs_direct(prep.Y, prep.Z, design.effects, design.facets, prep.outcomes,
                            prep.facetlevels)
     eng.mvgstudy_main_routine()
+    if eng.err_rc:
+        raise DesignError(eng.err_msg, rc=int(eng.err_rc))
     return eng
+
+
+def run_gstudy_engine(fx: Fixture, call_id: str = "g") -> Engine:
+    call = fx.call(call_id)
+    return fit_engine(gstudy_sample(call.cmd, fx.data()), gstudy_equation(call.cmd),
+                      gstudy_missing(call.cmd))
 
 
 def compare_gstudy(eng: Engine, fx: Fixture, call_id: str = "g", rtol: float | None = None):
