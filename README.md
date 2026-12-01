@@ -47,16 +47,20 @@ Results are immutable objects; a D-study or CRR call never changes the G-study.
 ## Documentation
 
 The Sphinx documentation (quickstart, G-study, D-study, construct-relevant reliability,
-bootstrap, API reference, and a page for Stata users) is in `docs/`. Build it with
+bootstrap, API reference, and a page for Stata users) is in `docs/`. Build it from a clone with
 
 ```
-pip install "mvgstudy[docs]"
+git clone https://github.com/steffenerickson/mvgstudy_python
+cd mvgstudy_python
+pip install -e ".[docs]"
 sphinx-build -b html docs docs/_build/html
 ```
 
 `help(mvg.gstudy)`, `help(mvg.dstudy)` and `help(mvg.crr)` show the same text.
 
-If you know the Stata package of the same name, see `docs/stata_mapping.md` for the mapping of
+This package ports the Stata package
+[steffenerickson/mvgstudy](https://github.com/steffenerickson/mvgstudy) (version 1.5.2) and gives
+the same results. If you know the Stata commands, see `docs/stata_mapping.md` for the mapping of
 commands, options and stored results to the Python API.
 
 ## References
