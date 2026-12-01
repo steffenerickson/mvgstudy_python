@@ -1,0 +1,2 @@
+. mvdstudy, object(p) errortype(relative) facetnum(5 6 7)
+mvdstudy: facetnum() has 3 value(s); expected 1 or 1 (one per non-object facet: i)

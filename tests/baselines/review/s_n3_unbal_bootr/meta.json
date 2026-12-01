@@ -1,0 +1,21 @@
+{
+  "fixture_id": "s_n3_unbal_bootr",
+  "family": "v152",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": null,
+  "balanced": null,
+  "seed": null,
+  "n_outcomes": 2,
+  "data_sha256": "3628ec9eb29bda85cf02e5b1f0428c132553d7a6a59b6cb94de49ad27d7e97c6",
+  "data_rows": 102,
+  "notes": "bootunit r (2 levels) unbalanced",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 x2 = p r h|r i|h|r p#r p#h|r p#i|h|r)", "rc": 0},
+    {"id": "g_boot", "cmd": "mvgstudy (x1 x2 = p r h|r i|h|r p#r p#h|r p#i|h|r), bootstrap reps(10) seed(5) bootunit(r)", "rc": 0}
+  ]
+}

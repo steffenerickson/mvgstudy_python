@@ -1,0 +1,20 @@
+{
+  "fixture_id": "v06b_bootunit_p_i",
+  "family": "v152",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "D1",
+  "balanced": true,
+  "seed": 90210,
+  "n_outcomes": 2,
+  "data_sha256": "8622cabed91e65e250237c3bebd7bb014c8de58e2de1a4c523c7ff79a9c7ee6d",
+  "data_rows": 300,
+  "notes": "S34: bootunit(p i); the jackknife deletes each p level and each i level (n_p + n_i units); reps(50) seed(34).",
+  "calls": [
+    {"id": "g_boot", "cmd": "mvgstudy (x1 x2 = p i p#i), bootstrap reps(50) seed(34) bootunit(p i)", "rc": 0, "seed": 34, "reps": 50}
+  ]
+}

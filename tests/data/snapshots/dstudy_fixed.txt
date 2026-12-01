@@ -1,0 +1,24 @@
+D-study: object p, relative error (generalizability coefficient, E rho^2)
+  design points: sweep over facet sample sizes
+  fixed facets:  i=6
+  columns: facet sample sizes, Error (error variance), True (universe-score variance), Rel. (coefficient)
+
+x1
+-----+-------------------------------
+row  |  h     Error      True    Rel.
+-----+-------------------------------
+1    |  1  0.295603  1.466449  0.8322
+2    |  2  0.147802  1.466449  0.9084
+3    |  3  0.098534  1.466449  0.9370
+4    |  4  0.073901  1.466449  0.9520
+-----+-------------------------------
+
+x2
+-----+-------------------------------
+row  |  h     Error      True    Rel.
+-----+-------------------------------
+1    |  1  0.335752  0.778919  0.6988
+2    |  2  0.167876  0.778919  0.8227
+3    |  3  0.111917  0.778919  0.8744
+4    |  4  0.083938  0.778919  0.9027
+-----+-------------------------------

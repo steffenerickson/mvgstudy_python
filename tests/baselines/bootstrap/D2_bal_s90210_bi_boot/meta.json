@@ -1,0 +1,22 @@
+{
+  "fixture_id": "D2_bal_s90210_bi_boot",
+  "family": "bootstrap",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "D2",
+  "balanced": true,
+  "seed": 90210,
+  "n_outcomes": 2,
+  "data_sha256": "b0e5d624ba7bc92c01f8122c2553eaf99c31b0b63608519908d8e8180a644ead",
+  "data_rows": 300,
+  "notes": "Bootstrap on D2 (bal, seed 90210, regenerated under Stata 19.0): mvgstudy bootstrap reps(2000) seed(12345), then mvdstudy ... current bootstrap (relative, absolute). Stata's draws cannot be reproduced in Python: compare distributionally.",
+  "calls": [
+    {"id": "g_boot", "cmd": "mvgstudy (x1 x2 = p i|p), bootstrap reps(2000) seed(12345)", "rc": 0, "seed": 12345, "reps": 2000},
+    {"id": "d_boot_rel_cur", "cmd": "mvdstudy, object(p) errortype(relative) current bootstrap", "rc": 0, "seed": 12345, "reps": 2000},
+    {"id": "d_boot_abs_cur", "cmd": "mvdstudy, object(p) errortype(absolute) current bootstrap", "rc": 0, "seed": 12345, "reps": 2000}
+  ]
+}

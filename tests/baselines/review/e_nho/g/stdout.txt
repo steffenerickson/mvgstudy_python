@@ -1,0 +1,5 @@
+. mvgstudy (x1 x2 = p#i|h#o)
+mvgstudy: ambiguous termlist 'p#i|h#o'
+  Multiple facets appear before '|'; this could be a
+  fully-nested design or a partially-crossed design.
+  Specify the full termlist explicitly.

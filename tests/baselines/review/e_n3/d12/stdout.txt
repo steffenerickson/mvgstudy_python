@@ -1,0 +1,2 @@
+. mvdstudy, object(p) errortype(relative) current fix(p 2)
+mvdstudy: fix() facet 'p' is the object of measurement; cannot fix the object

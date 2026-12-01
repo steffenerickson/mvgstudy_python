@@ -1,0 +1,2 @@
+. mvdstudy, object(p) errortype(relative) current fix(r 2 r 3)
+mvdstudy: facet 'r' given more than once in fix()

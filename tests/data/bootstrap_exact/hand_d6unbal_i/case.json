@@ -1,0 +1,10 @@
+{
+  "case": "hand_d6unbal_i",
+  "kind": "hand_nested",
+  "equation": "x1 x2 = p h p#h i|p#h",
+  "bootunit": "i",
+  "source": "gap/gap3_nested_bootunit_unbalanced",
+  "seed": 907, "reps": 0, "ndraws": 0,
+  "dcalls": "",
+  "mvgstudy_commit": "11c146b", "stata_version": "19.0"
+}

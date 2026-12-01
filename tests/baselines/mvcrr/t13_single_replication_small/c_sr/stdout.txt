@@ -1,0 +1,58 @@
+. mvcrr, object(tid) nl(4) nu0(.01) nu1(.02) nutt(150) n0var(n0) n1var(n1) rho_lp(1)
+
+Projected Construct-Relevant Reliability (single-replication mode: object-level DCF, disattenuated)
+------------------------------------------------------------------------
+  CRR_zc  (ranking statistic; zero-covariance)   =    0.2345
+  delta_beta (alignment check; beta - J-bar)     =   -0.7553
+  CRR     (covariance-inclusive)                 =    0.0812
+  J-bar   (mean class separation)                =    0.5395
+  A-bar   (mean false-positive intercept)        =    0.1296
+------------------------------------------------------------------------
+  lambda_zc                                      =    0.2540
+  Erho2_DCF:tid (zero-covariance)                =    0.9232
+  lambda  = corr(tau, pi)^2 (cov.-inclusive)     =    0.0974
+  Erho2_DCF:tid (covariance-inclusive)           =    0.8337
+  beta (slope of universe score on prevalence)   =   -0.2158
+  mu_pi (mean prevalence)                        =    0.1189
+  sigma2_eps (realization variance)              =  0.000278
+        source: closed form from nu0(), nu1(), nutt()
+        divided by d(eps) = 4
+  D-study sizes: lessons 4
+  rho_LP (sigma2_pi_LP / sigma2_pi)              =    1.0000
+  number of objects (tid)                        =        12
+  A-bar/J-bar/mu_pi from: observation-weighted grand means
+
+
+Variance components as used, zero-covariance path (post-truncation)
+
+             |         Ahat          Jhat         pihat 
+-------------+-----------------------------------------
+         tid |     0.002692      0.004236      0.003235 
+       L_tid |     0.000000      0.000000      0.003235 
+
+
+Covariance components as used, orthogonal path (post-truncation, PSD-repaired)
+
+             |        var_A         var_J        var_pi        cov_AJ       cov_Api       cov_Jpi 
+-------------+-----------------------------------------------------------------------------------
+         tid |     0.002692      0.004236      0.003235      0.001954     -0.002050     -0.003308 
+       L_tid |     0.000000      0.000000      0.003235      0.000000      0.000000      0.000000 
+
+
+Error contributions by effect (V(e)/d(e))
+
+             |      divisor        err_zc      err_orth 
+-------------+-----------------------------------------
+       L_tid |     4.000000      0.000239      0.000239 
+
+
+Mean per-object sampling variances subtracted (disattenuation)
+
+             |         Ahat          Jhat         pihat 
+-------------+-----------------------------------------
+     sampvar |     0.000076      0.001795      0.000674 
+Warning: only 12 objects (fewer than 50). Rank on CRR_zc; read CRR as a
+         point estimate whose sampling SD is of the same order as CRR_zc's
+         (about .15 at 12 objects in the validating simulation); use
+         bootstrap for reportable intervals. delta_beta is unbiased but
+         noisy (SD about .2 at 12 objects); see help mvcrr, Remarks.

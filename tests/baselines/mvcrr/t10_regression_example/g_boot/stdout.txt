@@ -1,0 +1,48 @@
+. mvgstudy (Ahat Jhat pihat = p l|p), bootstrap reps(100) seed(90210)
+
+p Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat |  .0019437                       
+                Jhat | -.0000147   .0039256            
+               pihat | -.0000982   7.18e-06   .0028846 
+
+l|p Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat |  .0009862                       
+                Jhat |  2.76e-06   .0020342            
+               pihat |  5.54e-06  -.0000287   .0029826 
+
+Running bootstrap (B=100, boot-p, 95% BCa CIs)...
+Bootstrap complete.
+
+Bootstrap Summary: p Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+           Ahat_Ahat |    0.0019     0.0001     0.0018     0.0021 
+           Ahat_Jhat |   -0.0000     0.0001    -0.0002     0.0001 
+          Ahat_pihat |   -0.0001     0.0001    -0.0002     0.0001 
+           Jhat_Ahat |   -0.0000     0.0001    -0.0002     0.0001 
+           Jhat_Jhat |    0.0039     0.0002     0.0035     0.0042 
+          Jhat_pihat |    0.0000     0.0001    -0.0003     0.0002 
+          pihat_Ahat |   -0.0001     0.0001    -0.0002     0.0001 
+          pihat_Jhat |    0.0000     0.0001    -0.0003     0.0002 
+         pihat_pihat |    0.0029     0.0001     0.0026     0.0032 
+
+Bootstrap Summary: l|p Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+           Ahat_Ahat |    0.0010     0.0000     0.0010     0.0010 
+           Ahat_Jhat |    0.0000     0.0000    -0.0000     0.0000 
+          Ahat_pihat |    0.0000     0.0000    -0.0000     0.0000 
+           Jhat_Ahat |    0.0000     0.0000    -0.0000     0.0000 
+           Jhat_Jhat |    0.0020     0.0000     0.0020     0.0021 
+          Jhat_pihat |   -0.0000     0.0000    -0.0001     0.0000 
+          pihat_Ahat |    0.0000     0.0000    -0.0000     0.0000 
+          pihat_Jhat |   -0.0000     0.0000    -0.0001     0.0000 
+         pihat_pihat |    0.0030     0.0000     0.0029     0.0031 

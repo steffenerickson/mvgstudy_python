@@ -1,0 +1,42 @@
+. mvgstudy (Ahat Jhat pihat = p h i|p p#h h#i|p)
+
+p Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat |   .002321                       
+                Jhat | -.0001507   .0034607            
+               pihat | -.0003179    .001069   .0031537 
+
+h Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat | -.0000312                       
+                Jhat | -3.87e-07   9.74e-06            
+               pihat |   .000016  -.0000413   .0000307 
+
+i|p Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat |  .0000132                       
+                Jhat | -.0000788   .0000612            
+               pihat | -3.45e-06  -.0000733   .0000501 
+
+p#h Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat |  .0009785                       
+                Jhat |  .0000542   .0011748            
+               pihat | -.0000845  -.0001405   .0010652 
+
+h#i|p Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat |  .0005706                       
+                Jhat |  .0000903   .0010087            
+               pihat |  .0000246   .0000198   .0009182 
+(note: one or more variance component estimates are negative; this is expected for near-zero components in unbalanced designs; see Brennan 2001, Ch. 3)

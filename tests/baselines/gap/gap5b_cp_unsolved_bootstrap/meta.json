@@ -1,0 +1,20 @@
+{
+  "fixture_id": "gap5b_cp_unsolved_bootstrap",
+  "family": "gap",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "p i p#i",
+  "balanced": false,
+  "seed": 5566,
+  "n_outcomes": 2,
+  "data_sha256": "1543bfa7e6e98ea1e0a5332d3dd1364150dd64e5395451e50f879877aa0b85f3",
+  "data_rows": 21,
+  "notes": "test_gap5_cp_solved_zero_propagation.do part (b): 8 x 4 p x i with 11 random cells dropped; bootstrap seed 2026, reps 80, bootunit(p).",
+  "calls": [
+    {"id": "g_boot", "cmd": "mvgstudy (x1 x2 = p i p#i), bootstrap reps(80) seed(2026) bootunit(p)", "rc": 0, "seed": 2026, "reps": 80}
+  ]
+}

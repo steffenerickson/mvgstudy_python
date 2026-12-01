@@ -1,0 +1,22 @@
+{
+  "fixture_id": "v02_D2_unbal_unique_ids",
+  "family": "v152",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "D2",
+  "balanced": false,
+  "seed": 90210,
+  "n_outcomes": 2,
+  "data_sha256": "fec4bd9790a3bd1c9cde8105a43ba9e70d282679d1ff2ed035e1bdc47971eca4",
+  "data_rows": 265,
+  "notes": "S3: D2 unbal seed 90210 with nested child IDs recoded globally unique; 1.5.2 results equal the within-parent coding (gstudy/dstudy D2_unbal_s90210_bi), incl. cp_solved and current n.",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 x2 = p i|p)", "rc": 0},
+    {"id": "d_rel_cur", "cmd": "mvdstudy, object(p) errortype(relative) current", "rc": 0},
+    {"id": "d_abs_cur", "cmd": "mvdstudy, object(p) errortype(absolute) current", "rc": 0}
+  ]
+}

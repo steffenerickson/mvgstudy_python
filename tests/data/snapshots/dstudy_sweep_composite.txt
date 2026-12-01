@@ -1,0 +1,16 @@
+D-study: object p, absolute error (dependability coefficient, Phi)
+  design points: sweep over facet sample sizes
+  composite weights: 0.6 0.4
+  columns: facet sample sizes, Error (error variance), True (universe-score variance), Rel. (coefficient)
+
+composite
+-----+----------------------------------
+row  |  h  i     Error      True    Rel.
+-----+----------------------------------
+1    |  1  1  1.677462  0.844757  0.3349
+2    |  1  2  1.029241  0.844757  0.4508
+3    |  2  1  1.232500  0.844757  0.4067
+4    |  2  2  0.711505  0.844757  0.5428
+5    |  3  1  1.084179  0.844757  0.4379
+6    |  3  2  0.605593  0.844757  0.5825
+-----+----------------------------------

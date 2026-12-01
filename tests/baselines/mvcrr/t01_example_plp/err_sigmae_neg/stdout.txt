@@ -1,0 +1,2 @@
+. mvcrr, object(p) nfacet(l 4) sigmae(-1)
+mvcrr: sigmae() must be a nonnegative number

@@ -1,0 +1,2 @@
+. mvcrr, object(p) nfacet(i 4)
+mvcrr: nfacet() must give a D-study size for every random non-object facet; missing: h

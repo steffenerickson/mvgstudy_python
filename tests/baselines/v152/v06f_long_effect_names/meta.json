@@ -1,0 +1,20 @@
+{
+  "fixture_id": "v06f_long_effect_names",
+  "family": "v152",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "person occasion_of_measurement person#occasion_of_measurement",
+  "balanced": true,
+  "seed": 1919,
+  "n_outcomes": 2,
+  "data_sha256": "074c9100c8a052a203e0a3303697f830941e45388d2bc36eda1666cea064e5c3",
+  "data_rows": 60,
+  "notes": "S19: effect names longer than 21 characters -> r(emcp_table_<index>); reps(20) seed(19).",
+  "calls": [
+    {"id": "g_boot", "cmd": "mvgstudy (x1 x2 = person occasion_of_measurement person#occasion_of_measurement), bootstrap reps(20) seed(19)", "rc": 0, "seed": 19, "reps": 20}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "fixture_id": "cmp_fourlevel_nested",
+  "family": "gstudy",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "P T|P R|T|P S|R|T|P",
+  "balanced": null,
+  "seed": null,
+  "n_outcomes": 2,
+  "data_sha256": "1faf05947d0ff33688a3987d95bf22f76104259e829e4cb94006977c5655348a",
+  "data_rows": 90,
+  "notes": "comparison_test/fourlevel_nested.dta; equation from test_mvdstudy_phase4.do (D).",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (y1 y2 = P T|P R|T|P S|R|T|P)", "rc": 0}
+  ]
+}

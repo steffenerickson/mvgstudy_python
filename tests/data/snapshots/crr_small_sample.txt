@@ -1,0 +1,46 @@
+Projected Construct-Relevant Reliability (DCF at every effect containing p)
+
+------------------------------------------------------------------------
+  CRR_zc  (ranking statistic; zero-covariance)  =    0.2924
+  delta_beta (alignment check; beta - J-bar)    =    0.2557
+  CRR     (covariance-inclusive)                =    0.4758
+  J-bar   (mean class separation)               =    0.5734
+  A-bar   (mean false-positive intercept)       =    0.1670
+------------------------------------------------------------------------
+  lambda_zc                                     =    0.3317
+  Erho2_DCF:p (zero-covariance)                 =    0.8815
+  lambda  = corr(tau, pi)^2 (cov.-inclusive)    =    0.5227
+  Erho2_DCF:p (covariance-inclusive)            =    0.9102
+  beta (slope of universe score on prevalence)  =    0.8291
+  mu_pi (mean prevalence)                       =    0.0855
+  sigma2_eps (realization variance)             =  0.000000
+        divided by d(eps) = 4
+  D-study sizes: l 4
+  number of objects (p)                         =        12
+  A-bar/J-bar/mu_pi from: observation-weighted grand means
+  outcomes: A = Ahat, J = Jhat, prevalence = pihat
+
+Variance components as used, zero-covariance path (post-truncation)
+-----+------------------------------
+     |      Ahat      Jhat     pihat
+-----+------------------------------
+p    |  0.002231  0.003667  0.003427
+l|p  |  0.000825  0.001739  0.002939
+-----+------------------------------
+
+Covariance components as used, covariance-inclusive path (post-truncation, PSD-repaired)
+-----+--------------------------------------------------------------
+     |     var_A     var_J    var_pi     cov_AJ    cov_Api   cov_Jpi
+-----+--------------------------------------------------------------
+p    |  0.002231  0.003667  0.003427   0.000612   0.000853  0.000276
+l|p  |  0.000825  0.001739  0.002939  -0.000055  -0.000069  0.000408
+-----+--------------------------------------------------------------
+
+Error contributions by effect (V(e)/d(e))
+-----+-----------------------------
+     |  divisor    err_zc  err_orth
+-----+-----------------------------
+l|p  |        4  0.000457  0.000445
+-----+-----------------------------
+
+Warning: only 12 objects (fewer than 50). Rank on CRR_zc; read CRR as a point estimate whose sampling SD is of the same order as CRR_zc's; use bootstrap for reportable intervals. delta_beta is unbiased but noisy.

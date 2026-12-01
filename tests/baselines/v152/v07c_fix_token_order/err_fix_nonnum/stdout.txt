@@ -1,0 +1,2 @@
+. mvdstudy, object(p) errortype(absolute) current fix(h abc)
+mvdstudy: fix() values must be positive integers (got 'abc' for facet 'h')

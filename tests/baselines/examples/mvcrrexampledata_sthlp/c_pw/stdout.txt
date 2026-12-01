@@ -1,0 +1,45 @@
+. mvcrr, object(p) nfacet(l 4) pwmeans
+
+Projected Construct-Relevant Reliability (DCF at every effect containing p)
+------------------------------------------------------------------------
+  CRR_zc  (ranking statistic; zero-covariance)   =    0.2616
+  delta_beta (alignment check; beta - J-bar)     =   -0.0338
+  CRR     (covariance-inclusive)                 =    0.2383
+  J-bar   (mean class separation)                =    0.5518
+  A-bar   (mean false-positive intercept)        =    0.1507
+------------------------------------------------------------------------
+  lambda_zc                                      =    0.3057
+  Erho2_DCF:p (zero-covariance)                  =    0.8557
+  lambda  = corr(tau, pi)^2 (cov.-inclusive)     =    0.2802
+  Erho2_DCF:p (covariance-inclusive)             =    0.8505
+  beta (slope of universe score on prevalence)   =    0.5180
+  mu_pi (mean prevalence)                        =    0.1004
+  sigma2_eps (realization variance)              =  0.000000
+        source: 0 (default; utterance-sampling noise absorbed in the facet components)
+        divided by d(eps) = 4
+  D-study sizes: l 4
+  number of objects (p)                          =      1000
+  A-bar/J-bar/mu_pi from: person-weighted means (pwmeans; mean of within-p means)
+
+
+Variance components as used, zero-covariance path (post-truncation)
+
+             |         Ahat          Jhat         pihat 
+-------------+-----------------------------------------
+           p |     0.001944      0.003926      0.002885 
+         l_p |     0.000986      0.002034      0.002983 
+
+
+Covariance components as used, orthogonal path (post-truncation, PSD-repaired)
+
+             |        var_A         var_J        var_pi        cov_AJ       cov_Api       cov_Jpi 
+-------------+-----------------------------------------------------------------------------------
+           p |     0.001944      0.003926      0.002885     -0.000015     -0.000098      0.000007 
+         l_p |     0.000986      0.002034      0.002983      0.000003      0.000006     -0.000029 
+
+
+Error contributions by effect (V(e)/d(e))
+
+             |      divisor        err_zc      err_orth 
+-------------+-----------------------------------------
+         l_p |     4.000000      0.000485      0.000485 

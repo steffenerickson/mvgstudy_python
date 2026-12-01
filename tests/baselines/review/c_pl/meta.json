@@ -1,0 +1,24 @@
+{
+  "fixture_id": "c_pl",
+  "family": "v152",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": null,
+  "balanced": null,
+  "seed": null,
+  "n_outcomes": 3,
+  "data_sha256": "70e656dc10f0c2a654737a1f6e4f1c476858116190a71e8be4ba3f3fefc46d09",
+  "data_rows": 104,
+  "notes": "crr bootunit p l",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (Ahat Jhat pihat = p l r p#l p#r l#r p#l#r), bootstrap reps(20) seed(91) bootunit(p l)", "rc": 0, "seed": 91, "reps": 20},
+    {"id": "c1", "cmd": "mvcrr, object(p) nfacet(l 4 r 2) bootstrap", "rc": 0},
+    {"id": "c2", "cmd": "mvcrr, object(p) nfacet(r 2) fix(l 4) pwmeans bootstrap", "rc": 0},
+    {"id": "g2", "cmd": "mvgstudy (Ahat Jhat pihat = p l r p#l p#r l#r p#l#r), bootstrap reps(20) seed(92) bootunit(l)", "rc": 0, "seed": 92, "reps": 20},
+    {"id": "c3", "cmd": "mvcrr, object(p) current pwmeans bootstrap", "rc": 0}
+  ]
+}

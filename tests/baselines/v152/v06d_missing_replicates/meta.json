@@ -1,0 +1,21 @@
+{
+  "fixture_id": "v06d_missing_replicates",
+  "family": "v152",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "p i p#i",
+  "balanced": false,
+  "seed": 2828,
+  "n_outcomes": 2,
+  "data_sha256": "904ad5ccfd449a2a7f7ada935014f2686d353ab77a425c693e0a55e674aec8d1",
+  "data_rows": 6,
+  "notes": "S28: 6-cell p x i; some replicates are rank-deficient and skipped (missing); summaries use the usable replicates and a note reports the count; reps(40) seed(28) bootunit(p).",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 x2 = p i p#i)", "rc": 0},
+    {"id": "g_boot", "cmd": "mvgstudy (x1 x2 = p i p#i), bootstrap reps(40) seed(28) bootunit(p)", "rc": 0, "seed": 28, "reps": 40}
+  ]
+}

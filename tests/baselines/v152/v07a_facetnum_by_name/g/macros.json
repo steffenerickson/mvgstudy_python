@@ -1,0 +1,4 @@
+{
+  "varlist": "x1 x2",
+  "effects": "p z h i|h p#z p#h z#h p#i|h z#i|h p#z#h p#z#i|h"
+}

@@ -1,0 +1,31 @@
+{
+  "fixture_id": "v03d_parser",
+  "family": "v152",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "D1",
+  "balanced": true,
+  "seed": 90210,
+  "n_outcomes": 2,
+  "data_sha256": "8622cabed91e65e250237c3bebd7bb014c8de58e2de1a4c523c7ff79a9c7ee6d",
+  "data_rows": 300,
+  "notes": "S8: '=' with or without spaces gives the same result; duplicate, malformed and incomplete terms -> r(198).",
+  "calls": [
+    {"id": "g_spaced", "cmd": "mvgstudy (x1 x2 = p i p#i)", "rc": 0},
+    {"id": "g_nospace", "cmd": "mvgstudy (x1 x2=p i p#i)", "rc": 0},
+    {"id": "g_left", "cmd": "mvgstudy (x1 x2 =p i p#i)", "rc": 0},
+    {"id": "g_right", "cmd": "mvgstudy (x1 x2= p i p#i)", "rc": 0},
+    {"id": "g_uni_nospace", "cmd": "mvgstudy (x1=p i p#i)", "rc": 0},
+    {"id": "err_dup_effect", "cmd": "mvgstudy (x1 x2 = p i p#i i#p)", "rc": 198},
+    {"id": "err_dup_facet", "cmd": "mvgstudy (x1 x2 = p i p p#i)", "rc": 198},
+    {"id": "err_incomplete", "cmd": "mvgstudy (x1 x2 = p i h p#i)", "rc": 198},
+    {"id": "err_double_pipe", "cmd": "mvgstudy (x1 x2 = p i||p)", "rc": 198},
+    {"id": "err_trailing_hash", "cmd": "mvgstudy (x1 x2 = p i p#)", "rc": 198},
+    {"id": "err_trailing_pipe", "cmd": "mvgstudy (x1 x2 = p i|)", "rc": 198},
+    {"id": "err_repeat_in_term", "cmd": "mvgstudy (x1 x2 = p i p#p#i)", "rc": 198}
+  ]
+}

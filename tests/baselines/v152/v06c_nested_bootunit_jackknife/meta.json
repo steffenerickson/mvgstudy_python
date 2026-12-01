@@ -1,0 +1,20 @@
+{
+  "fixture_id": "v06c_nested_bootunit_jackknife",
+  "family": "v152",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "p h p#h i|p#h",
+  "balanced": true,
+  "seed": 2323,
+  "n_outcomes": 2,
+  "data_sha256": "26ffc754acdc94ad06c53c5b29dc1dc55ee39ee38ccb9c5cf14406e4e5aad7e9",
+  "data_rows": 36,
+  "notes": "S23: bootunit(i) nested in p#h; the jackknife deletes parent combinations (12 = 6 p x 2 h); reps(50) seed(23).",
+  "calls": [
+    {"id": "g_boot", "cmd": "mvgstudy (x1 x2 = p h p#h i|p#h), bootstrap reps(50) seed(23) bootunit(i)", "rc": 0, "seed": 23, "reps": 50}
+  ]
+}

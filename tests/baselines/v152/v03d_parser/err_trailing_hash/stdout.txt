@@ -1,0 +1,2 @@
+. mvgstudy (x1 x2 = p i p#)
+mvgstudy: malformed term 'p#' (empty facet name around '#' or '|')

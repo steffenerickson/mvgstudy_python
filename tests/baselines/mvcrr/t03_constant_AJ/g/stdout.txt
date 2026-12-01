@@ -1,0 +1,17 @@
+. mvgstudy (Ahat Jhat pihat = p l|p)
+
+p Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat |         0                       
+                Jhat |         0          0            
+               pihat |         0          0   .0030638 
+
+l|p Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat |         0                       
+                Jhat |         0          0            
+               pihat |         0          0   .0029976 

@@ -1,0 +1,2 @@
+. mvdstudy, object(p) errortype(absolute) facetnum(2 2 2) fix(o 2)
+mvdstudy: facetnum() has 3 value(s); expected 1 or 2 (one per non-object facet: i r)

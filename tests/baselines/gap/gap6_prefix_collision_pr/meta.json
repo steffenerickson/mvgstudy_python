@@ -1,0 +1,20 @@
+{
+  "fixture_id": "gap6_prefix_collision_pr",
+  "family": "gap",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "p pr i p#pr p#i pr#i p#pr#i",
+  "balanced": true,
+  "seed": 90210,
+  "n_outcomes": 2,
+  "data_sha256": "dc9d83bc5036cc60d50a78e8d6fd3766c802aadab77173b386fbd19177242e17",
+  "data_rows": 160,
+  "notes": "test_v2_prefix_collision.do: facets p and pr (p is a prefix of pr). The partner fixture gap6_prefix_collision_qr is the same data with p renamed q; the effects/emcp must agree between the two (map by r(effects)).",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 x2 = p pr i p#pr p#i pr#i p#pr#i)", "rc": 0}
+  ]
+}

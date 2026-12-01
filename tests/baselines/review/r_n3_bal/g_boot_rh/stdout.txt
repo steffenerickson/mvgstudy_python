@@ -1,0 +1,128 @@
+. mvgstudy (x1 x2 = p r h|r i|h|r p#r p#h|r p#i|h|r), bootstrap reps(15) seed(54) bootunit(r h)
+
+p Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .1664079            
+                  x2 |  .1392843   1.129623 
+
+r Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 | -2.125055            
+                  x2 |  1.973401  -1.280371 
+
+h|r Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  4.352392            
+                  x2 |  -4.80567   4.750396 
+
+p#r Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .2889962            
+                  x2 |  .0107791  -.0597883 
+
+i|h|r Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .0231218            
+                  x2 |   .255304   1.108441 
+
+p#h|r Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .1258856            
+                  x2 | -.0643727   .2103631 
+
+p#i|h|r Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |    .87449            
+                  x2 | -.0608794   .8637286 
+(note: one or more variance component estimates are negative; this is expected for near-zero components in unbalanced designs; see Brennan 2001, Ch. 3)
+
+Running bootstrap (B=15, boot-r h, 95% BCa CIs)...
+Warning: BCa jackknife has only 4 leave-out units (r h); acceleration estimates are unreliable; check that the nesting direction in the termlist is what you intend (a|b means a nested within b).
+Bootstrap complete.
+Note: component emcp1 bootstrap summaries use as few as 15 of 15 bootstrap and 0 of 4 jackknife
+      replicates (replicates with missing values are left out).
+
+Bootstrap Summary: p Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+               x1_x1 |    0.1664     0.4857    -0.2123     1.2123 
+               x1_x2 |    0.1393     0.2907    -0.2358     0.4513 
+               x2_x1 |    0.1393     0.2907    -0.2358     0.4513 
+               x2_x2 |    1.1296     0.1590     1.1296     1.3665 
+Note: component emcp2 bootstrap summaries use as few as 15 of 15 bootstrap and 0 of 4 jackknife
+      replicates (replicates with missing values are left out).
+
+Bootstrap Summary: r Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+               x1_x1 |   -2.1251     1.1311    -2.8517     0.0000 
+               x1_x2 |    1.9734     1.2600    -0.7662     2.7661 
+               x2_x1 |    1.9734     1.2600    -0.7662     2.7661 
+               x2_x2 |   -1.2804     1.4123    -2.6204     1.3217 
+Note: component emcp3 bootstrap summaries use as few as 15 of 15 bootstrap and 2 of 4 jackknife
+      replicates (replicates with missing values are left out).
+
+Bootstrap Summary: h|r Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+               x1_x1 |    4.3524     2.1161    -0.0260     5.6907 
+               x1_x2 |   -4.8057     2.2317    -5.5284    -0.1401 
+               x2_x1 |   -4.8057     2.2317    -5.5284    -0.1401 
+               x2_x2 |    4.7504     2.6455    -0.7140     5.2671 
+Note: component emcp4 bootstrap summaries use as few as 15 of 15 bootstrap and 0 of 4 jackknife
+      replicates (replicates with missing values are left out).
+
+Bootstrap Summary: p#r Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+               x1_x1 |    0.2890     0.4226    -0.2472     0.9782 
+               x1_x2 |    0.0108     0.0756    -0.0986     0.1278 
+               x2_x1 |    0.0108     0.0756    -0.0986     0.1278 
+               x2_x2 |   -0.0598     0.1991    -0.3093     0.2814 
+
+Bootstrap Summary: i|h|r Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+               x1_x1 |    0.0231     0.0298     0.0082     0.0942 
+               x1_x2 |    0.2553     0.2246    -0.0114     0.5220 
+               x2_x1 |    0.2553     0.2246    -0.0114     0.5220 
+               x2_x2 |    1.1084     1.1055    -0.0789     2.2958 
+Note: component emcp6 bootstrap summaries use as few as 15 of 15 bootstrap and 2 of 4 jackknife
+      replicates (replicates with missing values are left out).
+
+Bootstrap Summary: p#h|r Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+               x1_x1 |    0.1259     0.1856    -0.2167     0.2749 
+               x1_x2 |   -0.0644     0.1237    -0.2696     0.1151 
+               x2_x1 |   -0.0644     0.1237    -0.2696     0.1151 
+               x2_x2 |    0.2104     0.2733    -0.3234     0.3994 
+
+Bootstrap Summary: p#i|h|r Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+               x1_x1 |    0.8745     0.1547     0.6500     1.0906 
+               x1_x2 |   -0.0609     0.1017    -0.3454     0.0423 
+               x2_x1 |   -0.0609     0.1017    -0.3454     0.0423 
+               x2_x2 |    0.8637     0.1624     0.4663     1.0699 

@@ -1,0 +1,10 @@
+{
+  "case": "stream_d1bal_pi",
+  "kind": "stream",
+  "equation": "x1 x2 = p i p#i",
+  "bootunit": "p i",
+  "source": "gstudy/D1_bal_s90210_bi",
+  "seed": 1102, "reps": 60, "ndraws": 56,
+  "dcalls": "",
+  "mvgstudy_commit": "11c146b", "stata_version": "19.0"
+}

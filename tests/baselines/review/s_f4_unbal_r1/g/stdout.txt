@@ -1,0 +1,111 @@
+. mvgstudy (x1 x2 = p i r o p#i p#r p#o i#r i#o r#o p#i#r p#i#o p#r#o i#r#o p#i#r#o)
+Note: unbalanced design detected (6 of 60 fully-crossed cells empty, 10%);
+      using the CP-terms method (Brennan, 2001, Sec. 11.1.3) with centred CP terms.
+Warning: CP-terms coefficient matrix is rank-deficient; falling back to harmonic-mean approximation.
+Note: effect(s) r p#r i#r r#o p#i#r p#r#o i#r#o p#i#r#o have df <= 0 and are not estimable;
+      components set to missing: p i r o p#i p#r p#o i#r i#o r#o p#i#r p#i#o p#r#o i#r#o p#i#r#o
+
+p Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |         .            
+                  x2 |         .          . 
+
+i Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |         .            
+                  x2 |         .          . 
+
+r Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |         .            
+                  x2 |         .          . 
+
+o Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |         .            
+                  x2 |         .          . 
+
+p#i Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |         .            
+                  x2 |         .          . 
+
+p#r Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |         .            
+                  x2 |         .          . 
+
+p#o Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |         .            
+                  x2 |         .          . 
+
+i#r Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |         .            
+                  x2 |         .          . 
+
+i#o Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |         .            
+                  x2 |         .          . 
+
+r#o Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |         .            
+                  x2 |         .          . 
+
+p#i#r Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |         .            
+                  x2 |         .          . 
+
+p#i#o Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |         .            
+                  x2 |         .          . 
+
+p#r#o Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |         .            
+                  x2 |         .          . 
+
+i#r#o Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |         .            
+                  x2 |         .          . 
+
+p#i#r#o Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |         .            
+                  x2 |         .          . 

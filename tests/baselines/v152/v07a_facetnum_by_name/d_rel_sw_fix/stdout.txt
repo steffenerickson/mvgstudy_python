@@ -1,0 +1,25 @@
+. mvdstudy, object(p) errortype(relative) facetnum(4 5) fix(h 2)
+Note: effect 'i|h' contains a fixed facet but uses nesting (|); removed from design without augmentation.
+Note: effect 'p#i|h' contains a fixed facet but uses nesting (|); removed from design without augmentation.
+Note: effect 'z#i|h' contains a fixed facet but uses nesting (|); removed from design without augmentation.
+Note: effect 'p#z#i|h' contains a fixed facet but uses nesting (|); removed from design without augmentation.
+
+x2
+
+        z      Error       True       Rel. 
+------------------------------------------
+        1   -.069704  -.0444225    .389239 
+        2   -.034852  -.0444225   .5603629 
+        3  -.0232347  -.0444225   .6565822 
+        4   -.017426  -.0444225   .7182469 
+        5  -.0139408  -.0444225   .7611374 
+
+x1
+
+        z      Error       True       Rel. 
+------------------------------------------
+        1   .2121453   .2654516   .5558068 
+        2   .1060727   .2654516   .7144933 
+        3   .0707151   .2654516   .7896427 
+        4   .0530363   .2654516   .8334746 
+        5   .0424291   .2654516   .8621899 

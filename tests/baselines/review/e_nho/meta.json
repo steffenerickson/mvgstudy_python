@@ -1,0 +1,21 @@
+{
+  "fixture_id": "e_nho",
+  "family": "v152",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": null,
+  "balanced": null,
+  "seed": null,
+  "n_outcomes": 2,
+  "data_sha256": "210307252c2da952fe6d79adab80c0a8c5a2669f60199e169fc4575fa1057c57",
+  "data_rows": 108,
+  "notes": "review_p13 shorthand nested",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 x2 = p#i|h#o)", "rc": 198},
+    {"id": "g2", "cmd": "mvgstudy (x1 x2 = i|h#o)", "rc": 459}
+  ]
+}

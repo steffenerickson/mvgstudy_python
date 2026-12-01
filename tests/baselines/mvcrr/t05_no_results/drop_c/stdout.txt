@@ -1,0 +1,1 @@
+. mata: mata drop c

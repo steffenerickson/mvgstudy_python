@@ -1,0 +1,19 @@
+Univariate G-study: balanced design (SSCP method of moments)
+  outcomes:      x1
+  effects:       p i|p
+  facet levels:  i=6, p=50
+  observations:  300
+
+p Component
+----+----------
+    |        x1
+----+----------
+x1  |  1.329536
+----+----------
+
+i|p Component
+----+----------
+    |        x1
+----+----------
+x1  |  2.532787
+----+----------

@@ -1,0 +1,23 @@
+. mvgstudy (x1 x2 = p pr p#pr)
+
+p Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .5488279            
+                  x2 | -.2546634  -.0284443 
+
+pr Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .0222621            
+                  x2 | -.1258117  -.0064663 
+
+p#pr Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |   .878378            
+                  x2 |  .2893417   .9212031 
+(note: one or more variance component estimates are negative; this is expected for near-zero components in unbalanced designs; see Brennan 2001, Ch. 3)

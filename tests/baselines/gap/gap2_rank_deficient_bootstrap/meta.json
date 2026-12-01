@@ -1,0 +1,20 @@
+{
+  "fixture_id": "gap2_rank_deficient_bootstrap",
+  "family": "gap",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "p i p#i",
+  "balanced": false,
+  "seed": 31415,
+  "n_outcomes": 2,
+  "data_sha256": "bc0944d41847d755c0711fe10bcda5cc7766e9204ed65c9e220138b09f7253ca",
+  "data_rows": 17,
+  "notes": "test_gap2_rank_deficient_bootstrap.do: 6 x 4 p x i, ~40% of cells dropped (set seed 31415 for the data). Bootstrap seed 2026, reps 100, bootunit(p). A 'rank-deficient' note may appear in stdout.txt.",
+  "calls": [
+    {"id": "g_boot", "cmd": "mvgstudy (x1 x2 = p i p#i), bootstrap reps(100) seed(2026) bootunit(p)", "rc": 0, "seed": 2026, "reps": 100}
+  ]
+}

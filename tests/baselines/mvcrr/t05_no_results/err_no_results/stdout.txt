@@ -1,0 +1,2 @@
+. mvcrr, object(p) nfacet(l 4)
+mvcrr: no mvgstudy results in memory; run mvgstudy first

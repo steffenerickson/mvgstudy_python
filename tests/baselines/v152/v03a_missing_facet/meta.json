@@ -1,0 +1,20 @@
+{
+  "fixture_id": "v03a_missing_facet",
+  "family": "v152",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "D1",
+  "balanced": true,
+  "seed": 90210,
+  "n_outcomes": 2,
+  "data_sha256": "ff07cd4fa587f409b666c20eb624ef872271731edf3d72b8a94aee2e520c26c6",
+  "data_rows": 300,
+  "notes": "S5: facet p missing in row 3 -> r(416).",
+  "calls": [
+    {"id": "err_g", "cmd": "mvgstudy (x1 x2 = p i p#i)", "rc": 416}
+  ]
+}

@@ -1,0 +1,161 @@
+. mvgstudy (Ahat Jhat pihat = p l r p#l p#r l#r p#l#r), bootstrap reps(30) seed(81)
+Note: unbalanced design detected (16 of 120 fully-crossed cells empty, 13%);
+      using the CP-terms method (Brennan, 2001, Sec. 11.1.3) with centred CP terms.
+
+p Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat |  .0009467                       
+                Jhat | -.0001764   .0035354            
+               pihat | -.0001429   .0020683   .0011174 
+
+l Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat |  .0000395                       
+                Jhat | -.0004298   .0012396            
+               pihat | -.0004906   .0010397   .0010892 
+
+r Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat |  .0001536                       
+                Jhat |  .0002832   .0002781            
+               pihat |  .0005047   .0008077   .0011973 
+
+p#l Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat |  .0000964                       
+                Jhat |  .0001023   .0002558            
+               pihat |  .0002577   .0007139   .0032131 
+
+p#r Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat | -.0000666                       
+                Jhat | -.0000404  -.0003425            
+               pihat | -.0003441  -.0007038   .0033326 
+
+l#r Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat |  .0000953                       
+                Jhat |  .0000248   .0006164            
+               pihat |  .0002545   .0003678   .0009262 
+
+p#l#r Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat |  .0001567                       
+                Jhat | -.0000446   .0011595            
+               pihat | -.0000627   -.000315  -.0021253 
+(note: one or more variance component estimates are negative; this is expected for near-zero components in unbalanced designs; see Brennan 2001, Ch. 3)
+
+Running bootstrap (B=30, boot-p, 95% BCa CIs)...
+Bootstrap complete.
+
+Bootstrap Summary: p Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+           Ahat_Ahat |    0.0009     0.0003     0.0005     0.0014 
+           Ahat_Jhat |   -0.0002     0.0005    -0.0009     0.0006 
+          Ahat_pihat |   -0.0001     0.0005    -0.0009     0.0009 
+           Jhat_Ahat |   -0.0002     0.0005    -0.0009     0.0006 
+           Jhat_Jhat |    0.0035     0.0009     0.0023     0.0051 
+          Jhat_pihat |    0.0021     0.0008     0.0007     0.0034 
+          pihat_Ahat |   -0.0001     0.0005    -0.0009     0.0009 
+          pihat_Jhat |    0.0021     0.0008     0.0007     0.0034 
+         pihat_pihat |    0.0011     0.0019    -0.0037     0.0047 
+
+Bootstrap Summary: l Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+           Ahat_Ahat |    0.0000     0.0001    -0.0002     0.0003 
+           Ahat_Jhat |   -0.0004     0.0002    -0.0010    -0.0002 
+          Ahat_pihat |   -0.0005     0.0002    -0.0010    -0.0002 
+           Jhat_Ahat |   -0.0004     0.0002    -0.0010    -0.0002 
+           Jhat_Jhat |    0.0012     0.0005     0.0001     0.0024 
+          Jhat_pihat |    0.0010     0.0006    -0.0000     0.0025 
+          pihat_Ahat |   -0.0005     0.0002    -0.0010    -0.0002 
+          pihat_Jhat |    0.0010     0.0006    -0.0000     0.0025 
+         pihat_pihat |    0.0011     0.0008    -0.0003     0.0028 
+
+Bootstrap Summary: r Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+           Ahat_Ahat |    0.0002     0.0001    -0.0001     0.0003 
+           Ahat_Jhat |    0.0003     0.0001     0.0001     0.0005 
+          Ahat_pihat |    0.0005     0.0002     0.0001     0.0010 
+           Jhat_Ahat |    0.0003     0.0001     0.0001     0.0005 
+           Jhat_Jhat |    0.0003     0.0003    -0.0002     0.0011 
+          Jhat_pihat |    0.0008     0.0005    -0.0000     0.0019 
+          pihat_Ahat |    0.0005     0.0002     0.0001     0.0010 
+          pihat_Jhat |    0.0008     0.0005    -0.0000     0.0019 
+         pihat_pihat |    0.0012     0.0010    -0.0003     0.0031 
+
+Bootstrap Summary: p#l Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+           Ahat_Ahat |    0.0001     0.0002    -0.0002     0.0005 
+           Ahat_Jhat |    0.0001     0.0002    -0.0005     0.0005 
+          Ahat_pihat |    0.0003     0.0004    -0.0002     0.0014 
+           Jhat_Ahat |    0.0001     0.0002    -0.0005     0.0005 
+           Jhat_Jhat |    0.0003     0.0014    -0.0024     0.0033 
+          Jhat_pihat |    0.0007     0.0016    -0.0015     0.0033 
+          pihat_Ahat |    0.0003     0.0004    -0.0002     0.0014 
+          pihat_Jhat |    0.0007     0.0016    -0.0015     0.0033 
+         pihat_pihat |    0.0032     0.0023    -0.0004     0.0083 
+
+Bootstrap Summary: p#r Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+           Ahat_Ahat |   -0.0001     0.0002    -0.0004     0.0003 
+           Ahat_Jhat |   -0.0000     0.0001    -0.0002     0.0002 
+          Ahat_pihat |   -0.0003     0.0002    -0.0007    -0.0000 
+           Jhat_Ahat |   -0.0000     0.0001    -0.0002     0.0002 
+           Jhat_Jhat |   -0.0003     0.0003    -0.0012     0.0001 
+          Jhat_pihat |   -0.0007     0.0009    -0.0034     0.0002 
+          pihat_Ahat |   -0.0003     0.0002    -0.0007    -0.0000 
+          pihat_Jhat |   -0.0007     0.0009    -0.0034     0.0002 
+         pihat_pihat |    0.0033     0.0023     0.0006     0.0088 
+
+Bootstrap Summary: l#r Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+           Ahat_Ahat |    0.0001     0.0001    -0.0001     0.0004 
+           Ahat_Jhat |    0.0000     0.0001    -0.0002     0.0003 
+          Ahat_pihat |    0.0003     0.0001     0.0000     0.0005 
+           Jhat_Ahat |    0.0000     0.0001    -0.0002     0.0003 
+           Jhat_Jhat |    0.0006     0.0009    -0.0004     0.0031 
+          Jhat_pihat |    0.0004     0.0007    -0.0010     0.0020 
+          pihat_Ahat |    0.0003     0.0001     0.0000     0.0005 
+          pihat_Jhat |    0.0004     0.0007    -0.0010     0.0020 
+         pihat_pihat |    0.0009     0.0009    -0.0000     0.0021 
+
+Bootstrap Summary: p#l#r Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+           Ahat_Ahat |    0.0002     0.0002    -0.0002     0.0006 
+           Ahat_Jhat |   -0.0000     0.0002    -0.0005     0.0004 
+          Ahat_pihat |   -0.0001     0.0003    -0.0005     0.0004 
+           Jhat_Ahat |   -0.0000     0.0002    -0.0005     0.0004 
+           Jhat_Jhat |    0.0012     0.0014    -0.0025     0.0037 
+          Jhat_pihat |   -0.0003     0.0017    -0.0037     0.0031 
+          pihat_Ahat |   -0.0001     0.0003    -0.0005     0.0004 
+          pihat_Jhat |   -0.0003     0.0017    -0.0037     0.0031 
+         pihat_pihat |   -0.0021     0.0029    -0.0080     0.0018 

@@ -1,0 +1,2 @@
+. mvdstudy, object(p) errortype(relative) current bootstrap fix(i 3)
+mvdstudy: no mvgstudy results in memory; run mvgstudy first

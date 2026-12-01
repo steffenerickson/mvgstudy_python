@@ -1,0 +1,2 @@
+. mvcrr, object(p) nfacet(l 4) sigmae(.001) nu0(.01)
+mvcrr: sigmae() may not be combined with nu0()/nu1()/nutt()

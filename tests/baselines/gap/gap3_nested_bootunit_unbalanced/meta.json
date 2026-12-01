@@ -1,0 +1,20 @@
+{
+  "fixture_id": "gap3_nested_bootunit_unbalanced",
+  "family": "gap",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "D6",
+  "balanced": false,
+  "seed": 90210,
+  "n_outcomes": 2,
+  "data_sha256": "7ea04df824d4a6ede0fc25b1d87d6d34b3872a20b3dc3f3309f45a89c2a89990",
+  "data_rows": 1072,
+  "notes": "test_gap3_nested_bootunit_unbalanced.do: D6 unbal seed 90210 (regenerated); bootstrap seed 60311, reps 150, bootunit(i).",
+  "calls": [
+    {"id": "g_boot", "cmd": "mvgstudy (x1 x2 = p h p#h i|p#h), bootstrap reps(150) seed(60311) bootunit(i)", "rc": 0, "seed": 60311, "reps": 150}
+  ]
+}

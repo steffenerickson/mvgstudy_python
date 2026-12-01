@@ -1,0 +1,2 @@
+. mvcrr, object(p) nfacet(i 4 h 3 q 2)
+mvcrr: nfacet() facet 'q' is not a random non-object facet of the design (h i)

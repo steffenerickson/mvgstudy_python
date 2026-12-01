@@ -1,0 +1,24 @@
+. mvgstudy (x1 x2 = p h|p i|h|p)
+Note: unbalanced design detected (128 of 1200 fully-crossed cells empty, 11%);
+      using the CP-terms method (Brennan, 2001, Sec. 11.1.3) with centred CP terms.
+
+p Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .9801976            
+                  x2 |  .4288274    .846889 
+
+h|p Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .5464331            
+                  x2 |  .1265602   .5328976 
+
+i|h|p Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .7294296            
+                  x2 |   .296117    1.00079 

@@ -1,0 +1,2 @@
+. mvcrr, object(p) nfacet(r 2) fix(l 4 l 5)
+mvcrr: facet 'l' given more than once in fix()

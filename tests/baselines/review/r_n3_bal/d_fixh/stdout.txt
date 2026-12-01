@@ -1,0 +1,2 @@
+. mvdstudy, object(p) errortype(relative) facetnum(3 2) fix(h 2)
+mvdstudy: fix() facet 'h' not found as a single-facet effect in the design

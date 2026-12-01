@@ -1,0 +1,2 @@
+. mvcrr, object(tid) nl(4) nu0(.01) nu1(.02) nutt(150)
+mvcrr: single-replication mode requires n0var() and n1var() (per-object gold-negative/-positive counts)

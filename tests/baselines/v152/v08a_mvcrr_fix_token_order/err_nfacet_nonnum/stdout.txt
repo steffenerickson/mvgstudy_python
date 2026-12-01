@@ -1,0 +1,2 @@
+. mvcrr, object(p) nfacet(r x l 2)
+mvcrr: nfacet() values must be positive integers (got 'x' for facet 'r')

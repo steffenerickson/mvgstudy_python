@@ -1,0 +1,45 @@
+Projected Construct-Relevant Reliability (DCF at every effect containing p)
+
+------------------------------------------------------------------------
+  CRR_zc  (ranking statistic; zero-covariance)  =    0.2942
+  delta_beta (alignment check; beta - J-bar)    =   -0.0207
+  CRR     (covariance-inclusive)                =    0.2790
+  J-bar   (mean class separation)               =    0.5322
+  A-bar   (mean false-positive intercept)       =    0.1476
+------------------------------------------------------------------------
+  lambda_zc                                     =    0.3327
+  Erho2_DCF:p (zero-covariance)                 =    0.8842
+  lambda  = corr(tau, pi)^2 (cov.-inclusive)    =    0.3148
+  Erho2_DCF:p (covariance-inclusive)            =    0.8862
+  beta (slope of universe score on prevalence)  =    0.5115
+  mu_pi (mean prevalence)                       =    0.0995
+  sigma2_eps (realization variance)             =  0.000000
+        divided by d(eps) = 2
+  D-study sizes: r 2
+  fixed facets:  l 4
+  number of objects (p)                         =       200
+  A-bar/J-bar/mu_pi from: observation-weighted grand means
+  outcomes: A = Ahat, J = Jhat, prevalence = pihat
+
+Variance components as used, zero-covariance path (post-truncation)
+-----+------------------------------
+     |      Ahat      Jhat     pihat
+-----+------------------------------
+p    |  0.001942  0.004233  0.003518
+p#r  |  0.000555  0.001015  0.000736
+-----+------------------------------
+
+Covariance components as used, covariance-inclusive path (post-truncation, PSD-repaired)
+-----+--------------------------------------------------------------
+     |     var_A     var_J    var_pi     cov_AJ    cov_Api   cov_Jpi
+-----+--------------------------------------------------------------
+p    |  0.001942  0.004233  0.003518   0.000033  -0.000110  0.000376
+p#r  |  0.000555  0.001015  0.000736  -0.000016  -0.000029  0.000008
+-----+--------------------------------------------------------------
+
+Error contributions by effect (V(e)/d(e))
+-----+-----------------------------
+     |  divisor    err_zc  err_orth
+-----+-----------------------------
+p#r  |        2  0.000392  0.000375
+-----+-----------------------------

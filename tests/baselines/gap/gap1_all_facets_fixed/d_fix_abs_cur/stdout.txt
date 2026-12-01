@@ -1,0 +1,13 @@
+. mvdstudy, object(p) errortype(absolute) current fix(i 6 h 4)
+
+x2
+
+    Error       True       Rel. 
+-------------------------------
+        0    .862857          1 
+
+x1
+
+    Error       True       Rel. 
+-------------------------------
+        0    1.54035          1 

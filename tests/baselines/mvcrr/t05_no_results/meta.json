@@ -1,0 +1,22 @@
+{
+  "fixture_id": "t05_no_results",
+  "family": "mvcrr",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "p l|p",
+  "balanced": null,
+  "seed": null,
+  "n_outcomes": 3,
+  "data_sha256": "31c5eb9336bccb18992aa9f6d5f3e02aa3ef28f22c7a40208d8af466e3a0fe3f",
+  "data_rows": 20000,
+  "notes": "test_mvcrr.do Test 5 (last): after call drop_c (mata drop c) there is NO G-study result; mvcrr must fail with rc 301. The Python replay must discard the G-study result at drop_c.",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (Ahat Jhat pihat = p l|p)", "rc": 0},
+    {"id": "drop_c", "cmd": "mata: mata drop c", "rc": 0},
+    {"id": "err_no_results", "cmd": "mvcrr, object(p) nfacet(l 4)", "rc": 301}
+  ]
+}

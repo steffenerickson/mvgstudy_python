@@ -1,0 +1,21 @@
+{
+  "fixture_id": "t03_constant_AJ",
+  "family": "mvcrr",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "p l|p",
+  "balanced": null,
+  "seed": 12345,
+  "n_outcomes": 3,
+  "data_sha256": "a503b6782f5abf6fded2866ed80adadbf41b7335181214899a6c7836382c0061",
+  "data_rows": 20000,
+  "notes": "test_mvcrr.do Test 3: 1000 teachers x 20 lessons, A and J constant; true CRR = .003/(.003+.003/4). Data columns include the simulation helper pi_p.",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (Ahat Jhat pihat = p l|p)", "rc": 0},
+    {"id": "c_nf4", "cmd": "mvcrr, object(p) nfacet(l 4)", "rc": 0}
+  ]
+}

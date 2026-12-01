@@ -1,0 +1,10 @@
+{
+  "case": "stream_d2bal_i",
+  "kind": "stream",
+  "equation": "x1 x2 = p i|p",
+  "bootunit": "i",
+  "source": "gstudy/D2_bal_s90210_bi",
+  "seed": 1103, "reps": 100, "ndraws": 300,
+  "dcalls": "object(p) errortype(relative) current bootstrap",
+  "mvgstudy_commit": "11c146b", "stata_version": "19.0"
+}

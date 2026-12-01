@@ -1,0 +1,20 @@
+{
+  "fixture_id": "cmp_ptr_simulated_bi",
+  "family": "gstudy",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "p t r p#t p#r t#r p#t#r",
+  "balanced": true,
+  "seed": null,
+  "n_outcomes": 3,
+  "data_sha256": "04dfe5eb0c3ada035648010fb7777fe21f3995a0b0519c2bc350524166141457",
+  "data_rows": 8000,
+  "notes": "comparison_test/ptr_simulated_data.dta; equation from compare_phase3.do.",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 x2 x3 = p t r p#t p#r t#r p#t#r)", "rc": 0}
+  ]
+}

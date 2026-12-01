@@ -1,0 +1,2 @@
+. mvdstudy, object(p) errortype(relative) current fix(zz 2)
+mvdstudy: fix() facet 'zz' not found as a single-facet effect in the design

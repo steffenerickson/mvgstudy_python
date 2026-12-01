@@ -1,0 +1,2 @@
+. mvdstudy, object(p) errortype(relative) current compositeweights(mvgx_nosuchmat)
+mvdstudy: compositeweights matrix 'mvgx_nosuchmat' not found

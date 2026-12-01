@@ -1,0 +1,2 @@
+. mvcrr, object(p) nfacet(i 4 h 3) fix(i 5)
+mvcrr: facet 'i' is fixed via fix(); do not also give it in nfacet()

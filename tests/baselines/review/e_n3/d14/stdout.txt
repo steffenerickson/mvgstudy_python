@@ -1,0 +1,2 @@
+. mvdstudy, object(p) errortype(relative) current fix(r)
+mvdstudy: fix() requires alternating facet names and integers, e.g., fix(i 5)

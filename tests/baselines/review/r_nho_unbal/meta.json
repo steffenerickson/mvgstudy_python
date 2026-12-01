@@ -1,0 +1,27 @@
+{
+  "fixture_id": "r_nho_unbal",
+  "family": "v152",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": null,
+  "balanced": null,
+  "seed": null,
+  "n_outcomes": 2,
+  "data_sha256": "210307252c2da952fe6d79adab80c0a8c5a2669f60199e169fc4575fa1057c57",
+  "data_rows": 108,
+  "notes": "review_p13 p x (i:(h x o)) unbalanced",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 x2 = p h o p#h p#o h#o p#h#o i|h#o p#i|h#o)", "rc": 0},
+    {"id": "d_cur", "cmd": "mvdstudy, object(p) errortype(relative) current", "rc": 0},
+    {"id": "d_fixo", "cmd": "mvdstudy, object(p) errortype(absolute) facetnum(2 3) fix(o 3)", "rc": 0},
+    {"id": "g_boot_i", "cmd": "mvgstudy (x1 x2 = p h o p#h p#o h#o p#h#o i|h#o p#i|h#o), bootstrap reps(20) seed(61) bootunit(i)", "rc": 0, "seed": 61, "reps": 20},
+    {"id": "d_b1", "cmd": "mvdstudy, object(p) errortype(relative) current bootstrap", "rc": 0},
+    {"id": "d_b2", "cmd": "mvdstudy, object(p) errortype(absolute) current bootstrap fix(o 3)", "rc": 0},
+    {"id": "g_boot_ho", "cmd": "mvgstudy (x1 x2 = p h o p#h p#o h#o p#h#o i|h#o p#i|h#o), bootstrap reps(15) seed(62) bootunit(h o)", "rc": 0, "seed": 62, "reps": 15},
+    {"id": "d_b3", "cmd": "mvdstudy, object(p) errortype(relative) current bootstrap", "rc": 0}
+  ]
+}

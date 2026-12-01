@@ -1,0 +1,2 @@
+. mvcrr, object(p) nfacet(l 4) avar(Jhat)
+mvcrr: avar(), jvar(), and pvar() must name three distinct variables

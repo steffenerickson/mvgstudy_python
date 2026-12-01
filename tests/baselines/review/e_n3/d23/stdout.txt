@@ -1,0 +1,4 @@
+. mvdstudy, object(h) errortype(absolute) current
+mvgstudy::errorprojections():  3200  conformability error
+mvgstudy::mvdstudy_main_routine():     -  function returned error
+                 <istmt>:     -  function returned error

@@ -1,0 +1,126 @@
+. mvgstudy (x1 x2 = p r h|r i|h|r p#r p#h|r p#i|h|r), bootstrap reps(20) seed(52) bootunit(h)
+
+p Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .1664079            
+                  x2 |  .1392843   1.129623 
+
+r Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 | -2.125055            
+                  x2 |  1.973401  -1.280371 
+
+h|r Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  4.352392            
+                  x2 |  -4.80567   4.750396 
+
+p#r Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .2889962            
+                  x2 |  .0107791  -.0597883 
+
+i|h|r Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .0231218            
+                  x2 |   .255304   1.108441 
+
+p#h|r Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .1258856            
+                  x2 | -.0643727   .2103631 
+
+p#i|h|r Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |    .87449            
+                  x2 | -.0608794   .8637286 
+(note: one or more variance component estimates are negative; this is expected for near-zero components in unbalanced designs; see Brennan 2001, Ch. 3)
+
+Running bootstrap (B=20, boot-h, 95% BCa CIs)...
+Note: h is nested within r; using within-group cluster bootstrap.
+Warning: BCa jackknife has only 2 leave-out units (combinations of r); acceleration estimates are unreliable; check that the nesting direction in the termlist is what you intend (a|b means a nested wi
+> thin b).
+Bootstrap complete.
+Note: component emcp1 bootstrap summaries use as few as 20 of 20 bootstrap and 0 of 2 jackknife
+      replicates (replicates with missing values are left out).
+
+Bootstrap Summary: p Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+               x1_x1 |    0.1664     0.2526    -0.2123     0.4789 
+               x1_x2 |    0.1393     0.0914     0.0166     0.2620 
+               x2_x1 |    0.1393     0.0914     0.0166     0.2620 
+               x2_x2 |    1.1296     0.1102     0.9492     1.3665 
+Note: component emcp2 bootstrap summaries use as few as 20 of 20 bootstrap and 0 of 2 jackknife
+      replicates (replicates with missing values are left out).
+
+Bootstrap Summary: r Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+               x1_x1 |   -2.1251     1.9288    -2.1251    -2.1251 
+               x1_x2 |    1.9734     2.7099     1.4275     1.9734 
+               x2_x1 |    1.9734     2.7099     1.4275     1.9734 
+               x2_x2 |   -1.2804     3.6781    -1.3585     3.9641 
+
+Bootstrap Summary: h|r Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+               x1_x1 |    4.3524     1.2257     2.8583     4.3524 
+               x1_x2 |   -4.8057     1.2407    -4.8057    -4.8057 
+               x2_x1 |   -4.8057     1.2407    -4.8057    -4.8057 
+               x2_x2 |    4.7504     1.4074     2.5997     4.7504 
+Note: component emcp4 bootstrap summaries use as few as 20 of 20 bootstrap and 0 of 2 jackknife
+      replicates (replicates with missing values are left out).
+
+Bootstrap Summary: p#r Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+               x1_x1 |    0.2890     0.2376     0.2418     0.6176 
+               x1_x2 |    0.0108     0.1598    -0.3133     0.2491 
+               x2_x1 |    0.0108     0.1598    -0.3133     0.2491 
+               x2_x2 |   -0.0598     0.1583    -0.0598    -0.0598 
+
+Bootstrap Summary: i|h|r Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+               x1_x1 |    0.0231     0.0336    -0.0199     0.0779 
+               x1_x2 |    0.2553     0.1455     0.0089     0.4610 
+               x2_x1 |    0.2553     0.1455     0.0089     0.4610 
+               x2_x2 |    1.1084     0.7499     0.0492     2.1549 
+
+Bootstrap Summary: p#h|r Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+               x1_x1 |    0.1259     0.0966    -0.0088     0.1259 
+               x1_x2 |   -0.0644     0.0787    -0.1377     0.0672 
+               x2_x1 |   -0.0644     0.0787    -0.1377     0.0672 
+               x2_x2 |    0.2104     0.1685     0.0887     0.2104 
+
+Bootstrap Summary: p#i|h|r Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+               x1_x1 |    0.8745     0.1271     0.6500     0.9925 
+               x1_x2 |   -0.0609     0.0674    -0.1515     0.0298 
+               x2_x1 |   -0.0609     0.0674    -0.1515     0.0298 
+               x2_x2 |    0.8637     0.1557     0.6618     1.0657 

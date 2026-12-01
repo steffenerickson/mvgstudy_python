@@ -1,0 +1,21 @@
+{
+  "fixture_id": "v06a_D4_default_bootstrap",
+  "family": "v152",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "D4",
+  "balanced": true,
+  "seed": 90210,
+  "n_outcomes": 2,
+  "data_sha256": "ee320d3581b7a0c25d4feeddf5d61b1d082a6db8d93bf4f37d36b57026335b08",
+  "data_rows": 1200,
+  "notes": "S30: D4 default bootunit p is resampled globally (p is crossed with h, not nested in it); reps(200) seed(30).",
+  "calls": [
+    {"id": "g_boot", "cmd": "mvgstudy (x1 x2 = p h i|h p#h p#i|h), bootstrap reps(200) seed(30)", "rc": 0, "seed": 30, "reps": 200},
+    {"id": "d_boot_rel", "cmd": "mvdstudy, object(p) errortype(relative) current bootstrap", "rc": 0, "seed": 30, "reps": 200}
+  ]
+}

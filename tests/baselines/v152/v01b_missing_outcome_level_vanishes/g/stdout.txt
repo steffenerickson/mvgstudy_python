@@ -1,0 +1,23 @@
+. mvgstudy (x1 x2 = p i p#i)
+(note: 50 observation(s) excluded because of missing values in the outcome variables)
+
+p Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .9343181            
+                  x2 |  .3748685   .7878575 
+
+i Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |    .69455            
+                  x2 | -.0555649   .3823459 
+
+p#i Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .6966682            
+                  x2 |  .2806905   .8450133 

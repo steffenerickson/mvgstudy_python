@@ -1,0 +1,25 @@
+{
+  "fixture_id": "v08a_mvcrr_fix_token_order",
+  "family": "v152",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "p l r p#l p#r l#r p#l#r",
+  "balanced": true,
+  "seed": null,
+  "n_outcomes": 3,
+  "data_sha256": "ddc22aec4b0bb74d54929a08a3a5d37933fb04f58e099fc6c7a8b46fb3e76a10",
+  "data_rows": 3600,
+  "notes": "S13 (mvcrr path): reordered equation tokens; fix(l 4) matches by facet set; repeated / non-numeric fix() and non-numeric nfacet() -> r(198).",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (Ahat Jhat pihat = p l r l#p r#p r#l p#l#r)", "rc": 0},
+    {"id": "c_fix_l4", "cmd": "mvcrr, object(p) nfacet(r 2) fix(l 4)", "rc": 0},
+    {"id": "c_nf_l4_r2", "cmd": "mvcrr, object(p) nfacet(l 4 r 2)", "rc": 0},
+    {"id": "err_fix_repeat", "cmd": "mvcrr, object(p) nfacet(r 2) fix(l 4 l 5)", "rc": 198},
+    {"id": "err_fix_nonnum", "cmd": "mvcrr, object(p) nfacet(r 2) fix(l x)", "rc": 198},
+    {"id": "err_nfacet_nonnum", "cmd": "mvcrr, object(p) nfacet(r x l 2)", "rc": 198}
+  ]
+}

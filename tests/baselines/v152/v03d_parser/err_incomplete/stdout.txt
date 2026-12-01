@@ -1,0 +1,3 @@
+. mvgstudy (x1 x2 = p i h p#i)
+mvgstudy: the longest term 'p#i' lacks facet(s) h; the termlist must include the
+  highest-order (residual) term containing every facet

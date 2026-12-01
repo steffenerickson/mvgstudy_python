@@ -1,0 +1,2 @@
+. mvdstudy, object(p) errortype(relative) current
+mvdstudy: no mvgstudy results in memory; run mvgstudy first

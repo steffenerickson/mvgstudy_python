@@ -1,0 +1,9 @@
+. mvgstudy (Ahat Jhat pihat = tid)
+
+tid Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat |   .001938                       
+                Jhat | -.0000418   .0059389            
+               pihat | -.0001695  -.0000408   .0036622 

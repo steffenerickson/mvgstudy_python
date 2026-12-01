@@ -1,0 +1,20 @@
+{
+  "fixture_id": "v03b_string_facet",
+  "family": "v152",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "D1",
+  "balanced": true,
+  "seed": 90210,
+  "n_outcomes": 2,
+  "data_sha256": "43f9ac9fc083027fb9b3fd219db7d7b3c28707becca839f6a2ddca53d2c50fae",
+  "data_rows": 300,
+  "notes": "S6: string facet ps -> r(109).",
+  "calls": [
+    {"id": "err_g", "cmd": "mvgstudy (x1 x2 = ps i ps#i)", "rc": 109}
+  ]
+}

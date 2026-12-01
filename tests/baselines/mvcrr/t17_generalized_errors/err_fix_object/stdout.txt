@@ -1,0 +1,2 @@
+. mvcrr, object(p) nfacet(i 4 h 3) fix(p 5)
+mvcrr: fix() facet 'p' is the object of measurement; cannot fix the object

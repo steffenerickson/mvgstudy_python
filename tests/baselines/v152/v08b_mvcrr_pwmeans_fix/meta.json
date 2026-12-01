@@ -1,0 +1,23 @@
+{
+  "fixture_id": "v08b_mvcrr_pwmeans_fix",
+  "family": "v152",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "p l r p#l p#r l#r p#l#r",
+  "balanced": false,
+  "seed": 2626,
+  "n_outcomes": 3,
+  "data_sha256": "bf0f54aca5c8a99bb8618b27f89e383d727f3f381b56b5c0d1979a9435fe955f",
+  "data_rows": 3036,
+  "notes": "S26: plr data with 15% of rows dropped (seed 2626); pwmeans with fix(l 4) groups by the object p (fixed facet l sorts before p).",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (Ahat Jhat pihat = p l r p#l p#r l#r p#l#r)", "rc": 0},
+    {"id": "c_fix_pw", "cmd": "mvcrr, object(p) nfacet(r 2) fix(l 4) pwmeans", "rc": 0},
+    {"id": "c_fix", "cmd": "mvcrr, object(p) nfacet(r 2) fix(l 4)", "rc": 0},
+    {"id": "c_pw", "cmd": "mvcrr, object(p) nfacet(l 4 r 2) pwmeans", "rc": 0}
+  ]
+}

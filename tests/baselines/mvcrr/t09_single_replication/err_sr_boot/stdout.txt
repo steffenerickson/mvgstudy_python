@@ -1,0 +1,2 @@
+. mvcrr, object(tid) nl(4) nu0(.01) nu1(.02) nutt(150) n0var(n0) n1var(n1) bootstrap
+mvcrr: bootstrap is not supported in single-replication mode

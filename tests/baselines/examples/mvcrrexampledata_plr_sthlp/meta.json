@@ -1,0 +1,23 @@
+{
+  "fixture_id": "mvcrrexampledata_plr_sthlp",
+  "family": "examples",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "p l r p#l p#r l#r p#l#r",
+  "balanced": true,
+  "seed": null,
+  "n_outcomes": 3,
+  "data_sha256": "ddc22aec4b0bb74d54929a08a3a5d37933fb04f58e099fc6c7a8b46fb3e76a10",
+  "data_rows": 3600,
+  "notes": "mvcrr.sthlp Examples on mvcrrexampledata_plr.dta (shipped); also Test 14b and Test 20 (plr half).",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (Ahat Jhat pihat = p l r p#l p#r l#r p#l#r)", "rc": 0},
+    {"id": "c_nf_l4_r2", "cmd": "mvcrr, object(p) nfacet(l 4 r 2)", "rc": 0},
+    {"id": "c_fix_l4", "cmd": "mvcrr, object(p) nfacet(r 2) fix(l 4)", "rc": 0},
+    {"id": "c_cur", "cmd": "mvcrr, object(p) current", "rc": 0}
+  ]
+}

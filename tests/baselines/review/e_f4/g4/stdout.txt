@@ -1,0 +1,60 @@
+. mvgstudy (x1 x2 = i|p#r#o)
+Note: unbalanced design detected (11 of 120 fully-crossed cells empty, 9%);
+      using the CP-terms method (Brennan, 2001, Sec. 11.1.3) with centred CP terms.
+
+p Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .9450747            
+                  x2 | -.4786335   1.271516 
+
+r Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  1.050327            
+                  x2 | -.0086264  -.2161276 
+
+o Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  1.144765            
+                  x2 | -.6920982   .1103545 
+
+p#r Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |   .364272            
+                  x2 |  .0670191   .4865869 
+
+o#p Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .9765053            
+                  x2 |  .2285975   .6780146 
+
+o#r Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 | -.0384439            
+                  x2 |  .0542962   .3521663 
+
+o#p#r Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 | -1.744089            
+                  x2 |  .1226818  -.5923249 
+
+i|p#r#o Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  3.519276            
+                  x2 | -.5008504   1.003493 
+(note: one or more variance component estimates are negative; this is expected for near-zero components in unbalanced designs; see Brennan 2001, Ch. 3)

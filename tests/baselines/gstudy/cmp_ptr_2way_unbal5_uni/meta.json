@@ -1,0 +1,20 @@
+{
+  "fixture_id": "cmp_ptr_2way_unbal5_uni",
+  "family": "gstudy",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "p t p#t",
+  "balanced": false,
+  "seed": null,
+  "n_outcomes": 1,
+  "data_sha256": "c98c5d4e72a9ffd5802bd541b73267866f86fd514888e4462b53cfcb4dd49ee7",
+  "data_rows": 386,
+  "notes": "comparison_test/ptr_2way_unbal5.dta; equation from compare_phase4_unbalanced.do.",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 = p t p#t)", "rc": 0}
+  ]
+}

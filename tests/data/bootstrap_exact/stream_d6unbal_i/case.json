@@ -1,0 +1,10 @@
+{
+  "case": "stream_d6unbal_i",
+  "kind": "stream",
+  "equation": "x1 x2 = p h p#h i|p#h",
+  "bootunit": "i",
+  "source": "gap/gap3_nested_bootunit_unbalanced",
+  "seed": 1106, "reps": 40, "ndraws": 1072,
+  "dcalls": "object(p) errortype(relative) current bootstrap",
+  "mvgstudy_commit": "11c146b", "stata_version": "19.0"
+}

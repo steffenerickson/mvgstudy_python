@@ -1,0 +1,10 @@
+{
+  "case": "hand_d2bal_p",
+  "kind": "hand_top",
+  "equation": "x1 x2 = p i|p",
+  "bootunit": "p",
+  "source": "gstudy/D2_bal_s90210_bi",
+  "seed": 903, "reps": 0, "ndraws": 0,
+  "dcalls": "",
+  "mvgstudy_commit": "11c146b", "stata_version": "19.0"
+}

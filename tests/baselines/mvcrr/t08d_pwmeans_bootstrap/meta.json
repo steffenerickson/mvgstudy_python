@@ -1,0 +1,21 @@
+{
+  "fixture_id": "t08d_pwmeans_bootstrap",
+  "family": "mvcrr",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "p l|p",
+  "balanced": false,
+  "seed": 999,
+  "n_outcomes": 3,
+  "data_sha256": "154f9f72ff5029445cbaddcf443e3ae540bba3773ff4894b4403ce6ef7690e5b",
+  "data_rows": 270,
+  "notes": "test_mvcrr.do Test 8d: 60 teachers with 3..6 lessons; G-study bootstrap reps(100) seed(555); data seed 999. Data columns include helpers nles a_p j_p pi_p.",
+  "calls": [
+    {"id": "g_boot", "cmd": "mvgstudy (Ahat Jhat pihat = p l|p), bootstrap reps(100) seed(555)", "rc": 0, "seed": 555, "reps": 100},
+    {"id": "c_pw_boot", "cmd": "mvcrr, object(p) nfacet(l 4) pwmeans bootstrap", "rc": 0}
+  ]
+}

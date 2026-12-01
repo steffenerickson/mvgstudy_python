@@ -1,0 +1,2 @@
+. mvdstudy, object(p) errortype(relative)
+mvdstudy: specify either facetnum() or current

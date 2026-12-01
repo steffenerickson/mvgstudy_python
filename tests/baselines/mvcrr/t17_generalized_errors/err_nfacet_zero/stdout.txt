@@ -1,0 +1,2 @@
+. mvcrr, object(p) nfacet(i 4 h 0)
+mvcrr: nfacet() values must be positive integers (got '0' for facet 'h')

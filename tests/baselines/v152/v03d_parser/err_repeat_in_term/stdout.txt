@@ -1,0 +1,2 @@
+. mvgstudy (x1 x2 = p i p#p#i)
+mvgstudy: malformed term 'p#p#i' (a facet appears more than once)

@@ -1,0 +1,2 @@
+. mvcrr, object(p) nfacet(l 4) avar(zzz)
+mvcrr: variable 'zzz' is not among the mvgstudy outcome variables (Ahat Jhat pihat)

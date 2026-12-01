@@ -1,0 +1,7 @@
+. mvdstudy, object(p) errortype(relative) current compositeweights(mvgx_w)
+
+composite
+
+        h          i      Error       True       Rel. 
+-----------------------------------------------------
+        4          6   .1671328    .745267   .8168207 

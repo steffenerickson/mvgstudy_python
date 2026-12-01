@@ -1,0 +1,22 @@
+{
+  "fixture_id": "gap4_current_mode_unbalanced",
+  "family": "gap",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "p t i|t p#t p#i|t",
+  "balanced": false,
+  "seed": 90210,
+  "n_outcomes": 2,
+  "data_sha256": "1dad1ced1a4b6a278ba9e90c2719bd5cb8f3c6555143772134a3744b764b65c3",
+  "data_rows": 640,
+  "notes": "test_gap4_current_mode_unbalanced.do: 40 persons x tasks with 4/5/7 items; current mode reports max items (7); sweep at mean items (5) x 3 tasks gives a smaller Erho2.",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 x2 = p t i|t p#t p#i|t)", "rc": 0},
+    {"id": "d_rel_cur", "cmd": "mvdstudy, object(p) errortype(relative) current", "rc": 0},
+    {"id": "d_rel_sweep", "cmd": "mvdstudy, object(p) errortype(relative) facetnum(5 3)", "rc": 0}
+  ]
+}

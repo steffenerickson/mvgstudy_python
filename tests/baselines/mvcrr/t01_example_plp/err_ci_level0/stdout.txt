@@ -1,0 +1,2 @@
+. mvcrr, object(p) nfacet(l 4) bootstrap ci_level(0)
+mvcrr: ci_level() must be between 1 and 99

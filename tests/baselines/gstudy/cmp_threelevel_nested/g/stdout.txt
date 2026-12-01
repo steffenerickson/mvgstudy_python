@@ -1,0 +1,23 @@
+. mvgstudy (y1 y2 = P T|P R|T|P)
+
+P Component
+
+                     |        y1         y2 
+---------------------+---------------------
+                  y1 |  .3187349            
+                  y2 |  .1307053  -.0031818 
+
+T|P Component
+
+                     |        y1         y2 
+---------------------+---------------------
+                  y1 |  .0067084            
+                  y2 |  .2297504   .4617809 
+
+R|T|P Component
+
+                     |        y1         y2 
+---------------------+---------------------
+                  y1 |  1.146526            
+                  y2 |  .1620844   .9501856 
+(note: one or more variance component estimates are negative; this is expected for near-zero components in unbalanced designs; see Brennan 2001, Ch. 3)

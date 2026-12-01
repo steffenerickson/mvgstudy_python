@@ -1,0 +1,2 @@
+. mvdstudy, object(p) errortype(relative) facetnum(-1 2 2)
+facetnum() invalid -- invalid numlist has elements outside of allowed range

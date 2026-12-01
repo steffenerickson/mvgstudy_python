@@ -1,0 +1,32 @@
+. mvdstudy, object(p) errortype(relative) current bootstrap fix(h 2)
+
+x2
+
+        i      Error       True       Rel. 
+------------------------------------------
+        6   .1321052   .7888954   .8565634 
+
+x1
+
+        i      Error       True       Rel. 
+------------------------------------------
+        6   .1099231   1.404572   .9274193 
+
+Running D-study bootstrap (95% BCa CIs, B=60)...
+D-study bootstrap complete.
+
+Bootstrap D-study: x2 (95% BCa CI)
+
+ estimate         se      ci_lo      ci_hi 
+------------------------------------------
+   0.1321     0.0075     0.1180     0.1458 
+   0.7889     0.1490     0.3908     1.1090 
+   0.8566     0.0276     0.7420     0.9038 
+
+Bootstrap D-study: x1 (95% BCa CI)
+
+ estimate         se      ci_lo      ci_hi 
+------------------------------------------
+   0.1099     0.0070     0.0982     0.1246 
+   1.4046     0.2014     1.1344     1.9262 
+   0.9274     0.0105     0.9095     0.9475 

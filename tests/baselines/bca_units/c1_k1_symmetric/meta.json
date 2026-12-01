@@ -1,0 +1,20 @@
+{
+  "fixture_id": "c1_k1_symmetric",
+  "family": "bca_units",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": null,
+  "balanced": null,
+  "seed": 20261120,
+  "n_outcomes": 1,
+  "data_sha256": null,
+  "data_rows": null,
+  "notes": "bca unit case 1: k=1, normal replicates (B=200), n=20 jackknife values, alpha .05; set seed 20261120.",
+  "calls": [
+    {"id": "bca", "cmd": "mvgstudy::bca_acceleration + mvgstudy::bca_ci per column (alpha 0.050000000000000003)", "rc": 0}
+  ]
+}

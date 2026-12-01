@@ -1,0 +1,27 @@
+{
+  "fixture_id": "t09_single_replication",
+  "family": "mvcrr",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "tid",
+  "balanced": null,
+  "seed": 314159,
+  "n_outcomes": 3,
+  "data_sha256": "3783ee4f85581e6c102416b589489a8f6f7e62399914b0f71d87a506c539acb8",
+  "data_rows": 800,
+  "notes": "test_mvcrr.do Test 9: single-replication mode (one effect, 800 objects). nl(4) is REQUIRED by this mode (mvcrr.sthlp); nfacet() is rejected. Data columns include helpers A_p J_p pi_p n_utt.",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (Ahat Jhat pihat = tid)", "rc": 0},
+    {"id": "c_sr", "cmd": "mvcrr, object(tid) nl(4) nu0(.01) nu1(.02) nutt(150) n0var(n0) n1var(n1) rho_lp(1)", "rc": 0},
+    {"id": "err_sr_no_nu", "cmd": "mvcrr, object(tid) nl(4)", "rc": 198},
+    {"id": "err_sr_no_n0n1", "cmd": "mvcrr, object(tid) nl(4) nu0(.01) nu1(.02) nutt(150)", "rc": 198},
+    {"id": "err_sr_sigmae", "cmd": "mvcrr, object(tid) nl(4) sigmae(.001) n0var(n0) n1var(n1)", "rc": 198},
+    {"id": "err_sr_boot", "cmd": "mvcrr, object(tid) nl(4) nu0(.01) nu1(.02) nutt(150) n0var(n0) n1var(n1) bootstrap", "rc": 198},
+    {"id": "err_sr_nfacet", "cmd": "mvcrr, object(tid) nfacet(l 4) nu0(.01) nu1(.02) nutt(150) n0var(n0) n1var(n1)", "rc": 198},
+    {"id": "err_sr_fix", "cmd": "mvcrr, object(tid) nl(4) nu0(.01) nu1(.02) nutt(150) n0var(n0) n1var(n1) fix(l 4)", "rc": 198}
+  ]
+}

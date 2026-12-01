@@ -1,0 +1,24 @@
+{
+  "fixture_id": "v07b_object_prefix_facet",
+  "family": "v152",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "p pr p#pr",
+  "balanced": true,
+  "seed": 1212,
+  "n_outcomes": 2,
+  "data_sha256": "acd9377c7f86416e30cef6e46c0dda5cb1e1196d282585ba9bcd60c5138f3630",
+  "data_rows": 24,
+  "notes": "S12: object p with facet pr (object name is a prefix of a facet name); token-based removal.",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 x2 = p pr p#pr)", "rc": 0},
+    {"id": "d_rel_cur", "cmd": "mvdstudy, object(p) errortype(relative) current", "rc": 0},
+    {"id": "d_abs_cur", "cmd": "mvdstudy, object(p) errortype(absolute) current", "rc": 0},
+    {"id": "d_rel_sw", "cmd": "mvdstudy, object(p) errortype(relative) facetnum(5)", "rc": 0},
+    {"id": "d_rel_cur_obj_pr", "cmd": "mvdstudy, object(pr) errortype(relative) current", "rc": 0}
+  ]
+}

@@ -1,0 +1,2 @@
+. mvcrr, object(tid) nl(4)
+mvcrr: single-replication mode requires nu0(), nu1(), and nutt()

@@ -1,0 +1,2 @@
+. mvdstudy, object(p) errortype(relative) current compositeweights(mvgx_w3)
+mvdstudy: compositeweights must be a 2x1 column vector

@@ -1,0 +1,20 @@
+{
+  "fixture_id": "ex_mvgstudyexampledata_bi",
+  "family": "gstudy",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "p i h p#i p#h i#h p#i#h",
+  "balanced": true,
+  "seed": 90210,
+  "n_outcomes": 2,
+  "data_sha256": "e56b80537b9a267fe4d076b9da17ba9668f176cf65e4ec77506e424302d2eb10",
+  "data_rows": 1200,
+  "notes": "~/repos/mvgstudy/mvgstudyexampledata.dta; mvgstudy.sthlp Examples.",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 x2 = p i h p#i p#h i#h p#i#h)", "rc": 0}
+  ]
+}

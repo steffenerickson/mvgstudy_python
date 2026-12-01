@@ -1,0 +1,2 @@
+. mvgstudy (x1 x2 = p i p#i)
+mvgstudy: facet variable p has 1 missing value(s) in the estimation sample

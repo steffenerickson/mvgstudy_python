@@ -1,0 +1,58 @@
+. mvgstudy (Ahat Jhat pihat = p i h p#i p#h i#h p#i#h)
+
+p Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat |  .0012661                       
+                Jhat |  .0000458   .0050681            
+               pihat |  .0007609   -.000041   .0029884 
+
+i Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat | -6.15e-06                       
+                Jhat | -1.65e-06  -1.67e-06            
+               pihat |   .000015   9.75e-07  -2.60e-06 
+
+h Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat |  .0000295                       
+                Jhat |  -.000038   .0000139            
+               pihat | -9.23e-06   .0000352  -.0000191 
+
+p#i Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat | -.0000214                       
+                Jhat | -.0000212   .0000203            
+               pihat | -.0000314   .0000703  -4.34e-07 
+
+p#h Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat |  .0007304                       
+                Jhat | -.0000377   .0011694            
+               pihat | -.0000338   .0001933   .0012903 
+
+i#h Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat |  .0000199                       
+                Jhat |  6.59e-07  -.0000255            
+               pihat | -.0000193  -5.32e-06   2.04e-06 
+
+p#i#h Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat |  .0006844                       
+                Jhat |  .0001207   .0010214            
+               pihat | -6.27e-06  -.0000492   .0010188 
+(note: one or more variance component estimates are negative; this is expected for near-zero components in unbalanced designs; see Brennan 2001, Ch. 3)

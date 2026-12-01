@@ -1,0 +1,2 @@
+. mvcrr, object(p) nfacet(i 4 h 3) nl(4)
+mvcrr: nl() is a deprecated synonym for nfacet(); do not combine it with nfacet() or current

@@ -1,0 +1,2 @@
+. mvdstudy, object(p) errortype(relative) current facetnum(2 2 2)
+mvdstudy: facetnum() and current are mutually exclusive

@@ -1,0 +1,2 @@
+. mvdstudy, object(p) errortype(foo) current
+mvdstudy: errortype must be 'relative' or 'absolute'

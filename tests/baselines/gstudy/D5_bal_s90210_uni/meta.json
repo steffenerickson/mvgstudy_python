@@ -1,0 +1,20 @@
+{
+  "fixture_id": "D5_bal_s90210_uni",
+  "family": "gstudy",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "D5",
+  "balanced": true,
+  "seed": 90210,
+  "n_outcomes": 1,
+  "data_sha256": "0d6d8d71cccf17a5a72ef4110c15afc2415385cf5b017434dc662c3870854741",
+  "data_rows": 1200,
+  "notes": "Regenerated under Stata 19.0 by testing/test_designs/gen_D5.do (seed 90210, bal; NOT identical to the stored data/*.dta); unbal = ~12% of rows dropped by the generator. Equation from run_D5.do.",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 = p h i|p p#h h#i|p)", "rc": 0}
+  ]
+}

@@ -1,0 +1,2 @@
+. mvgstudy (x1 x2 = p i p p#i)
+mvgstudy: terms 'p' and 'p' have the same facets; each effect may appear only once

@@ -1,0 +1,2 @@
+. mvcrr, object(p) nfacet(l 4) bootstrap
+mvcrr: bootstrap requires mvgstudy to have been run with the bootstrap option first

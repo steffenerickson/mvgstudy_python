@@ -1,0 +1,22 @@
+{
+  "fixture_id": "v08c_mvcrr_sr_if",
+  "family": "v152",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "tid",
+  "balanced": null,
+  "seed": 2727,
+  "n_outcomes": 3,
+  "data_sha256": "11afe8d191832478408f565cc7fe80d0c0ce682d6d17af8837564f3da4955beb",
+  "data_rows": 60,
+  "notes": "S27: single-replication mvcrr after mvgstudy ... if tid <= 40; data.csv holds all 60 rows, the replay must apply 'tid <= 40'; n0var/n1var are read from the estimation sample only.",
+  "calls": [
+    {"id": "g_if", "cmd": "mvgstudy (Ahat Jhat pihat = tid) if tid <= 40", "rc": 0},
+    {"id": "c_sr", "cmd": "mvcrr, object(tid) nl(4) nu0(.01) nu1(.02) nutt(150) n0var(n0) n1var(n1)", "rc": 0},
+    {"id": "c_sr_rho", "cmd": "mvcrr, object(tid) nl(4) nu0(.01) nu1(.02) nutt(150) n0var(n0) n1var(n1) rho_lp(1)", "rc": 0}
+  ]
+}

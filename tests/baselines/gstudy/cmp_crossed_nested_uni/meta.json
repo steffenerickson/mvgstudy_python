@@ -1,0 +1,20 @@
+{
+  "fixture_id": "cmp_crossed_nested_uni",
+  "family": "gstudy",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "crossed_nested",
+  "balanced": null,
+  "seed": null,
+  "n_outcomes": 1,
+  "data_sha256": "5d2a3a6a3fabb4b140215c9618d5eab397b5a8695053810f833c8f68151a2889",
+  "data_rows": 8000,
+  "notes": "comparison_test/crossed_nested_design.dta, rows with gstudysample==1 (8000 = 50 P x 8 L x 20 R minus none), columns P L R x1 x2 x3 only (ID strings dropped). Equation from compare_crossed_nested.do.",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 = P L|P R P#R R#L|P)", "rc": 0}
+  ]
+}

@@ -1,0 +1,35 @@
+. mvdstudy, object(p) errortype(absolute) current bootstrap fix(o 3)
+Note: effect 'i|h#o' contains a fixed facet but uses nesting (|); removed from design without augmentation.
+Note: effect 'p#i|h#o' contains a fixed facet but uses nesting (|); removed from design without augmentation.
+
+x2
+
+        h      Error       True       Rel. 
+------------------------------------------
+        2   .9078485  -.3315322  -.5752607 
+
+x1
+
+        h      Error       True       Rel. 
+------------------------------------------
+        2    .051139   1.521971   .9674918 
+
+Running D-study bootstrap (95% BCa CIs, B=20)...
+Note: 54 negative variance component(s) across bootstrap/jackknife replicates truncated at zero before forming D-study ratios.
+D-study bootstrap complete.
+
+Bootstrap D-study: x2 (95% BCa CI)
+
+ estimate         se      ci_lo      ci_hi 
+------------------------------------------
+   0.9078     0.4236     0.3537     1.8701 
+  -0.3315     0.0000     0.0000     0.0000 
+  -0.5753     0.0000     0.0000     0.0000 
+
+Bootstrap D-study: x1 (95% BCa CI)
+
+ estimate         se      ci_lo      ci_hi 
+------------------------------------------
+   0.0511     0.0696     0.1363     0.1363 
+   1.5220     0.2765     1.2686     2.1547 
+   0.9675     0.0473     0.9286     0.9377 

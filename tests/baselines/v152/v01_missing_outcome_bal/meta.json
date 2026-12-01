@@ -1,0 +1,22 @@
+{
+  "fixture_id": "v01_missing_outcome_bal",
+  "family": "v152",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "D1",
+  "balanced": true,
+  "seed": 90210,
+  "n_outcomes": 2,
+  "data_sha256": "c503589052f7fb5cc288235612c1eb3f9902b8012220497ba5d2feab963b5f63",
+  "data_rows": 300,
+  "notes": "S4: D1 bal seed 90210 with x1 missing in row 5; 1.5.2 excludes the row before levels/balance are decided (unbalanced path).",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 x2 = p i p#i)", "rc": 0},
+    {"id": "d_rel_cur", "cmd": "mvdstudy, object(p) errortype(relative) current", "rc": 0},
+    {"id": "d_abs_cur", "cmd": "mvdstudy, object(p) errortype(absolute) current", "rc": 0}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "fixture_id": "mvgstudyexampledata_dstudy",
+  "family": "examples",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "p i h p#i p#h i#h p#i#h",
+  "balanced": true,
+  "seed": 90210,
+  "n_outcomes": 2,
+  "data_sha256": "e56b80537b9a267fe4d076b9da17ba9668f176cf65e4ec77506e424302d2eb10",
+  "data_rows": 1200,
+  "notes": "mvdstudy.sthlp Examples on mvgstudyexampledata.dta (bootstrap examples are in 04_export_bootstrap.do). Weights matrix 'weights' = (0.6 \\ 0.4) recorded under inputs.",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 x2 = p i h p#i p#h i#h p#i#h)", "rc": 0},
+    {"id": "d_rel_cur", "cmd": "mvdstudy, object(p) errortype(relative) current", "rc": 0},
+    {"id": "d_rel_sweep_6_4", "cmd": "mvdstudy, object(p) errortype(relative) facetnum(6 4)", "rc": 0},
+    {"id": "d_rel_sweep_6_4_comp", "cmd": "mvdstudy, object(p) errortype(relative) facetnum(6 4) compositeweights(weights)", "rc": 0, "inputs": {"weights": [[0.59999999999999998], [0.40000000000000002]]}},
+    {"id": "d_abs_cur", "cmd": "mvdstudy, object(p) errortype(absolute) current", "rc": 0},
+    {"id": "d_fix_i6_sweep8", "cmd": "mvdstudy, object(p) errortype(relative) facetnum(8) fix(i 6)", "rc": 0},
+    {"id": "d_rand_sweep_6_8", "cmd": "mvdstudy, object(p) errortype(relative) facetnum(6 8)", "rc": 0}
+  ]
+}

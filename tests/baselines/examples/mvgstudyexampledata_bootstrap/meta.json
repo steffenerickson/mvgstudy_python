@@ -1,0 +1,28 @@
+{
+  "fixture_id": "mvgstudyexampledata_bootstrap",
+  "family": "examples",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "p i h p#i p#h i#h p#i#h",
+  "balanced": true,
+  "seed": 90210,
+  "n_outcomes": 2,
+  "data_sha256": "e56b80537b9a267fe4d076b9da17ba9668f176cf65e4ec77506e424302d2eb10",
+  "data_rows": 1200,
+  "notes": "Bootstrap examples of mvgstudy.sthlp and mvdstudy.sthlp on mvgstudyexampledata.dta: reps(200) seed(42), bootunit default (p) then bootunit(h); mvdstudy bootstrap in current and sweep mode, relative and absolute.",
+  "calls": [
+    {"id": "g_boot_p", "cmd": "mvgstudy (x1 x2 = p i h p#i p#h i#h p#i#h), bootstrap reps(200) seed(42) ci_level(95)", "rc": 0, "seed": 42, "reps": 200},
+    {"id": "d_rel_cur_boot", "cmd": "mvdstudy, object(p) errortype(relative) current bootstrap ci_level(95)", "rc": 0, "seed": 42, "reps": 200},
+    {"id": "d_rel_sweep_6_4_boot", "cmd": "mvdstudy, object(p) errortype(relative) facetnum(6 4) bootstrap ci_level(95)", "rc": 0, "seed": 42, "reps": 200},
+    {"id": "d_abs_cur_boot", "cmd": "mvdstudy, object(p) errortype(absolute) current bootstrap ci_level(95)", "rc": 0, "seed": 42, "reps": 200},
+    {"id": "g_boot_h", "cmd": "mvgstudy (x1 x2 = p i h p#i p#h i#h p#i#h), bootstrap reps(200) seed(42) bootunit(h)", "rc": 0, "seed": 42, "reps": 200},
+    {"id": "g_boot_p_ci90", "cmd": "mvgstudy (x1 x2 = p i h p#i p#h i#h p#i#h), bootstrap reps(200) seed(42) ci_level(90)", "rc": 0, "seed": 42, "reps": 200},
+    {"id": "err_boot_reps0", "cmd": "mvgstudy (x1 x2 = p i h p#i p#h i#h p#i#h), bootstrap reps(0) seed(42)", "rc": 198},
+    {"id": "err_d_boot_noboot_g", "cmd": "mvgstudy (x1 x2 = p i h p#i p#h i#h p#i#h)", "rc": 0},
+    {"id": "err_d_boot_nog", "cmd": "mvdstudy, object(p) errortype(relative) current bootstrap", "rc": 198}
+  ]
+}

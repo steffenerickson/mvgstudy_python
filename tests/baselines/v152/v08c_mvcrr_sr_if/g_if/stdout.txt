@@ -1,0 +1,9 @@
+. mvgstudy (Ahat Jhat pihat = tid) if tid <= 40
+
+tid Component
+
+                     |      Ahat       Jhat      pihat 
+---------------------+--------------------------------
+                Ahat |  .0027429                       
+                Jhat |  -.000558   .0074073            
+               pihat | -.0007714  -.0006656   .0078613 

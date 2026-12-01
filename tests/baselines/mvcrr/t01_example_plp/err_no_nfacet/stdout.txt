@@ -1,0 +1,2 @@
+. mvcrr, object(p)
+mvcrr: specify nfacet(facet # ...) with a D-study size for every random non-object facet (l), or current

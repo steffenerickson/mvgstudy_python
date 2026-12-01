@@ -1,0 +1,27 @@
+{
+  "fixture_id": "v07c_fix_token_order",
+  "family": "v152",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "D3",
+  "balanced": true,
+  "seed": 90210,
+  "n_outcomes": 2,
+  "data_sha256": "3fc86309440a8682ad4ec0eac11778a251577ed5882ebb4662a81b313174e2f9",
+  "data_rows": 1200,
+  "notes": "S13: equation with reordered tokens (i#p h#p h#i); fix(h 2) matches effects by facet set; repeated facet and non-numeric fix() values -> r(198).",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 x2 = p i h i#p h#p h#i p#i#h)", "rc": 0},
+    {"id": "d_abs_cur_fix", "cmd": "mvdstudy, object(p) errortype(absolute) current fix(h 2)", "rc": 0},
+    {"id": "d_rel_cur_fix", "cmd": "mvdstudy, object(p) errortype(relative) current fix(h 2)", "rc": 0},
+    {"id": "d_rel_sw_fix", "cmd": "mvdstudy, object(p) errortype(relative) facetnum(4) fix(h 2)", "rc": 0},
+    {"id": "err_fix_repeat", "cmd": "mvdstudy, object(p) errortype(absolute) current fix(h 2 h 3)", "rc": 198},
+    {"id": "err_fix_nonnum", "cmd": "mvdstudy, object(p) errortype(absolute) current fix(h abc)", "rc": 198},
+    {"id": "err_facetnum_len_fix", "cmd": "mvdstudy, object(p) errortype(relative) facetnum(1 2 3) fix(h 2)", "rc": 198},
+    {"id": "d_rel_cur_after", "cmd": "mvdstudy, object(p) errortype(relative) current", "rc": 0}
+  ]
+}

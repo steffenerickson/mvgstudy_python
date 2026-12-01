@@ -1,0 +1,20 @@
+{
+  "fixture_id": "v06e_balanced_replicates_kept",
+  "family": "v152",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "D1",
+  "balanced": false,
+  "seed": null,
+  "n_outcomes": 2,
+  "data_sha256": "d29bc4e76aa470388632859f2f2ee7d1f8a30bd6f03f999c68a8dd04872f9882",
+  "data_rows": 29,
+  "notes": "S29: p x i with one incomplete person; replicates that miss that person are balanced and kept (40 of 40 usable); reps(40) seed(101).",
+  "calls": [
+    {"id": "g_boot", "cmd": "mvgstudy (x1 x2 = p i p#i), bootstrap reps(40) seed(101)", "rc": 0, "seed": 101, "reps": 40}
+  ]
+}

@@ -1,0 +1,2 @@
+. mvcrr, object(p) nl(4)
+mvcrr: nl() applies only to a design with exactly one random non-object facet; use nfacet(facet # ...)

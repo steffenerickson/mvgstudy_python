@@ -1,0 +1,21 @@
+{
+  "fixture_id": "v05_D3_unbal_shift100",
+  "family": "v152",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "D3",
+  "balanced": false,
+  "seed": 90210,
+  "n_outcomes": 2,
+  "data_sha256": "42cd7e31faff13464fa96fd3dadc27f09e21f16a479e5c63d6131b52c1ee48a5",
+  "data_rows": 1072,
+  "notes": "S1: D3 unbal seed 90210 with x1 + 100, x2 + 2*100; components equal the unshifted fixture gstudy/D3_unbal_s90210_bi (centred CP terms).",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 x2 = p i h p#i p#h i#h p#i#h)", "rc": 0},
+    {"id": "d_rel_cur", "cmd": "mvdstudy, object(p) errortype(relative) current", "rc": 0}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "fixture_id": "s_f4_bal_r1",
+  "family": "v152",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": null,
+  "balanced": null,
+  "seed": null,
+  "n_outcomes": 2,
+  "data_sha256": "0ad1a9b38f079ae1ecde53b52c740a643914af64cd20ed55d8f620bada34fb19",
+  "data_rows": 60,
+  "notes": "single level r, balanced",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 x2 = p i r o p#i p#r p#o i#r i#o r#o p#i#r p#i#o p#r#o i#r#o p#i#r#o)", "rc": 0},
+    {"id": "d1", "cmd": "mvdstudy, object(p) errortype(relative) current", "rc": 0}
+  ]
+}

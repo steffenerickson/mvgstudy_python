@@ -1,0 +1,2 @@
+. mvcrr, object(tid) nl(4) sigmae(.001) n0var(n0) n1var(n1)
+mvcrr: single-replication mode requires nu0()/nu1()/nutt(); sigmae() is not allowed

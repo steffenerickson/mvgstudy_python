@@ -1,0 +1,53 @@
+. mvcrr, object(tid) nl(4) nu0(.01) nu1(.02) nutt(150) n0var(n0) n1var(n1) rho_lp(1)
+
+Projected Construct-Relevant Reliability (single-replication mode: object-level DCF, disattenuated)
+------------------------------------------------------------------------
+  CRR_zc  (ranking statistic; zero-covariance)   =    0.2781
+  delta_beta (alignment check; beta - J-bar)     =   -0.0614
+  CRR     (covariance-inclusive)                 =    0.2335
+  J-bar   (mean class separation)                =    0.5541
+  A-bar   (mean false-positive intercept)        =    0.1518
+------------------------------------------------------------------------
+  lambda_zc                                      =    0.3079
+  Erho2_DCF:tid (zero-covariance)                =    0.9032
+  lambda  = corr(tau, pi)^2 (cov.-inclusive)     =    0.2602
+  Erho2_DCF:tid (covariance-inclusive)           =    0.8972
+  beta (slope of universe score on prevalence)   =    0.4926
+  mu_pi (mean prevalence)                        =    0.1459
+  sigma2_eps (realization variance)              =  0.000331
+        source: closed form from nu0(), nu1(), nutt()
+        divided by d(eps) = 4
+  D-study sizes: lessons 4
+  rho_LP (sigma2_pi_LP / sigma2_pi)              =    1.0000
+  number of objects (tid)                        =       800
+  A-bar/J-bar/mu_pi from: observation-weighted grand means
+
+
+Variance components as used, zero-covariance path (post-truncation)
+
+             |         Ahat          Jhat         pihat 
+-------------+-----------------------------------------
+         tid |     0.001860      0.004600      0.002856 
+       L_tid |     0.000000      0.000000      0.002856 
+
+
+Covariance components as used, orthogonal path (post-truncation, PSD-repaired)
+
+             |        var_A         var_J        var_pi        cov_AJ       cov_Api       cov_Jpi 
+-------------+-----------------------------------------------------------------------------------
+         tid |     0.001860      0.004600      0.002856      0.000037     -0.000169     -0.000041 
+       L_tid |     0.000000      0.000000      0.002856      0.000000      0.000000      0.000000 
+
+
+Error contributions by effect (V(e)/d(e))
+
+             |      divisor        err_zc      err_orth 
+-------------+-----------------------------------------
+       L_tid |     4.000000      0.000222      0.000222 
+
+
+Mean per-object sampling variances subtracted (disattenuation)
+
+             |         Ahat          Jhat         pihat 
+-------------+-----------------------------------------
+     sampvar |     0.000078      0.001339      0.000806 

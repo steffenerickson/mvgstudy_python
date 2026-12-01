@@ -1,0 +1,55 @@
+. mvgstudy (x1 x2 = person occasion_of_measurement person#occasion_of_measurement), bootstrap reps(20) seed(19)
+
+person Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .4515753            
+                  x2 |  .0138963   .0918964 
+
+occasion_of_measurement Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 | -.0286481            
+                  x2 | -.0463214    .078155 
+
+person#occasion_of_measurement Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .9045008            
+                  x2 |  .0854904   .6664092 
+(note: one or more variance component estimates are negative; this is expected for near-zero components in unbalanced designs; see Brennan 2001, Ch. 3)
+
+Running bootstrap (B=20, boot-person, 95% BCa CIs)...
+Bootstrap complete.
+
+Bootstrap Summary: person Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+               x1_x1 |    0.4516     0.2013    -0.0443     0.6813 
+               x1_x2 |    0.0139     0.1409    -0.1603     0.2902 
+               x2_x1 |    0.0139     0.1409    -0.1603     0.2902 
+               x2_x2 |    0.0919     0.0974    -0.1202     0.2310 
+
+Bootstrap Summary: occasion_of_measurement Component (95% BCa CI)
+(returned as r(emcp_table_2): effect name too long for a Stata name)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+               x1_x1 |   -0.0286     0.0637    -0.0399    -0.0130 
+               x1_x2 |   -0.0463     0.0770    -0.1654     0.0492 
+               x2_x1 |   -0.0463     0.0770    -0.1654     0.0492 
+               x2_x2 |    0.0782     0.0721     0.0342     0.1855 
+
+Bootstrap Summary: person#occasion_of_measurement Component (95% BCa CI)
+(returned as r(emcp_table_3): effect name too long for a Stata name)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+               x1_x1 |    0.9045     0.1322     0.7708     1.0661 
+               x1_x2 |    0.0855     0.0908    -0.0747     0.2439 
+               x2_x1 |    0.0855     0.0908    -0.0747     0.2439 
+               x2_x2 |    0.6664     0.1377     0.3962     0.9104 

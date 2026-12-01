@@ -1,0 +1,32 @@
+{
+  "fixture_id": "r_f4_unbal",
+  "family": "v152",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": null,
+  "balanced": null,
+  "seed": null,
+  "n_outcomes": 2,
+  "data_sha256": "442f39b2d19d18faf674d9efb89fc7ffc3dabe44d44ed11f62a3f612c3fbd999",
+  "data_rows": 109,
+  "notes": "review_p13 4 crossed facets unbal",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 x2 = p i r o p#i p#r p#o i#r i#o r#o p#i#r p#i#o p#r#o i#r#o p#i#r#o)", "rc": 0},
+    {"id": "d_fn", "cmd": "mvdstudy, object(p) errortype(relative) facetnum(2 3 2)", "rc": 0},
+    {"id": "d_fn_fixo", "cmd": "mvdstudy, object(p) errortype(absolute) facetnum(3 2) fix(o 2)", "rc": 0},
+    {"id": "d_cur_fixor", "cmd": "mvdstudy, object(p) errortype(relative) current fix(r 3 o 2)", "rc": 0},
+    {"id": "d_obj_i", "cmd": "mvdstudy, object(i) errortype(absolute) facetnum(2 4 2)", "rc": 0},
+    {"id": "g_boot_pi", "cmd": "mvgstudy (x1 x2 = p i r o p#i p#r p#o i#r i#o r#o p#i#r p#i#o p#r#o i#r#o p#i#r#o), bootstrap reps(20) seed(41) bootunit(p i)", "rc": 0, "seed": 41, "reps": 20},
+    {"id": "d_b1", "cmd": "mvdstudy, object(p) errortype(relative) current bootstrap fix(o 2)", "rc": 0},
+    {"id": "d_b2", "cmd": "mvdstudy, object(p) errortype(absolute) facetnum(3 2) fix(o 2) bootstrap", "rc": 0},
+    {"id": "d_b3", "cmd": "mvdstudy, object(p) errortype(relative) facetnum(4) fix(o 2 r 3) bootstrap", "rc": 0},
+    {"id": "g_boot_iro", "cmd": "mvgstudy (x1 x2 = p i r o p#i p#r p#o i#r i#o r#o p#i#r p#i#o p#r#o i#r#o p#i#r#o), bootstrap reps(15) seed(42) bootunit(i r o)", "rc": 0, "seed": 42, "reps": 15},
+    {"id": "d_b4", "cmd": "mvdstudy, object(p) errortype(absolute) current bootstrap", "rc": 0},
+    {"id": "g_boot_p", "cmd": "mvgstudy (x1 x2 = p i r o p#i p#r p#o i#r i#o r#o p#i#r p#i#o p#r#o i#r#o p#i#r#o), bootstrap reps(25) seed(43)", "rc": 0, "seed": 43, "reps": 25},
+    {"id": "d_b5", "cmd": "mvdstudy, object(p) errortype(relative) facetnum(2 2 2) bootstrap", "rc": 0}
+  ]
+}

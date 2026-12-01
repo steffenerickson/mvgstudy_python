@@ -1,0 +1,2 @@
+. mvcrr, object(p) nfacet(l 4) nu0(.01) nu1(.02)
+mvcrr: nu0(), nu1(), and nutt() must be specified together

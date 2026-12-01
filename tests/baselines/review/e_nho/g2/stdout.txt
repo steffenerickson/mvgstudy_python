@@ -1,0 +1,3 @@
+. mvgstudy (x1 x2 = i|h#o)
+mvgstudy: 90 observation(s) repeat a combination of the facet variables (h i o);
+  each cell may appear only once (replicates within cells are not supported)

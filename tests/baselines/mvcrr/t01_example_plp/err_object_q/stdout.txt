@@ -1,0 +1,2 @@
+. mvcrr, object(q) nfacet(l 4)
+mvcrr: object(q) is not a facet of the design (facets: l p)

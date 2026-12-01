@@ -1,0 +1,2 @@
+. mvcrr, object(p) nfacet(l 4) rho_lp(1)
+mvcrr: n0var()/n1var()/rho_lp() apply only to single-replication mode (one-effect design)

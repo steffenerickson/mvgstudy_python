@@ -1,0 +1,2 @@
+. mvdstudy, object(p) errortype(relative) facetnum(2.5 3 2)
+facetnum() invalid -- invalid numlist has noninteger elements

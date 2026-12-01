@@ -1,0 +1,35 @@
+. mvdstudy, object(p) errortype(absolute) current bootstrap
+
+x2
+
+        i          o          r      Error       True       Rel. 
+----------------------------------------------------------------
+        3          2          2   .5009996   1.407908   .7375465 
+
+x1
+
+        i          o          r      Error       True       Rel. 
+----------------------------------------------------------------
+        3          2          2   1.891575   1.249643   .3978211 
+
+Running D-study bootstrap (95% BCa CIs, B=15)...
+Note: 51 negative variance component(s) across bootstrap/jackknife replicates truncated at zero before forming D-study ratios.
+Note: D-study bootstrap summaries use as few as 15 of 15 bootstrap and 3 of 7 jackknife
+      replicates (replicates with missing values are left out).
+D-study bootstrap complete.
+
+Bootstrap D-study: x2 (95% BCa CI)
+
+ estimate         se      ci_lo      ci_hi 
+------------------------------------------
+   0.5010     0.1952     0.2579     0.8750 
+   1.4079     0.8026     0.7950     2.3095 
+   0.7375     0.1000     0.5998     0.8996 
+
+Bootstrap D-study: x1 (95% BCa CI)
+
+ estimate         se      ci_lo      ci_hi 
+------------------------------------------
+   1.8916     0.6229     0.5578     2.4072 
+   1.2496     0.2747     1.0334     1.6298 
+   0.3978     0.1500     0.3168     0.6001 

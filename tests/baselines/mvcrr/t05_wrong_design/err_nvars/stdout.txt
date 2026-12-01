@@ -1,0 +1,2 @@
+. mvcrr, object(p) nfacet(i 4 h 3)
+mvcrr: requires an mvgstudy run with exactly 3 outcome variables (A J prevalence); found 2

@@ -1,0 +1,24 @@
+{
+  "fixture_id": "gap1_all_facets_fixed",
+  "family": "gap",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "D3",
+  "balanced": true,
+  "seed": 90210,
+  "n_outcomes": 2,
+  "data_sha256": "e56b80537b9a267fe4d076b9da17ba9668f176cf65e4ec77506e424302d2eb10",
+  "data_rows": 1200,
+  "notes": "test_gap1_all_facets_fixed.do: D3 bal seed 90210 (regenerated). Expect Erho2 = Phi = 1 for fix(i 6 h 4) and state restoration (post call == baseline call).",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 x2 = p i h p#i p#h i#h p#i#h)", "rc": 0},
+    {"id": "d_rand_cur", "cmd": "mvdstudy, object(p) errortype(relative) current", "rc": 0},
+    {"id": "d_fix_rel_cur", "cmd": "mvdstudy, object(p) errortype(relative) current fix(i 6 h 4)", "rc": 0},
+    {"id": "d_fix_abs_cur", "cmd": "mvdstudy, object(p) errortype(absolute) current fix(i 6 h 4)", "rc": 0},
+    {"id": "d_rand_cur_post", "cmd": "mvdstudy, object(p) errortype(relative) current", "rc": 0}
+  ]
+}

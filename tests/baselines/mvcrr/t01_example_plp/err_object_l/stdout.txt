@@ -1,0 +1,2 @@
+. mvcrr, object(l) nfacet(l 4)
+mvcrr: object(l) must be a main effect of the design (effects: p l|p)

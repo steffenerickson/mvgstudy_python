@@ -1,0 +1,24 @@
+{
+  "fixture_id": "v06g_dstudy_bootstrap_fix",
+  "family": "v152",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "D3",
+  "balanced": true,
+  "seed": 90210,
+  "n_outcomes": 2,
+  "data_sha256": "3fc86309440a8682ad4ec0eac11778a251577ed5882ebb4662a81b313174e2f9",
+  "data_rows": 1200,
+  "notes": "S10: mvdstudy bootstrap with fix(h 2) applies the fix() augmentation to every replicate; reps(60) seed(4242) bootunit(p).",
+  "calls": [
+    {"id": "g_boot", "cmd": "mvgstudy (x1 x2 = p i h p#i p#h i#h p#i#h), bootstrap reps(60) seed(4242) bootunit(p)", "rc": 0, "seed": 4242, "reps": 60},
+    {"id": "d_boot_fix_rel", "cmd": "mvdstudy, object(p) errortype(relative) current bootstrap fix(h 2)", "rc": 0, "seed": 4242, "reps": 60},
+    {"id": "d_boot_fix_abs", "cmd": "mvdstudy, object(p) errortype(absolute) current bootstrap fix(h 2)", "rc": 0, "seed": 4242, "reps": 60},
+    {"id": "d_boot_rel", "cmd": "mvdstudy, object(p) errortype(relative) current bootstrap", "rc": 0, "seed": 4242, "reps": 60},
+    {"id": "d_boot_fix_rel_sw", "cmd": "mvdstudy, object(p) errortype(relative) facetnum(4) bootstrap fix(h 2)", "rc": 0, "seed": 4242, "reps": 60}
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "fixture_id": "e_f4",
+  "family": "v152",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": null,
+  "balanced": null,
+  "seed": null,
+  "n_outcomes": 2,
+  "data_sha256": "442f39b2d19d18faf674d9efb89fc7ffc3dabe44d44ed11f62a3f612c3fbd999",
+  "data_rows": 109,
+  "notes": "review_p13 parser",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 x2 = p#i#r#o)", "rc": 0},
+    {"id": "g1", "cmd": "mvgstudy (x1 x2 = p#i#r#o)", "rc": 0},
+    {"id": "g2", "cmd": "mvgstudy (x1 x2 = p i r o p#i p#r p#o i#r i#o r#o p#i#r p#i#o p#r#o i#r#o i#p#r#o)", "rc": 0},
+    {"id": "g3", "cmd": "mvgstudy (x1 x2 = p i r o p#i p#r p#o i#r i#o r#o p#i#r p#i#o p#r#o p#i#r#o)", "rc": 0},
+    {"id": "g4", "cmd": "mvgstudy (x1 x2 = i|p#r#o)", "rc": 0},
+    {"id": "g5", "cmd": "mvgstudy (x1 x2 = p i|r)", "rc": 198},
+    {"id": "g6", "cmd": "mvgstudy (x1 x2 = o#i#r#p)", "rc": 0},
+    {"id": "g7", "cmd": "mvgstudy (x1 x2 = p i r o p#i p#r p#o i#r i#o r#o p#i#r p#i#o p#r#o i#r#o p#i#r#o p)", "rc": 198},
+    {"id": "g_last", "cmd": "mvgstudy (x1 x2 = p#i#r#o)", "rc": 0},
+    {"id": "d1", "cmd": "mvdstudy, object(p) errortype(absolute) facetnum(2 2 2) fix(o 2)", "rc": 198},
+    {"id": "d2", "cmd": "mvdstudy, object(o) errortype(relative) current fix(p 3)", "rc": 0},
+    {"id": "d3", "cmd": "mvdstudy, object(p) errortype(relative) current fix(i 3 o 2 r 2)", "rc": 0}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "fixture_id": "gap5a_cp_unsolved_fit",
+  "family": "gap",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "p i p#i",
+  "balanced": false,
+  "seed": 27182,
+  "n_outcomes": 2,
+  "data_sha256": "22ccc0640fd9efbad06136e6730e421bd965d815b606b32537523aee16df351c",
+  "data_rows": 12,
+  "notes": "test_gap5_cp_solved_zero_propagation.do part (a): two cells only, K singular, harmonic-mean fallback; expect r(cp_solved)==0 and a finite current-mode D-study.",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 x2 = p i p#i)", "rc": 459},
+    {"id": "d_cur", "cmd": "mvdstudy, object(p) errortype(relative) current", "rc": 301}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "fixture_id": "v01b_missing_outcome_level_vanishes",
+  "family": "v152",
+  "stata_version": "19.0",
+  "stata_flavor": "MP",
+  "mvgstudy_version": "1.5.2",
+  "mvgstudy_commit": "e928ee2",
+  "mvgstudy_describe": "v1.5.0-6-ge928ee2",
+  "mvgstudy_src": "~/repos/mvgstudy",
+  "design": "D1",
+  "balanced": true,
+  "seed": 90210,
+  "n_outcomes": 2,
+  "data_sha256": "7e057cbdb941643a39f560dff94ab1e1907fb632f75801b4cf626f5e637ed6dd",
+  "data_rows": 300,
+  "notes": "S4: D1 bal seed 90210 with x2 missing for every row of the last i level; that level is not counted (balanced, current n_i one smaller).",
+  "calls": [
+    {"id": "g", "cmd": "mvgstudy (x1 x2 = p i p#i)", "rc": 0},
+    {"id": "d_rel_cur", "cmd": "mvdstudy, object(p) errortype(relative) current", "rc": 0}
+  ]
+}

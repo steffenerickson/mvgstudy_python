@@ -1,0 +1,50 @@
+. mvcrr, object(p) current
+
+Projected Construct-Relevant Reliability (DCF at every effect containing p)
+------------------------------------------------------------------------
+  CRR_zc  (ranking statistic; zero-covariance)   =    0.2921
+  delta_beta (alignment check; beta - J-bar)     =    0.0327
+  CRR     (covariance-inclusive)                 =    0.3099
+  J-bar   (mean class separation)                =    0.5621
+  A-bar   (mean false-positive intercept)        =    0.1614
+------------------------------------------------------------------------
+  lambda_zc                                      =    0.3181
+  Erho2_DCF:p (zero-covariance)                  =    0.9184
+  lambda  = corr(tau, pi)^2 (cov.-inclusive)     =    0.3370
+  Erho2_DCF:p (covariance-inclusive)             =    0.9197
+  beta (slope of universe score on prevalence)   =    0.5949
+  mu_pi (mean prevalence)                        =    0.1008
+  sigma2_eps (realization variance)              =  0.000000
+        source: 0 (default; utterance-sampling noise absorbed in the facet components)
+        divided by d(eps) = 4
+  D-study sizes: i 4
+  number of objects (p)                          =        30
+  A-bar/J-bar/mu_pi from: observation-weighted grand means
+
+
+Variance components as used, zero-covariance path (post-truncation)
+
+             |         Ahat          Jhat         pihat 
+-------------+-----------------------------------------
+           p |     0.002123      0.005442      0.003241 
+         i_p |     0.000760      0.001252      0.001138 
+
+
+Covariance components as used, orthogonal path (post-truncation, PSD-repaired)
+
+             |        var_A         var_J        var_pi        cov_AJ       cov_Api       cov_Jpi 
+-------------+-----------------------------------------------------------------------------------
+           p |     0.002123      0.005442      0.003241      0.000318      0.000132     -0.000262 
+         i_p |     0.000760      0.001252      0.001138      0.000094      0.000028     -0.000048 
+
+
+Error contributions by effect (V(e)/d(e))
+
+             |      divisor        err_zc      err_orth 
+-------------+-----------------------------------------
+         i_p |     4.000000      0.000286      0.000297 
+Warning: only 30 objects (fewer than 50). Rank on CRR_zc; read CRR as a
+         point estimate whose sampling SD is of the same order as CRR_zc's
+         (about .15 at 12 objects in the validating simulation); use
+         bootstrap for reportable intervals. delta_beta is unbiased but
+         noisy (SD about .2 at 12 objects); see help mvcrr, Remarks.

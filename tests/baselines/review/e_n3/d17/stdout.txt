@@ -1,0 +1,6 @@
+. mvdstudy, object(p) errortype(relative) facetnum(2 2 2) fix(r 2)
+Note: effect 'h|r' contains a fixed facet but uses nesting (|); removed from design without augmentation.
+Note: effect 'i|h|r' contains a fixed facet but uses nesting (|); removed from design without augmentation.
+Note: effect 'p#h|r' contains a fixed facet but uses nesting (|); removed from design without augmentation.
+Note: effect 'p#i|h|r' contains a fixed facet but uses nesting (|); removed from design without augmentation.
+mvdstudy: facetnum() has 3 value(s); expected 1 or 2 (one per non-object facet: h i)

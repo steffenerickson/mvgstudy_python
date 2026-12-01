@@ -1,0 +1,2 @@
+. mvcrr, object(p) nfacet(i 4 h)
+mvcrr: nfacet() requires alternating facet names and integers, e.g., nfacet(l 4 r 2)

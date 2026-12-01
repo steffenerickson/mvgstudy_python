@@ -1,0 +1,55 @@
+. mvgstudy (x1 x2 = p h|p i|h|p), bootstrap reps(20) seed(71) bootunit(i)
+Note: unbalanced design detected (54 of 144 fully-crossed cells empty, 38%);
+      using the CP-terms method (Brennan, 2001, Sec. 11.1.3) with centred CP terms.
+
+p Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  .9440321            
+                  x2 |  -.470855   .4474045 
+
+h|p Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |  1.950679            
+                  x2 |  .3163723   .2689102 
+
+i|h|p Component
+
+                     |        x1         x2 
+---------------------+---------------------
+                  x1 |   1.22707            
+                  x2 |  .2615586    .907755 
+
+Running bootstrap (B=20, boot-i, 95% BCa CIs)...
+Note: i is nested within h p; using within-group cluster bootstrap.
+Bootstrap complete.
+
+Bootstrap Summary: p Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+               x1_x1 |    0.9440     0.4885     0.2406     2.2247 
+               x1_x2 |   -0.4709     0.2264    -0.7654    -0.1097 
+               x2_x1 |   -0.4709     0.2264    -0.7654    -0.1097 
+               x2_x2 |    0.4474     0.1909     0.0898     0.7574 
+
+Bootstrap Summary: h|p Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+               x1_x1 |    1.9507     0.4061     1.7837     2.3335 
+               x1_x2 |    0.3164     0.3138    -0.2152     0.8115 
+               x2_x1 |    0.3164     0.3138    -0.2152     0.8115 
+               x2_x2 |    0.2689     0.2493     0.1856     0.3084 
+
+Bootstrap Summary: i|h|p Component (95% BCa CI)
+
+                     |  estimate         se      ci_lo      ci_hi 
+---------------------+-------------------------------------------
+               x1_x1 |    1.2271     0.2452     0.9278     1.3565 
+               x1_x2 |    0.2616     0.1510     0.0186     0.6045 
+               x2_x1 |    0.2616     0.1510     0.0186     0.6045 
+               x2_x2 |    0.9078     0.1366     0.8469     0.8830 

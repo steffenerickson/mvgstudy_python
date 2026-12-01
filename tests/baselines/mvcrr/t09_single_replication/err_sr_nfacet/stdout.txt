@@ -1,0 +1,2 @@
+. mvcrr, object(tid) nfacet(l 4) nu0(.01) nu1(.02) nutt(150) n0var(n0) n1var(n1)
+mvcrr: single-replication mode takes nl(#); nfacet()/current are not available

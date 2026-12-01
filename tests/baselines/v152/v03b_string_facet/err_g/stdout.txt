@@ -1,0 +1,2 @@
+. mvgstudy (x1 x2 = ps i ps#i)
+mvgstudy: facet variable ps is a string variable; facets must be numeric (see encode)

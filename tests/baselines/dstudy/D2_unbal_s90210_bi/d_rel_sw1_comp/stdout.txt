@@ -1,0 +1,8 @@
+. mvdstudy, object(p) errortype(relative) facetnum(2) compositeweights(mvgx_w)
+
+composite
+
+        i      Error       True       Rel. 
+------------------------------------------
+        1   .6127215   .8648097   .5853072 
+        2   .3063608   .8648097   .7384149 
